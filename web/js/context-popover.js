@@ -1,6 +1,6 @@
 import { rpc } from './api.js';
 import { btn, popover } from './dialogs.js';
-import { errorState, fmtTokens, h, replace, skeleton, toast } from './dom.js';
+import { errorState, fmtTokens, h, iconBtn, replace, skeleton, toast } from './dom.js';
 import { activeTab, on } from './store.js';
 
 export const contextLevel = (percent) => percent >= 95 ? 'crit' : percent >= 80 ? 'hot' : '';
@@ -39,42 +39,45 @@ function sourceText(u) {
 }
 
 /**
- * The context panel. The toolbar meter and the message box's ring both open it, and it reads one thing: the
- * conversation's `get_context_budget` reply, kept fresh by the conversation's own state events. Top to bottom:
- * usage and limit, the breakdown by part, cost, then Details and Compact. One panel at a time.
+ * The context panel. The toolbar meter opens it as a dropdown; the meter under the message box docks it above the
+ * box (`dock`: the element it goes in and the one it sits before). It reads one thing: the conversation's
+ * `get_context_budget` reply, kept fresh by the conversation's own state events. Top to bottom: the title with View
+ * report and Compact, how full the window is, the bar by part, one row per part, then cost and where the numbers come
+ * from. One panel at a time.
  */
 let current;
 let panels = 0;
-export function openContextBudget(anchor, tab, openDetails) {
+export function openContextBudget(anchor, tab, openDetails, dock = null) {
   if (current?.tab === tab && current.anchor === anchor) return current.close();
   current?.close(false);
   const id = `cx-${++panels}`;
-  const title = h('h2', { class: 'cx-title', tabindex: '-1' }, 'Context');
+  const title = h('h2', { class: 'cx-title', tabindex: '-1' }, 'Context usage');
   const badge = h('span', { class: 'cx-badge num' });
   const body = h('div', { class: 'cx-main' }, skeleton(3));
   const note = h('p', { class: 'cx-note', role: 'status', id: `${id}-note` });
   const compact = btn('Compact now', () => requestCompaction(tab), 'sm');
   compact.setAttribute('aria-describedby', note.id);
-  const details = openDetails ? h('button', { class: 'cx-link', type: 'button', onclick: () => (pop.close(false), openDetails()) }, 'Details') : null;
-  const foot = h('div', { class: 'cx-foot' }, details, h('span', { class: 'grow' }), compact);
+  const report = openDetails ? h('button', { class: 'cx-link', type: 'button', onclick: () => (state.close(false), openDetails()) }, 'View report') : null;
+  const collapse = dock ? iconBtn('minus', 'Collapse', () => state.close(), 'sm cx-x') : null;
+  const foot = h('div', { class: 'cx-foot' });
   compact.disabled = true;
   let stats = tab.stats?.contextUsage ? { ...tab.stats } : null;
   let loading = true;
   let failed = '';
   let seq = 0;
-  const pop = popover(anchor, h('div', { class: 'cx-body' }, h('header', { class: 'cx-head' }, title, badge), body, note, foot), {
-    align: 'end', cls: 'cx-pop', label: 'Context',
-    onClose: () => {
-      anchor.setAttribute('aria-expanded', 'false');
-      if (current === state) current = null;
-    },
-  });
+  const content = h('div', { class: 'cx-body' }, h('header', { class: 'cx-head' }, title, report, h('span', { class: 'grow' }), compact, collapse), body, note, foot);
+  const done = () => {
+    anchor.setAttribute('aria-expanded', 'false');
+    if (current === state) current = null;
+  };
+  const pop = dock ? docked(dock, anchor, content, done) : popover(anchor, content, { align: 'end', cls: 'cx-pop', label: 'Context usage', onClose: done });
   const state = { ...pop, tab, anchor, update: refresh };
   current = state;
   anchor.setAttribute('aria-expanded', 'true');
   title.focus({ preventScroll: true });
-  // Tab stays inside the panel; Escape (dialogs.js) closes it and hands the focus back to the button that opened it.
-  pop.el.addEventListener('keydown', (e) => {
+  // In the dropdown, Tab stays inside the panel; Escape (dialogs.js) closes it and hands the focus back to the button
+  // that opened it. The docked card is part of the page, so Tab moves on through it.
+  if (!dock) pop.el.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
     const stops = [...pop.el.querySelectorAll('button:not(:disabled), a[href]')];
     if (!stops.length) return e.preventDefault();
@@ -106,10 +109,11 @@ export function openContextBudget(anchor, tab, openDetails) {
     const cw = u?.contextWindow;
     const level = contextLevel(u?.percent);
     const approx = u && !u.reported ? '~' : '';
-    badge.textContent = u && Number.isFinite(u.percent) ? `${percentText(u.percent)} used` : '';
+    badge.textContent = u && Number.isFinite(u.percent) ? `${percentText(u.percent)} full` : '';
     badge.className = `cx-badge num ${level}`.trim();
     if (!u) {
-      replace(body, h('p', { class: 'cx-empty' }, `${stats?.contextOwner || 'This agent'} keeps its own context and does not share its size with ORBIX.`), costRows());
+      replace(body, h('p', { class: 'cx-empty' }, `${stats?.contextOwner || 'This agent'} keeps its own context and does not share its size with ORBIX.`));
+      replace(foot, costRows());
       return finish();
     }
     const parts = (u.breakdown || []).filter((r) => r.tokens > 0);
@@ -124,26 +128,23 @@ export function openContextBudget(anchor, tab, openDetails) {
       }));
     replace(body,
       h('div', { class: 'cx-use' },
-        h('p', { class: 'cx-total num', title: cw ? `${number(u.tokens)} of ${number(cw)} tokens` : `${number(u.tokens)} tokens` }, h('b', null, `${approx}${fmtTokens(u.tokens)}`), cw ? ` of ${fmtTokens(cw)} tokens` : ' tokens'),
-        h('p', { class: 'cx-src' }, sourceText(u))),
+        badge.textContent ? badge : h('span', { class: 'cx-badge num' }, 'Limit unknown'),
+        h('p', { class: 'cx-total num', title: cw ? `${number(u.tokens)} of ${number(cw)} tokens` : `${number(u.tokens)} tokens` }, `${approx}${fmtTokens(u.tokens)}${cw ? ` / ${fmtTokens(cw)}` : ''} tokens`)),
       bar,
       level ? h('p', { class: `cx-warn ${level}` }, level === 'crit' ? 'Almost full. Compact to keep going.' : 'Filling up.') : null,
-      parts.length ? h('section', { class: 'cx-parts', 'aria-label': 'Breakdown' },
-        h('div', { class: 'cx-sub' }, h('h3', null, 'Breakdown'), h('span', null, cw ? 'approximate, share of the limit' : 'approximate, share of what is used')),
-        h('ul', { class: 'cx-rows' }, parts.map((r) => h('li', null,
-          h('span', { class: 'cx-sw', 'data-key': r.key, 'aria-hidden': 'true' }),
-          h('span', { class: 'cx-l' }, label(r.key)),
-          h('span', { class: 'cx-n num', title: `${number(r.tokens)} tokens` }, `~${fmtTokens(r.tokens)}`),
-          h('span', { class: 'cx-p num' }, percentText(share(r.tokens))))))) : null,
-      costRows(u));
+      parts.length ? h('ul', { class: 'cx-rows', 'aria-label': cw ? 'Breakdown, approximate, share of the limit' : 'Breakdown, approximate, share of what is used' }, parts.map((r) => h('li', { title: `${number(r.tokens)} tokens, ${percentText(share(r.tokens))}` },
+        h('span', { class: 'cx-sw', 'data-key': r.key, 'aria-hidden': 'true' }),
+        h('span', { class: 'cx-l' }, label(r.key)),
+        h('span', { class: 'cx-n num' }, fmtTokens(r.tokens))))) : null);
+    replace(foot, costRows(u), h('span', { class: 'grow' }), h('p', { class: 'cx-src' }, sourceText(u)));
     finish();
   }
   function costRows(u) {
-    const report = u?.lastRequest;
+    const last = u?.lastRequest;
     const known = Number.isFinite(stats?.cost);
     return h('dl', { class: 'cx-stats' },
       h('div', { class: 'cx-stat cx-cost' }, h('dt', null, 'Session cost'), h('dd', { class: `num${known ? '' : ' na'}`, title: known ? '' : 'The provider did not report a price for this session.' }, known ? costText(stats.cost) : 'Not reported')),
-      report ? h('div', { class: 'cx-stat' }, h('dt', null, 'Last request'), h('dd', { class: 'num', title: report.model }, `${number(report.input)} input, ${number(report.output)} output`)) : null);
+      last ? h('div', { class: 'cx-stat' }, h('dt', null, 'Last request'), h('dd', { class: 'num', title: last.model }, `${number(last.input)} input, ${number(last.output)} output`)) : null);
   }
   function finish() {
     updateActions();
@@ -170,6 +171,7 @@ export function openContextBudget(anchor, tab, openDetails) {
       failed = e.message;
       badge.textContent = '';
       replace(body, errorState(e.message, { title: 'Couldn’t read context usage.', retry: load }));
+      replace(foot);
       finish();
     }
   }
@@ -190,6 +192,28 @@ export function openContextBudget(anchor, tab, openDetails) {
   load();
 }
 
+/** The panel as a card above the message box: it stays until Collapse, Escape, the meter again or a conversation switch. */
+function docked({ parent, before }, anchor, content, onClose) {
+  const el = h('section', { class: 'cx-pop cx-dock', 'aria-label': 'Context usage' }, content);
+  parent.insertBefore(el, before);
+  let closed = false;
+  const close = (refocus = true) => {
+    if (closed) return;
+    closed = true;
+    el.classList.add('leaving');
+    el.remove();
+    onClose();
+    if (refocus) anchor.focus({ preventScroll: true });
+  };
+  el.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    close();
+  });
+  return { el, close };
+}
+
 // ================= the meter: one button, in the toolbar and in the message box =================
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -203,11 +227,12 @@ const hasUsage = (tab) => {
 
 /**
  * A small ring and the percent used. A click opens the context panel on the conversation `getTab()` returns.
- * `cls` places it (`tb-ctx` in the toolbar, `c-ctx` in the message box). With `always`, it stays in view for a
+ * `cls` places it (`tb-ctx` in the toolbar, `c-ctx` under the message box); `dock()` names where the panel docks
+ * instead of dropping down. With `always`, it stays in view for a
  * conversation whose agent does not share its context (the panel still has its cost); otherwise it hides until
  * there is a measured context. `update()` redraws it from the conversation's stats.
  */
-export function contextMeter(getTab, onDetails, { cls = '', always = false } = {}) {
+export function contextMeter(getTab, onDetails, { cls = '', always = false, dock = null } = {}) {
   const arc = document.createElementNS(SVG, 'circle');
   const track = document.createElementNS(SVG, 'circle');
   const svg = document.createElementNS(SVG, 'svg');
@@ -219,7 +244,7 @@ export function contextMeter(getTab, onDetails, { cls = '', always = false } = {
   const el = h('button', { class: `ctx-meter ${cls}`.trim(), type: 'button', hidden: true, 'aria-haspopup': 'dialog', 'aria-expanded': 'false' }, svg, text);
   el.addEventListener('click', () => {
     const tab = getTab();
-    if (tab && !tab.dead) openContextBudget(el, tab, onDetails);
+    if (tab && !tab.dead) openContextBudget(el, tab, onDetails, dock?.());
   });
   let sig = null;
   const update = () => {

@@ -37,8 +37,9 @@ details.work { min-width: 0; }
 .work-facts { order: 4; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-12); }
 .ts-fact + .ts-fact::before { content: '·'; padding: 0 var(--sp-2); color: var(--fg-3); }
 .ts-fact.bad { color: var(--err); }
-details.work.live > .work-h .work-l { min-width: 0; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(90deg, var(--fg-3) 0 38%, var(--fg) 50%, var(--fg-3) 62% 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer-text 2.2s linear infinite; }
-@keyframes shimmer-text { to { background-position: 0 0; } }
+details.work.live > .work-h .work-l { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--fg-2); animation: work-pulse 1.6s var(--ease-out) infinite alternate; }
+@keyframes work-pulse { from { opacity: 1; } to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { details.work.live > .work-h .work-l { animation: none; } }
 /* Opened: the steps on a hairline rail, each one 28px row of muted words. */
 .work-b { display: flex; flex-direction: column; margin: var(--sp-1) 0 var(--sp-2); padding: 0 0 0 var(--sp-2); border-left: 1px solid var(--line); }
 details.work:not([open]) > .work-b { display: none; }

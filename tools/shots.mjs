@@ -725,6 +725,16 @@ async function visualScreens(page, project, project2) {
   await page.key('Escape', { code: 'Escape', keyCode: 27 });
   await page.settle(300);
 
+  // Context usage, docked above the message box from the meter under it.
+  const openUsage = async () => {
+    await page.eval("if (!document.querySelector('.cx-dock')) document.querySelector('.session:not([hidden]) .c-ctx')?.click();");
+    await page.until("document.querySelector('.cx-dock .cx-rows li')", 'the context usage card');
+    await page.settle(300);
+  };
+  await vshot(page, 'context-usage', openUsage);
+  await page.eval("document.querySelector('.cx-dock .cx-x')?.click();");
+  await page.settle(200);
+
   // The Runs hub: its views, a run in each of its tabs, and the Review queue.
   // The hub shows when no conversation is in front: go Home first.
   await page.eval(`${st} st.emit('home'); ${wait(300)}`);

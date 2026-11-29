@@ -9,7 +9,7 @@
 /* ================= window and menu row ================= */
 html:root:root .mb-it:not(.mb-brand) { color: var(--fg-3); font-weight: 400; }
 html:root:root .mb-it:not(.mb-brand):is(:hover, .open) { color: var(--fg); }
-html:root:root :is(.tb-side, .tb-panel, .tb-max, .tb-nav, .tb-search) { width: 32px; height: 32px; min-height: 32px; border-radius: 6px; }
+html:root:root :is(.tb-side, .tb-panel, .tb-max, .tb-nav, .tb-search) { width: 32px; height: 32px; min-height: 32px; border-radius: var(--r); }
 html:root:root :is(.tb-side, .tb-panel, .tb-max).on { background: var(--bg-active); color: var(--fg); }
 /* The panel toggles draw the window with that side filled in while the panel is open; closed, only the frame. */
 html:root:root .ic-pane { fill: none; stroke: none; }
@@ -33,7 +33,7 @@ html:root:root .bubble { padding: 8px 16px; border: 0; border-radius: 20px; back
 
 
 /* ================= effort chooser (restyled only: the same slider, levels and animation) ================= */
-html:root:root .menu.rs-pop { width: 248px; padding: 6px 10px 10px !important; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg-modal); }
+html:root:root .menu.rs-pop { width: 248px; padding: 6px 10px 10px !important; border: 1px solid var(--line-2); border-radius: var(--r-md); background: var(--bg-modal); }
 html:root:root .rs-name { font-size: 15px; font-weight: 500; }
 html:root:root .rs-model { margin: 2px 0 10px; font-size: 12px; }
 
@@ -42,7 +42,7 @@ html:root:root .gfile { height: 28px; font: 400 12px/1 var(--mono); }
 html:root:root .gstat.add { color: var(--ok); } html:root:root .gstat.del { color: var(--err); }
 html:root:root .gdiff { font: 400 12px/20px var(--mono); }
 html:root:root .commit-box { position: sticky; bottom: 0; background: var(--bg); }
-html:root:root .commit-msg { min-height: 34px; border-radius: 6px; }
+html:root:root .commit-msg { min-height: 34px; border-radius: var(--r); }
 
 /* ================= Customize ================= */
 /* The marketplace uses the width it is given: cards flow into as many columns as fit. */
@@ -119,7 +119,7 @@ html:root:root .home-composer .c-row :is(.hb-btn, .branch-pick) { height: 28px; 
 html:root:root .home-composer .c-row :is(.hb-btn, .branch-pick):hover { background: var(--bg-hover); color: var(--fg); }
 html:root:root .home-composer .c-row .branch-pick.on { color: var(--fg); background: var(--bg-active); }
 html:root:root .home-composer .c-row .hb-btn svg { flex: none; color: var(--fg-3); }
-html:root:root .home-box .c-foot > .home-status-slot { display: flex; padding: 0 var(--sp-3); }
+html:root:root .home-box .c-foot > .home-status-slot { display: flex; padding: 0 var(--sp-1); }
 html:root:root .home-box .c-foot > .home-status-slot .home-status { display: inline-flex; align-items: center; gap: var(--sp-2); height: var(--sp-6); color: var(--fg-3); font-size: var(--fs-12); }
 html:root:root .home-box .c-foot > .home-status-slot .home-status-details { display: flex; align-items: center; gap: var(--sp-2); }
 html:root:root .home-box .c-foot > .home-status-slot .home-status-summary { padding-inline-start: var(--sp-2); border-inline-start: 1px solid var(--line-2); }
@@ -127,7 +127,6 @@ html:root:root .home-box .c-foot > .home-status-slot .ibtn { width: var(--sp-6);
 html:root:root .home-box .c-foot > .home-status-slot .ibtn[hidden] { display: none; }
 html:root:root .home-box .c-foot > .home-status-slot:has(.home-status-details:empty) { display: none; }
 html:root:root .home-box .c-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: var(--sp-6); }
-html:root:root .home-box .c-foot > .home-status-slot { padding: 0 var(--sp-1); }
 html:root:root .home-composer .c-row :is(.hb-btn, .branch-pick) > span { line-height: 20px; }
 
 /* ================= sidebar: one control system, expanded and as the 56px rail ================= */
@@ -135,8 +134,8 @@ html:root:root .home-composer .c-row :is(.hb-btn, .branch-pick) > span { line-he
    the inside. The mark in the menu row sits over the rail's centre line (8px padding + a 40px cell = 28px). */
 html:root:root .mb-it.mb-brand { width: 40px; margin-right: 0; padding: 0; }
 html:root:root .sidebar .sic, html:root:root .sidebar :is(.side-new, .side-link) :is(svg, .sic) { width: 18px; height: 18px; }
-html:root:root .sidebar :is(.side-new, .side-link:not(.foot-set)) { height: 36px; min-height: 36px; padding: 0 var(--sp-3); gap: var(--sp-3); border-radius: 6px; }
-html:root:root .sidebar :is(.s-btn, .run-row, .me-btn, .foot-set, .s-more) { border-radius: 6px; }
+html:root:root .sidebar :is(.side-new, .side-link:not(.foot-set)) { height: 36px; min-height: 36px; padding: 0 var(--sp-3); gap: var(--sp-3); border-radius: var(--r); }
+html:root:root .sidebar :is(.s-btn, .run-row, .me-btn, .foot-set, .s-more) { border-radius: var(--r); }
 html:root:root .sidebar .side-new { border: 0; background: var(--bg-raise); }
 html:root:root .sidebar .side-new:hover { background: var(--bg-raise-2); }
 html:root:root .sidebar :is(.side-link, .s-btn, .me-btn, .foot-set, .run-row, .s-more):hover { background: var(--bg-hover); }
@@ -147,7 +146,7 @@ html:root:root .sidebar .me-btn { height: 40px; padding: 0 var(--sp-1); gap: var
 html:root:root .sidebar .foot-set { display: grid; place-items: center; width: 36px; height: 36px; min-height: 36px; padding: 0; }
 /* the rail */
 html:root:root .app.side-rail .sidebar { --rail-btn: 36px; }
-html:root:root .app.side-rail .sidebar :is(.side-new, .side-link, .me-btn, .foot-set) { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 6px; }
+html:root:root .app.side-rail .sidebar :is(.side-new, .side-link, .me-btn, .foot-set) { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: var(--r); }
 html:root:root .app.side-rail .sidebar .side-new { margin: var(--sp-2) auto var(--sp-1); }
 html:root:root .app.side-rail .sidebar :is(.side-nav, .side-foot) { background: none; }
 html:root:root .app.side-rail .sidebar .side-nav { gap: var(--sp-1); }

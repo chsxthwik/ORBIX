@@ -37,19 +37,19 @@ try {
       for (const meter of ['.tb-ctx', '.session:not([hidden]) .c-ctx']) {
         await page.until(`document.querySelector(${JSON.stringify(meter)})?.textContent.includes('%')`, `the meter ${meter}`);
         await page.mouse(meter);
-        await page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .cx-rows li')`, 'the context breakdown');
-        assert(await page.eval(`${fits} const p = document.querySelector('.menu.cx-pop:not(.leaving)'); return fits(p) && fits(p.querySelector('.cx-foot')) && fits(document.querySelector(${JSON.stringify(meter)}));`), `the context panel from ${meter} fits the window`);
+        await page.until(`document.querySelector('.cx-pop:not(.leaving) .cx-rows li')`, 'the context breakdown');
+        assert(await page.eval(`${fits} const p = document.querySelector('.cx-pop:not(.leaving)'); return fits(p) && fits(p.querySelector('.cx-foot')) && fits(document.querySelector(${JSON.stringify(meter)}));`), `the context panel from ${meter} fits the window`);
         await page.press('Escape', 27);
-        await page.until(`!document.querySelector('.menu.cx-pop:not(.leaving)')`, 'the panel closed');
+        await page.until(`!document.querySelector('.cx-pop:not(.leaving)')`, 'the panel closed');
       }
       // A failed read says so and can be retried; nothing stale is shown in its place.
       await page.eval(`window.__fetch = window.fetch; window.fetch = (url, init) => String(init?.body || '').includes('get_context_budget') ? Promise.reject(new Error('offline')) : window.__fetch(url, init); window.__tab.stats = null;`);
       await page.mouse('.tb-ctx');
-      await page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .errbox')?.textContent.includes('Couldn’t read context usage.')`, 'the error state');
-      assert.deepEqual(await page.eval(`${fits} const p = document.querySelector('.menu.cx-pop:not(.leaving)'); return [fits(p), !!p.querySelector('.cx-rows'), [...p.querySelectorAll('button')].find((b) => /Compact/.test(b.textContent)).disabled];`), [true, false, true]);
+      await page.until(`document.querySelector('.cx-pop:not(.leaving) .errbox')?.textContent.includes('Couldn’t read context usage.')`, 'the error state');
+      assert.deepEqual(await page.eval(`${fits} const p = document.querySelector('.cx-pop:not(.leaving)'); return [fits(p), !!p.querySelector('.cx-rows'), [...p.querySelectorAll('button')].find((b) => /Compact/.test(b.textContent)).disabled];`), [true, false, true]);
       await page.eval(`window.fetch = window.__fetch;`);
-      await page.click('Retry', '.menu.cx-pop:not(.leaving)');
-      await page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .cx-rows li') && !document.querySelector('.menu.cx-pop:not(.leaving) .errbox')`, 'the numbers after Retry');
+      await page.click('Retry', '.cx-pop:not(.leaving)');
+      await page.until(`document.querySelector('.cx-pop:not(.leaving) .cx-rows li') && !document.querySelector('.cx-pop:not(.leaving) .errbox')`, 'the numbers after Retry');
       await page.press('Escape', 27);
       // Close the conversation, so the next window size starts on Home again.
       await page.eval(`await (await import('/js/store.js')).closeTab(window.__tab.id);`);

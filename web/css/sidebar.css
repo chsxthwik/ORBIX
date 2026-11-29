@@ -181,7 +181,7 @@
 /* Current: a soft fill, and a 2px accent edge on the window's edge (the button sits 8px in from it). */
 .app.side-rail .sidebar :is(.side-new.cur, .side-link.cur, .proj-btn.cur) { background: var(--bg-active); color: var(--fg); }
 .app.side-rail .sidebar :is(.side-new.cur, .side-link.cur) .sic { color: var(--fg); }
-.app.side-rail .sidebar :is(.side-new.cur, .side-link.cur, .proj-btn.cur)::before { content: ''; position: absolute; top: var(--sp-2); bottom: var(--sp-2); left: calc(-1 * var(--sp-2)); width: 2px; border-radius: 0 2px 2px 0; background: var(--fg-2); }
+.app.side-rail .sidebar :is(.side-new.cur, .side-link.cur, .proj-btn.cur)::before { content: ''; position: absolute; top: var(--sp-2); bottom: var(--sp-2); left: calc(-1 * var(--sp-2)); width: 2px; border-radius: 0 var(--r-xs) var(--r-xs) 0; background: var(--fg-2); }
 /* The groups: pages, projects, you, each parted by a short hairline. */
 .app.side-rail .sidebar .side-nav { align-items: center; gap: var(--sp-1); padding: 0 0 var(--sp-2); background: var(--rule) center bottom / var(--sp-5) 1px; }
 .app.side-rail .sidebar .side-scroll { display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); padding: var(--sp-2) 0; }

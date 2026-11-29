@@ -91,10 +91,11 @@ export function auditPage() {
   const accents = ['--accent', '--accent-solid'].map(probe).filter((c) => c[3] > 0.5);
   const sameRgb = (c) => c[3] > 0.05 && accents.some((a) => Math.abs(a[0] - c[0]) < 3 && Math.abs(a[1] - c[1]) < 3 && Math.abs(a[2] - c[2]) < 3);
   // Where the accent belongs: the send button and a screen's one primary action, progress, the current row's bar,
-  // today's bar, the current timeline dot.
-  const ACCENT_OK = '.send, .send *, .btn.primary, .btn.primary *, [role=progressbar], [role=progressbar] *, progress, .ring-arc, .ctx-bar i, .wk-track i.today, .turn-mark, .br-load, .spin, .dgrid, .dgrid *, .dot.run';
-  // pseudo-elements: the current row's bar, the model rail's current mark and the caret of a reply being typed
-  const PSEUDO_OK = '.s-btn, .side-link, .side-new, .mp-pv, .msg.live .md *';
+  // today's bar, the current timeline dot, a switch that is on.
+  const ACCENT_OK = '.switch input:checked + i, .send, .send *, .btn.primary, .btn.primary *, [role=progressbar], [role=progressbar] *, progress, .ring-arc, .ctx-bar i, .wk-track i.today, .turn-mark, .br-load, .spin, .dgrid, .dgrid *, .dot.run';
+  // pseudo-elements: the current row's bar (sidebar and settings pages), the model rail's current mark and the caret
+  // of a reply being typed
+  const PSEUDO_OK = '.s-btn, .side-link, .side-new, .set-tab, .mp-pv, .msg.live .md *';
   const onGrid = (v) => {
     v = Math.abs(v);
     return v < 0.01 || Math.abs(v - 1) < 0.05 || Math.abs(v - 2) < 0.05 || Math.abs(v % 4) < 0.05 || Math.abs((v % 4) - 4) < 0.05;

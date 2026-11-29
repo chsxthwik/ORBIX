@@ -98,10 +98,10 @@ try {
   await page.click('Open Plugins', '.settings-card');
   await page.until(`document.querySelector('.cz-tabs button[data-t=installed]')?.getAttribute('aria-pressed') === 'true'`, 'link to the MCP manager');
   await page.eval(`(await import('/js/store.js')).emit('settings', 'look');`);
-  const scale = 'select[aria-label="Interface size"]';
-  await page.until(`document.querySelector(${JSON.stringify(scale)})?.value === '1'`, 'unscaled default');
+  const scale = 'input[type=range][aria-label="UI scale"]';
+  await page.until(`document.querySelector(${JSON.stringify(scale)})?.value === '100'`, 'unscaled default');
   const base = await page.eval('return devicePixelRatio;');
-  await page.eval(`const s = document.querySelector(${JSON.stringify(scale)}); s.value = '0.8'; s.dispatchEvent(new Event('change'));`);
+  await page.eval(`const s = document.querySelector(${JSON.stringify(scale)}); s.value = '80'; s.dispatchEvent(new Event('input')); s.dispatchEvent(new Event('change'));`);
   await page.until(`Math.abs(devicePixelRatio / ${base} - 0.8) < 0.015`, '80% zoom applied');
   await page.eval(`document.querySelector(${JSON.stringify(scale)}).parentElement.querySelector('button').click();`);
   await page.until(`Math.abs(devicePixelRatio / ${base} - 1) < 0.015`, 'reset zoom applied');

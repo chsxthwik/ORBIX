@@ -42,9 +42,9 @@ try {
   };
   const TOOLBAR = '.tb-ctx';
   const BOX = '.session:not([hidden]) .c-ctx';
-  const panel = (what) => page.eval(`const p = document.querySelector('.menu.cx-pop:not(.leaving)'); if (!p) return null; ${what}`);
-  const rows = () => page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .cx-rows li')`, 'the breakdown');
-  const closed = () => page.until(`!document.querySelector('.menu.cx-pop:not(.leaving)')`, 'the panel closed');
+  const panel = (what) => page.eval(`const p = document.querySelector('.cx-pop:not(.leaving)'); if (!p) return null; ${what}`);
+  const rows = () => page.until(`document.querySelector('.cx-pop:not(.leaving) .cx-rows li')`, 'the breakdown');
+  const closed = () => page.until(`!document.querySelector('.cx-pop:not(.leaving)')`, 'the panel closed');
 
   // ---- a small context: a real value under 1%, an honest ring, and a cost the provider did not report
   await open();
@@ -57,11 +57,12 @@ try {
   await rows();
   assert.match(await panel(`return p.querySelector('.cx-cost').textContent`), /Session cost\s*Not reported/);
   assert.match(await panel(`return p.querySelector('.cx-src').textContent`), /^Reported by the provider/);
-  assert.equal(await panel(`return p.querySelector('.cx-badge').textContent`), '0.4% used');
+  assert.equal(await panel(`return p.querySelector('.cx-badge').textContent`), '0.4% full');
   // The parts of the bar are their true share of the window: together they cover what the badge says.
-  const widths = await panel(`const bar = p.querySelector('.cx-seg'); return { parts: [...bar.children].map((i) => parseFloat(i.style.width)), order: [...p.querySelector('.cx-main').children, ...p.querySelectorAll('.cx-foot > *')].map((e) => e.className.split(' ')[0]) };`);
+  const widths = await panel(`const bar = p.querySelector('.cx-seg'); return { parts: [...bar.children].map((i) => parseFloat(i.style.width)), order: [...p.querySelector('.cx-main').children, ...p.querySelectorAll('.cx-foot > *')].map((e) => e.className.split(' ')[0]), head: [...p.querySelectorAll('.cx-head button')].map((b) => b.textContent) };`);
   assert.ok(Math.abs(widths.parts.reduce((a, b) => a + b, 0) - 0.4) < 0.05, `segments add up to the share used: ${widths.parts}`);
-  assert.deepEqual(widths.order.filter((c) => c !== 'grow'), ['cx-use', 'cx-seg', 'cx-parts', 'cx-stats', 'cx-link', 'btn'], 'usage and limit, breakdown, cost, Details, Compact');
+  assert.deepEqual(widths.order.filter((c) => c !== 'grow'), ['cx-use', 'cx-seg', 'cx-rows', 'cx-stats', 'cx-src'], 'how full, the bar by part, a row per part, cost, source');
+  assert.deepEqual(widths.head, ['View report', 'Compact now'], 'View report and Compact by the title');
   await page.press('Escape', 27);
   await closed();
 
@@ -75,22 +76,26 @@ try {
     await page.mouse(sel);
     await rows();
     assert.equal(await page.eval(`return document.querySelector(${JSON.stringify(sel)}).getAttribute('aria-expanded')`), 'true');
-    assert.equal(await page.eval(`return document.querySelectorAll('.menu.cx-pop:not(.leaving)').length`), 1, 'one panel at a time');
-    assert.ok(await page.eval(`return document.activeElement === document.querySelector('.menu.cx-pop:not(.leaving) .cx-title')`), 'focus moves into the panel');
-    const text = await page.text('.menu.cx-pop:not(.leaving)');
+    assert.equal(await page.eval(`return document.querySelectorAll('.cx-pop:not(.leaving)').length`), 1, 'one panel at a time');
+    assert.ok(await page.eval(`return document.activeElement === document.querySelector('.cx-pop:not(.leaving) .cx-title')`), 'focus moves into the panel');
+    const text = await page.text('.cx-pop:not(.leaving)');
     assert.match(text, /102,360 input, 40 output/);
     assert.match(text, /\$0\.0123/);
-    assert.match(text, /80% used/);
+    assert.match(text, /80% full/);
     seen[name] = text;
     assert.ok(await panel(`const r = p.getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;`), `the panel from the ${name} stays on screen`);
-    // Tab stays inside the panel and wraps; Escape closes it and gives the focus back to the meter that opened it.
+    // In the dropdown, Tab stays inside the panel and wraps. Escape closes either and gives the focus back to the meter.
+    if (name === 'toolbar') {
     const stops = await panel(`return p.querySelectorAll('button:not(:disabled)').length`);
     const visited = new Set();
     for (let i = 0; i < stops + 2; i++) {
       await page.press('Tab', 9);
-      visited.add(await page.eval(`const a = document.activeElement; return a?.closest('.menu.cx-pop') ? a.textContent : 'OUTSIDE'`));
+      visited.add(await page.eval(`const a = document.activeElement; return a?.closest('.cx-pop') ? a.textContent : 'OUTSIDE'`));
     }
     assert.ok(!visited.has('OUTSIDE') && visited.size === stops, `Tab cycles the panel's ${stops} controls: ${[...visited]}`);
+    } else {
+      assert.ok(await panel(`return p.matches('.cx-dock') && p.nextElementSibling === document.querySelector('.session:not([hidden]) .composer')`), 'the message box meter docks the panel right above the box');
+    }
     await page.press('Escape', 27);
     await closed();
     assert.equal(await page.eval(`return document.querySelector(${JSON.stringify(sel)}).getAttribute('aria-expanded')`), 'false');
@@ -115,7 +120,7 @@ try {
   for (let i = 0; i < 40 && !release; i++) await sleep(100);
   release();
   await page.until(`!window.__contextTab.streaming`, 'the held turn finished');
-  await page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .cx-cost')?.textContent.includes('$0.0369')`, 'the open panel picks up the cost of the turn and of the automatic compaction before it');
+  await page.until(`document.querySelector('.cx-pop:not(.leaving) .cx-cost')?.textContent.includes('$0.0369')`, 'the open panel picks up the cost of the turn and of the automatic compaction before it');
 
   // ---- a conversation switch while the panel is open closes it; its late answer is dropped
   const first = await page.eval(`return window.__contextTab.id`);
@@ -126,7 +131,7 @@ try {
   await page.eval(`(await import('/js/store.js')).setActive(${JSON.stringify(first)});`);
   await closed();
   await sleep(600); // the answer for the conversation left behind arrives now: it must not reopen or redraw anything
-  assert.equal(await page.eval(`return document.querySelectorAll('.menu.cx-pop').length + document.querySelectorAll('.ctx-meter[aria-expanded=true]').length`), 0, 'no panel after the switch');
+  assert.equal(await page.eval(`return document.querySelectorAll('.cx-pop').length + document.querySelectorAll('.ctx-meter[aria-expanded=true]').length`), 0, 'no panel after the switch');
   assert.equal(await page.eval(`return document.querySelector(${JSON.stringify(TOOLBAR)}).textContent`), '0.9%', 'the toolbar meter follows the conversation shown');
 
   // ---- red, the measured parts, and Compact now from the toolbar
@@ -138,17 +143,17 @@ try {
   await page.until(`document.querySelector('.tb-ctx.crit')?.textContent === '95%'`, 'red at exactly 95%');
   await page.mouse(TOOLBAR);
   await rows();
-  const parts = await page.text('.menu.cx-pop:not(.leaving) .cx-rows');
+  const parts = await page.text('.cx-pop:not(.leaving) .cx-rows');
   for (const label of ['System prompt', 'Tool definitions', 'Conversation history']) assert.ok(parts.includes(label), label);
   for (const label of ['Project rules', 'Files attached', 'Tool results']) assert.ok(!parts.includes(label), label);
-  assert.match(await page.text('.menu.cx-pop:not(.leaving) .cx-warn'), /Almost full/);
+  assert.match(await page.text('.cx-pop:not(.leaving) .cx-warn'), /Almost full/);
   await page.press('Escape', 27);
   await closed();
   await page.mouse(BOX);
-  await page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .cx-rows')?.textContent.includes('Conversation history')`, 'the same breakdown from the message box');
-  await page.click('Compact now', '.menu.cx-pop:not(.leaving)');
-  await page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .cx-note.ok')?.textContent.includes('tokens saved')`, 'tokens saved in the panel');
-  await page.until(`document.querySelector('.menu.cx-pop:not(.leaving) .cx-cost')?.textContent.includes('$0.0984')`, 'the summary cost reflected in the session');
+  await page.until(`document.querySelector('.cx-pop:not(.leaving) .cx-rows')?.textContent.includes('Conversation history')`, 'the same breakdown from the message box');
+  await page.click('Compact now', '.cx-pop:not(.leaving)');
+  await page.until(`document.querySelector('.cx-pop:not(.leaving) .cx-note.ok')?.textContent.includes('tokens saved')`, 'tokens saved in the panel');
+  await page.until(`document.querySelector('.cx-pop:not(.leaving) .cx-cost')?.textContent.includes('$0.0984')`, 'the summary cost reflected in the session');
   await page.until(`!document.querySelector('.tb-ctx.crit')`, 'the meters drop after compaction');
   assert.ok(await page.eval(`return window.__contextTab.messages.some(m => m.role === 'user' && m.content[0].text === 'critical fixture: keep this latest message.')`));
   assert.equal(page.errors.filter((e) => !/favicon|Failed to load resource/i.test(e)).length, 0, page.errors.join(' | '));
@@ -157,7 +162,7 @@ try {
   if (page) console.error(await page.eval(`return {
     meter: document.querySelector('.tb-ctx')?.textContent,
     box: document.querySelector('.session:not([hidden]) .c-ctx')?.textContent,
-    panel: document.querySelector('.menu.cx-pop')?.innerText,
+    panel: document.querySelector('.cx-pop')?.innerText,
     window: window.__contextTab?.stats?.contextUsage,
     lastError: window.__contextTab?.messages.at(-1)?.errorMessage,
   };`).catch(() => null), page.errors);

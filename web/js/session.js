@@ -328,12 +328,12 @@ export class TabView {
       this.focus();
     });
     this.modePill = modePill(() => this.setMode('agent'));
-    this.ctxRing = contextMeter(() => t, () => showTab('context'), { cls: 'c-ctx' });
+    this.ctxRing = contextMeter(() => t, () => showTab('context'), { cls: 'c-ctx', dock: () => ({ parent: this.dockCol, before: this.composer.el }) });
     this.statusLine = h('div', { class: 'c-status', 'aria-live': 'polite' });
     this.keys = keyHints();
     const mode = { get: () => t.state?.mode || 'agent', set: (id) => this.setMode(id), available: () => !t.dead && !!t.state && 'mode' in t.state };
-    this.composer.el.append(h('div', { class: 'c-row' }, addContext(this.composer, mode), modelGroup(this.modelBtn, this.effort.el), this.modePill.el, h('span', { class: 'grow' }), this.ctxRing.el, this.permBtn.el, this.sendBtn));
-    this.dockCol = h('div', { class: 'dock-col' }, this.queue, this.composer.el, h('div', { class: 'c-foot' }, this.statusLine, this.keys.el));
+    this.composer.el.append(h('div', { class: 'c-row' }, addContext(this.composer, mode), modelGroup(this.modelBtn, this.effort.el), this.modePill.el, h('span', { class: 'grow' }), this.permBtn.el, this.sendBtn));
+    this.dockCol = h('div', { class: 'dock-col' }, this.queue, this.composer.el, h('div', { class: 'c-foot' }, this.statusLine, this.keys.el, this.ctxRing.el));
     this.dock = h('div', { class: 'dock' }, this.jump, this.dockCol);
     this.root = h('div', { class: 'session-inner' }, this.scroller, this.dock, h('div', { class: 'drop-hint', 'aria-hidden': 'true' }, icon('paperclip', 18), 'Drop images or text files to attach'));
     this.root._view = this;

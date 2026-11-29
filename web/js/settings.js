@@ -3,7 +3,7 @@
 // Ctrl+K finds any setting by name (settingsSearchItems) and opens its page.
 import { tabProfile } from './profile.js';
 import { tabPrivacy } from './privacy.js';
-import { h, icon, toast, replace, clear, logoTile, errorState, loadingState, copyText, timeAgo, baseName, kbd, onEnter } from './dom.js';
+import { h, icon, toast, replace, clear, logoTile, errorState, loadingState, copyText, timeAgo, baseName, kbd, onEnter, applyUiScale, uiScaleOf } from './dom.js';
 import { api } from './api.js';
 import { S, on, savePrefs, engineReady, loadEngine, loadEnv, loadSessions, emit, groupSessions, activeTab } from './store.js';
 import { colWidth, setColWidth } from './workbench.js';
@@ -107,7 +107,7 @@ const FIND = [
   ['Theme colors', 'look', 'theme dark background foreground accent colour color custom'],
   ['Conversation steps', 'look', 'verbose fold steps worked for'],
   ['Screen reader mode', 'look', 'accessibility a11y motion narrator'],
-  ['Interface size', 'look', 'scale zoom ui size'],
+  ['UI scale', 'look', 'scale zoom ui size interface dpi'],
   ['Mica', 'look', 'windows transparency acrylic'],
   ['Use the Windows accent colour', 'look', 'windows accent color'],
   ['Follow Windows text size', 'look', 'windows text size accessibility scale'],
@@ -893,7 +893,7 @@ function tabLook(el) {
       row('Theme colors', reset, 'Back to the theme’s own colors.')),
     group('Chat layout', null,
       row('Conversation width', seg('Conversation width', [['narrow', 'Narrow'], ['default', 'Default'], ['wide', 'Wide'], ['fill', 'Fill']], colWidth(), (v) => setColWidth(v)), 'Maximum width of the conversation and message box.'),
-      window.orbixDesktop ? row('Interface size', scaleSelect(u), 'Scales the whole window, on top of Windows display scaling.') : null,
+      row('UI scale', scaleControl(u), 'Scales the whole interface, on top of the display’s own scaling.'),
       row('Density', seg('Density', [['comfortable', 'Comfortable'], ['compact', 'Compact']], u.density === 'compact' ? 'compact' : 'comfortable', (v) => savePrefs({ density: v })), 'Compact fits more rows on screen.')),
     ...lookExtraGroups(),
     // Windows app only: how closely ORBIX follows Windows' own look.
@@ -908,15 +908,28 @@ function tabLook(el) {
       row('Screen reader mode', toggle(u.screenReader === true, (v) => savePrefs({ screenReader: v }), 'Screen reader mode'), 'No animation; steps stay open so they read in order.')));
 }
 
-/** Interface size in the Windows app. A legacy Auto value is treated as 100%. */
-function scaleSelect(u) {
-  const cur = typeof u.uiScale === 'number' && u.uiScale >= 0.5 && u.uiScale <= 2 ? u.uiScale : 1;
-  const opts = [...new Set([0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, cur])].sort((a, b) => a - b);
-  const select = h('select', { class: 'scale-sel', 'aria-label': 'Interface size', onchange: (e) => savePrefs({ uiScale: Number(e.target.value) }) }, opts.map((v) => h('option', { value: v, selected: v === cur }, `${Math.round(v * 100)}%${v === 1 ? ' (Default)' : ''}`)));
-  return h('div', { class: 'row' }, select, btn('Reset', () => {
-    select.value = '1';
+/** UI scale: a slider from 50% to 200%. Dragging previews live; letting go saves; Reset returns to 100%. */
+function scaleControl(u) {
+  const cur = Math.round(uiScaleOf(u.uiScale) * 100);
+  const val = h('span', { class: 'num range-v' });
+  const slider = h('input', { type: 'range', min: 50, max: 200, step: 5, value: cur, 'aria-label': 'UI scale' });
+  const show = (p) => {
+    val.textContent = `${p}%`;
+    slider.setAttribute('aria-valuetext', `${p}%`);
+    reset.disabled = p === 100;
+  };
+  const reset = btn('Reset', () => {
+    slider.value = '100';
+    show(100);
     return savePrefs({ uiScale: 1 });
-  }, 'sm'));
+  }, 'sm');
+  show(cur);
+  slider.addEventListener('input', () => {
+    show(Number(slider.value));
+    applyUiScale(Number(slider.value) / 100);
+  });
+  slider.addEventListener('change', () => savePrefs({ uiScale: Number(slider.value) / 100 }));
+  return h('div', { class: 'row scale-ctl' }, slider, val, reset);
 }
 
 // ================= tool permissions =================

@@ -13,8 +13,6 @@
 .desktop .chrome-row :is(button, a, input, select, textarea, [tabindex], .crumb) { -webkit-app-region: no-drag; app-region: no-drag; }
 .desktop :is(.modal, .menu, .popup, .scrim, .hcard) { -webkit-app-region: no-drag; app-region: no-drag; }
 
-/* Settings → Appearance → Interface size. */
-.desktop .scale-sel { width: auto; min-width: 130px; }
 
 /* Settings starts right under the menu row, whatever height Windows gives it. */
 .desktop .scrim:has(> .modal.settings-card) { top: env(titlebar-area-height, var(--mb-h)); }

@@ -3,6 +3,15 @@ import { tileIndex, tileLetter } from './tile.mjs';
 import { markFor } from './mark.js';
 export const $ = (sel, root = document) => root.querySelector(sel);
 
+/** UI scale (Settings → Appearance): a factor from 0.5 to 2, 1 when unset or out of range. The Windows app zooms the
+    window (on top of Windows display scaling); a browser zooms the page. */
+export const uiScaleOf = (v) => (typeof v === 'number' && Number.isFinite(v) && v >= 0.5 && v <= 2 ? v : 1);
+export function applyUiScale(v) {
+  const f = uiScaleOf(v);
+  if (window.orbixDesktop) window.orbixDesktop.setZoom(f);
+  else document.documentElement.style.zoom = f === 1 ? '' : String(f);
+}
+
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   if (props) {

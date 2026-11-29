@@ -2,16 +2,16 @@
    only. The box itself, its row of controls and the context panel are in composer.css. */
 
 /* ================= model picker ================= */
-/* A sharper panel: a crisp edge, a deeper shadow, the search glows in the accent, and a wider reasoning column. */
-html:root:root .modal.model-picker { width: min(600px, calc(100vw - 16px)); border-radius: 14px; border-color: var(--line-2); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 5%, transparent), var(--shadow-pop, var(--shadow-2)); }
+/* A crisp panel: a hairline edge, the menu shadow, the search icon in the accent, and a wider reasoning column. */
+html:root:root .modal.model-picker { width: min(600px, calc(100vw - 16px)); border-radius: var(--r-lg); border-color: var(--line-2); box-shadow: var(--shadow-pop, var(--shadow-2)); }
 html:root:root .modal.model-picker.with-side { width: min(780px, calc(100vw - 16px)); }
 html:root:root .mp-search { height: 48px; }
 html:root:root .mp-search:focus-within > svg { color: var(--accent); }
 html:root:root .mp-it { min-height: 36px; gap: 8px; transition: background-color var(--f-dur) var(--ease-out); }
 html:root:root .mp-it.sel { background: var(--bg-active); box-shadow: inset 2px 0 0 var(--accent); }
-.mp-it .mp-name mark { border-radius: 2px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--fg); }
+.mp-it .mp-name mark { border-radius: var(--r-xs); background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--fg); }
 .mp-caps { display: inline-flex; flex: none; align-items: center; gap: 4px; }
-.mp-cap { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg-3); }
+.mp-cap { display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--r); background: color-mix(in srgb, var(--fg) 6%, transparent); color: var(--fg-3); }
 .mp-it.sel .mp-cap { color: var(--fg-2); }
 .mp-hints { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
 .mp-hint { display: inline-flex; align-items: center; gap: 4px; }
@@ -22,7 +22,7 @@ html:root:root .mp-side { width: 232px; padding: 0 8px 8px; }
 .mp-side-h > span { display: inline-flex; align-items: center; gap: 8px; }
 .mp-scale { display: flex; justify-content: space-between; margin: 0 8px 4px; color: var(--fg-3); font-size: var(--fs-12); }
 html:root:root .mp-levels { gap: 2px; }
-html:root:root .mp-lvl { height: 36px; gap: 12px; padding: 0 8px; border-radius: 8px; color: var(--fg-2); transition: background-color var(--f-dur) var(--ease-out), color var(--f-dur) var(--ease-out); }
+html:root:root .mp-lvl { height: 36px; gap: 12px; padding: 0 8px; border-radius: var(--r-md); color: var(--fg-2); transition: background-color var(--f-dur) var(--ease-out), color var(--f-dur) var(--ease-out); }
 html:root:root .mp-lvl:hover, html:root:root .mp-lvl:focus-visible { background: var(--bg-hover); color: var(--fg); outline: 0; }
 html:root:root .mp-lvl:focus-visible { box-shadow: inset 0 0 0 1px var(--accent-line); }
 html:root:root .mp-lvl.on { background: var(--accent-soft); color: var(--fg); }
@@ -39,7 +39,7 @@ html:root:root .mp-lvl.on { background: var(--accent-soft); color: var(--fg); }
 .lvl-bars i.on { background: var(--accent); }
 
 /* ================= reasoning chooser (the chip's panel) ================= */
-html:root:root .menu.rs-pop { width: 340px; padding: 16px 20px 12px !important; border-radius: 14px; }
+html:root:root .menu.rs-pop { width: 340px; padding: 16px 20px 12px !important; border-radius: var(--r-lg); }
 .rs-scale { display: flex; justify-content: space-between; margin: 0 4px 8px; color: var(--fg-3); font-size: var(--fs-12); }
 .rs-scale > span { display: inline-flex; align-items: center; gap: 4px; }
 .rs-keys { display: flex; gap: 12px; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--fg-3); font-size: var(--fs-12); }
@@ -49,16 +49,16 @@ html:root:root .menu.rs-pop { width: 340px; padding: 16px 20px 12px !important; 
 @media (prefers-reduced-motion: reduce) { html:root:root :is(.mp-it, .mp-lvl) { transition: none; } }
 
 /* Quick open: a search field over the surfaces, each with its shortcut. */
-html:root:root .menu.qo-pop { width: 320px; padding: 0 !important; overflow: hidden; border-radius: 12px; }
+html:root:root .menu.qo-pop { width: 320px; padding: 0 !important; overflow: hidden; border-radius: var(--r-lg); }
 .qo-top { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--fg-3); cursor: text; }
 .qo-top:focus-within > svg { color: var(--accent); }
 html:root:root .qo-q, html:root:root .qo-q:hover, html:root:root .qo-q:focus { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: 0; color: var(--fg); font-size: var(--fs-14); }
 .qo-q::-webkit-search-cancel-button { display: none; }
 .qo-list { display: flex; flex-direction: column; gap: 1px; max-height: min(420px, 60vh); padding: 4px; overflow-y: auto; }
-.qo-it { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 32px; padding: 0 8px; border-radius: 8px; color: var(--fg-2); font-size: var(--fs-13); text-align: left; }
+.qo-it { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 32px; padding: 0 8px; border-radius: var(--r-md); color: var(--fg-2); font-size: var(--fs-13); text-align: left; }
 .qo-it svg { flex: none; color: var(--fg-3); }
 .qo-it.sel { background: var(--bg-active); color: var(--fg); }
 .qo-it.sel svg { color: var(--fg); }
-.qo-it .qo-l mark { border-radius: 2px; background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--fg); }
+.qo-it .qo-l mark { border-radius: var(--r-xs); background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--fg); }
 .qo-it .khint { flex: none; color: var(--fg-3); font-size: var(--fs-12); }
 .qo-empty { padding: 12px; color: var(--fg-3); font-size: var(--fs-13); }

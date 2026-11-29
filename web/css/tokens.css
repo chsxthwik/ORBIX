@@ -3,6 +3,8 @@
    - Type: 12 / 13 / 14 / 16 / 20 / 28 px. 14 is body text, 13 is the sidebar and meta text, 12 is captions and hints,
      16 a subhead, 20 a page title, 28 a display line. Weight 400 everywhere; headings 500.
    - Space: a 4px grid (--sp-*). A hairline (1px) or a half step (2px) is allowed where a border or a bar needs it.
+   - Corners: 2 / 4 / 6 / 8 / 12 px (--r-xs … --r-lg, defined with the theme in app.css); 999px or 50% only for
+     pills and dots. Small marks 2-4, controls 6, menus and rows 8, cards, panels and the message box 12.
    - Rows: 28px for lists (the sidebar, menus), 32px for controls, a 40px bar for the window's top row.
    - Motion: 80ms for hovers and presses, 120ms for panels and pages (quick, as in a native app), ease-out, nothing that overshoots; reduced
      motion turns it all off (see the end of each file).

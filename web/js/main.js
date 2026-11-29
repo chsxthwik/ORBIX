@@ -1,7 +1,7 @@
 // ORBIX front-end bootstrap: layout, sidebar, keyboard, and routing of events to views. The window chrome (menu row,
 // toolbar, history) is drawn by shell.js with the actions defined here.
 import './desktop.js';
-import { $, h, icon, iconBtn, replace, toast, timeAgo, baseName, lsGet, lsSet, fmtElapsed, projTile, dotGrid, fmtTokens, keyHint } from './dom.js';
+import { $, h, icon, iconBtn, replace, toast, timeAgo, baseName, lsGet, lsSet, fmtElapsed, projTile, dotGrid, fmtTokens, keyHint, applyUiScale } from './dom.js';
 import { sideIcon } from './side-icons.js';
 import { openConnect } from './connect.js';
 import { api, rpc, connectEvents } from './api.js';
@@ -115,7 +115,7 @@ function applyLook(u, root) {
 function applyPrefs() {
   const u = S.ui;
   const root = document.documentElement;
-  window.orbixDesktop?.setZoom(typeof u.uiScale === 'number' && Number.isFinite(u.uiScale) && u.uiScale >= 0.5 && u.uiScale <= 2 ? u.uiScale : 1);
+  applyUiScale(u.uiScale);
   root.style.setProperty('--fs', (u.fontSize || 14) + 'px');
   applyLook(u, root);
   applyExtraPrefs(u, root);

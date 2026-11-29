@@ -1,5 +1,5 @@
 // The only bridge between the page and the Windows app: tell the page it is in the app, let it set the colour of
-// the title bar to match its theme, flash the taskbar button, let it scale the interface (Settings → Appearance → Interface size), and let
+// the title bar to match its theme, flash the taskbar button, let it scale the interface (Settings → Appearance → UI scale), and let
 // it show and drive app updates (Settings → About → Updates), and run the built-in browser's session.
 // Nothing else from Electron or Node reaches the page.
 const { contextBridge, ipcRenderer, webFrame } = require('electron');
@@ -8,7 +8,7 @@ const { contextBridge, ipcRenderer, webFrame } = require('electron');
 const arg = process.argv.find((a) => a.startsWith('--orbix-screen='));
 const screenWidth = arg ? Number(arg.slice('--orbix-screen='.length)) || 0 : 0;
 
-// Interface size (Settings → Appearance) times Windows' text size (Settings → Accessibility → Text size).
+// UI scale (Settings → Appearance) times Windows' text size (Settings → Accessibility → Text size).
 let uiZoom = 1;
 let textScale = 1;
 let bar = null; // the page's last title bar colours and its height in CSS pixels
