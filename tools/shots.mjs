@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Screenshots for the README and the website, taken from a real ORBIX on sample data. No dependencies.
+// Screenshots of a real ORBIX on sample data. No dependencies.
 //
-//   node tools/shots.mjs            regenerate docs/img/shots/*.png, and the website's hero (site/assets/img/shots/run*.webp);
-//                                   tools/showcase.mjs then cuts the website's story pictures from the PNGs
+//   node tools/shots.mjs            take every screen into dist/shots/*.png (local only)
 //   node tools/shots.mjs --keep     keep the temporary folder afterwards (it holds the server log)
 //   node tools/shots.mjs --visual   visual regression test (npm run visual): every screen (in Dark, the one theme) at
 //                                   scale 1, compared pixel by pixel with the approved PNGs in test/visual/. Diff
@@ -40,8 +39,7 @@ const VISUAL = COMPARE || AUDIT; // the audit takes the same deterministic scree
 const APPROVE = COMPARE && args.includes('--approve');
 const ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1] || '' : '';
 const BASELINES = path.join(ROOT, 'test', 'visual');
-let PNG_DIR = path.join(ROOT, 'docs', 'img', 'shots');
-const WEBP_DIR = path.join(ROOT, 'site', 'assets', 'img', 'shots');
+let PNG_DIR = path.join(ROOT, 'dist', 'shots');
 const VIEW = { width: 1200, height: 759 }; // every shot is this window; the scale sets the pixel size
 if (args.includes('--size')) {
   const m = /^(\d+)x(\d+)$/.exec(args[args.indexOf('--size') + 1] || '');
@@ -464,8 +462,7 @@ function pageOf(cdp) {
       await P.eval('await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));');
       await sleep(ms);
     },
-    /** `webp`: also write the website's WebP, at `webpDsf` when it is smaller than the PNG. */
-    async capture(name, { dsf, webp = false, webpDsf = dsf, blur = VISUAL } = {}) {
+    async capture(name, { dsf, blur = VISUAL } = {}) {
       if (blur) await P.eval('document.activeElement?.blur?.()');
       await P.tidyPaths();
       await P.scale(dsf);
@@ -479,17 +476,7 @@ function pageOf(cdp) {
         png = again;
       }
       fs.writeFileSync(path.join(PNG_DIR, `${name}.png`), Buffer.from(png.data, 'base64'));
-      if (webp) {
-        // The full size, then the 1200 and 800 px wide copies the website's srcset lists.
-        const sizes = [['', webpDsf], ['-1200', 1], ['-800', 2 / 3]].filter(([, d], i) => i === 0 || d < webpDsf);
-        for (const [suffix, d] of sizes) {
-          await P.scale(d);
-          await P.settle();
-          const w = await cdp.send('Page.captureScreenshot', { format: 'webp', quality: 82 });
-          fs.writeFileSync(path.join(WEBP_DIR, `${name}${suffix}.webp`), Buffer.from(w.data, 'base64'));
-        }
-      }
-      if (!VISUAL) say(`  ${name}.png${webp ? ` + ${name}.webp` : ''}`);
+      if (!VISUAL) say(`  ${name}.png`);
     },
   };
   return P;
@@ -577,7 +564,7 @@ async function screens(page, project) {
   await page.until(`await ${runIs('review')}`, 'the finished run', 30000);
   await page.eval(`(await import('/js/runs.js')).openHub('run', ${JSON.stringify(runId)}); await new Promise((r) => setTimeout(r, 300));`);
   await page.until("document.querySelector('#runs .art-doc')?.innerText.includes('What changed')", 'the walkthrough');
-  await page.capture('run', { dsf: 2, webp: true, webpDsf: 4 / 3 });
+  await page.capture('run', { dsf: 2 });
   await page.eval("[...document.querySelectorAll('#runs .run-tab')].find((b) => b.textContent.startsWith('Changes')).click()");
   await page.until("document.querySelectorAll('#runs .chg-file').length >= 3 && document.querySelector('#runs .chg-diff')?.innerText.includes('allowed')", 'the run diff');
   await page.capture('run-changes', { dsf: 2 });
@@ -925,7 +912,6 @@ async function main() {
     await cdp.send('Page.navigate', { url: orbix.url });
     await page.until("document.readyState === 'complete' && document.querySelector('.app')", 'ORBIX to load');
     fs.mkdirSync(PNG_DIR, { recursive: true });
-    if (!VISUAL) fs.mkdirSync(WEBP_DIR, { recursive: true });
     if (VISUAL) await visualScreens(page, project, project2);
     else await screens(page, project);
     const errs = page.errors.filter(Boolean);
@@ -940,7 +926,7 @@ async function main() {
     if (failures) process.exitCode = 1;
     return;
   }
-  say(`Done. PNG: ${path.relative(ROOT, PNG_DIR)}  WebP: ${path.relative(ROOT, WEBP_DIR)}`);
+  say(`Done. PNG: ${path.relative(ROOT, PNG_DIR)}`);
 }
 
 main().catch((e) => {

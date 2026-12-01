@@ -1,36 +1,34 @@
 <div align="center">
 
-<img alt="ORBIX: run every coding agent from one window. Every agent asks before it acts." src="docs/img/banner.png" width="100%">
+<img alt="ORBIX: the singularity harness for all of humanity." src="site/assets/img/og.png" width="100%">
 
-### The unified open-source ADE.
+### The singularity harness for all of humanity.
 
-Run every coding agent from one window. Every agent asks before it acts, and every edit can be undone.
+ORBIX pulls every coding agent and every model provider into one window, on the subscriptions and keys you already own.
 
-[![Release](https://img.shields.io/github/v/release/chsxthwik/ORBIX?style=flat-square&label=release&color=3DF28C&labelColor=070807)](https://github.com/chsxthwik/ORBIX/releases/latest)
-[![Tests](https://img.shields.io/github/actions/workflow/status/chsxthwik/ORBIX/test.yml?branch=main&style=flat-square&label=tests&labelColor=070807)](https://github.com/chsxthwik/ORBIX/actions/workflows/test.yml)
-[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-3DF28C?style=flat-square&labelColor=070807)](#install)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3DF28C?style=flat-square&labelColor=070807)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/chsxthwik/ORBIX?style=flat-square&label=release&color=F2F4F3&labelColor=060707)](https://github.com/chsxthwik/ORBIX/releases/latest)
+[![Tests](https://img.shields.io/github/actions/workflow/status/chsxthwik/ORBIX/test.yml?branch=main&style=flat-square&label=tests&labelColor=060707)](https://github.com/chsxthwik/ORBIX/actions/workflows/test.yml)
+[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-F2F4F3?style=flat-square&labelColor=060707)](#install)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F2F4F3?style=flat-square&labelColor=060707)](LICENSE)
 
 **[Download for Windows](https://github.com/chsxthwik/ORBIX/releases/latest)** &emsp; [Website](https://orbix-agent.vercel.app) &emsp; [Changelog](CHANGELOG.md) &emsp; [Architecture](docs/ARCHITECTURE.md) &emsp; [Security](SECURITY.md) &emsp; [Join COM-X](#community)
 
 </div>
 
-<br>
-
-<img src="docs/img/showcase/done.png" alt="ORBIX: the sidebar of projects and conversations, a finished reply with its steps folded into one line, and the changed file with Review and Undo all.">
-
 ## What is ORBIX
 
-ORBIX is an agentic development environment: AI agents plan, write, run and review code, and you decide what ships.
+ORBIX is the unified open-source agentic development environment. Run **Claude Code**, **Codex**, **OpenCode**, **Gemini CLI** or any **ACP agent** on the plan you already pay for, or the ORBIX agent with any of 17 model providers or a model on your own machine. Every agent works under the same permissions, the same review queue and the same undo.
 
-Use the ORBIX agent with any of 17 model providers or a model on your own machine. Or run **Claude Code**, **Codex**, **OpenCode**, **Gemini CLI** or any **ACP agent** on the plan you already pay for. Every agent works under the same permissions, the same review queue and the same undo.
+**One harness. Every agent, every model, your rules.**
 
-- **You stay in command.** Agents read freely and ask before they edit a file or run a command. Destructive commands always ask.
-- **Nothing is final until you say so.** Every edit can be undone. Larger tasks run in their own git worktree and reach your branch only when you apply them.
-- **Any model.** Anthropic, OpenAI, Gemini, xAI, OpenRouter, Ollama and more, or any OpenAI-compatible server. Sign in with ChatGPT, xAI, OpenCode or OpenRouter, or paste a key.
-- **Your PC or your machine.** **ORBIX Cloud** runs the same engine on a Linux machine you own and keeps working while your PC is off.
-- **Made for Windows.** Mica and your accent colour, taskbar progress, a jump list and notifications you can act on. No admin rights, and it updates itself.
-- **Private by default.** No account, no telemetry, and nothing in the Windows app listens on a network port. Keys are encrypted and sent only to their own provider.
+| | |
+| --- | --- |
+| **Bring your own subscription** | Claude Code, Codex, OpenCode and Gemini CLI run on their own logins and plans. ORBIX never sees or stores them, and adds no fee on top. |
+| **Any model** | 17 providers and any OpenAI-compatible server. Sign in, paste a key, or run a local model with Ollama or LM Studio so nothing leaves your PC. |
+| **It asks before it acts** | Reading is free. File edits and commands wait for your OK under one permission setting for every agent, and every file edit can be undone. |
+| **Parallel runs** | Larger tasks plan first, then work in their own git worktree and branch. You review the result like a pull request and apply it when it is right. |
+| **Private by default** | No account, no telemetry, no server of ours. Conversations are plain files on your PC, keys are sealed for your Windows account, and nothing listens on a port. |
+| **Open source** | Every line is on GitHub under the MIT License. Updates come from GitHub releases and are checked with SHA-512 before they install. |
 
 ## Install
 
@@ -65,33 +63,6 @@ It starts ORBIX as a service on `127.0.0.1:47821` and prints the address and tok
 | **Context** | The toolbar meter opens what fills the model's window, its cost and **Compact**. |
 | **Plugins and Skills** | Add MCP servers in one click, and write skills the agent can use. |
 | **Context and Analytics** | The side panel's Context tab shows how full the model's window is, tokens, cost and the system prompt. Settings → Analytics shows tokens per day, agent time, models used and when you prompt. |
-
-<table>
-<tr>
-<td width="50%"><img src="docs/img/showcase/run.png" alt="A run waiting for review: its timeline, walkthrough, and Apply changes and Discard"></td>
-<td width="50%"><img src="docs/img/showcase/review-queue.png" alt="The Review queue with an approval and a finished run"></td>
-</tr>
-<tr>
-<td align="center"><b>Runs</b><br><sub>Planned, approved and done in its own worktree</sub></td>
-<td align="center"><b>Review</b><br><sub>Every decision that waits for you, in one queue</sub></td>
-</tr>
-<tr>
-<td><img src="docs/img/showcase/run-changes.png" alt="A run's Changes tab: the changed files with their line counts and the diff of one file"></td>
-<td><img src="docs/img/showcase/automations.png" alt="The Loops page: a weekday test report at 09:00 and a weekly dependency check that is turned off"></td>
-</tr>
-<tr>
-<td align="center"><b>Changes</b><br><sub>Read every line before it lands</sub></td>
-<td align="center"><b>Loops</b><br><sub>Prompts that run on a schedule</sub></td>
-</tr>
-<tr>
-<td><img src="docs/img/showcase/home.png" alt="Home: the ORBIX mark, a greeting, the message box and recent conversations"></td>
-<td><img src="docs/img/showcase/customizations.png" alt="The Plugins page: MCP servers by category, each with an add button"></td>
-</tr>
-<tr>
-<td align="center"><b>Home</b><br><sub>Start from a project</sub></td>
-<td align="center"><b>Plugins and skills</b><br><sub>MCP servers in one click</sub></td>
-</tr>
-</table>
 
 ## Permissions
 
