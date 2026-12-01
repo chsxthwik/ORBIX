@@ -14,7 +14,7 @@ const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site
 const ORIGIN = 'https://orbix-agent.vercel.app';
 const REPO = 'https://github.com/chsxthwik/ORBIX';
 const CONTACT = 'https://x.com/chsxthwik';
-const CSS_V = 49;
+const CSS_V = 50;
 
 const index = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
 const WORDMARK = index.match(/<svg class="wm"[\s\S]*?<\/svg>/)[0];
@@ -359,7 +359,7 @@ const plan = (id, name, price, unit, blurb, items, cta) => `<section class="plan
 const plans = page({
   slug: 'plans',
   title: 'Plans for individuals, teams and enterprises | ORBIX',
-  description: 'ORBIX is free and open source for everyone. Teams and enterprises can buy support, setup and review from the people who build it. Model usage is always paid to your provider.',
+  description: 'ORBIX is free and open source for everyone. Individuals, teams and enterprises can buy support, setup and review from the people who build it. Model usage is always paid to your provider.',
   kicker: 'Plans',
   h1: 'Free to use. Paid when you want us on call.',
   lead: 'The app is the same MIT-licensed software on every plan. Paid plans buy support, setup and review from the people who build ORBIX.',
@@ -372,8 +372,15 @@ const plans = page({
         'ORBIX Cloud on a machine you own',
         'Help from the COM-X community',
       ], DOWNLOAD)}
-      ${plan('teams', 'Teams', '$15', 'per seat, per month', 'For teams that depend on ORBIX every day.', [
+      ${plan('pro', 'Pro', '$10', 'per month', 'For one person who works in ORBIX every day.', [
         'Everything in Individuals',
+        'Private support, answered within two business days',
+        'New builds before they are released',
+        'A vote on what gets built next',
+        'One-to-one help connecting your models and agents',
+      ], [CONTACT, 'Message QUANTUM on X', true])}
+      ${plan('teams', 'Teams', '$20', 'per seat, per month', 'For teams that depend on ORBIX every day.', [
+        'Everything in Pro, for every seat',
         'Private support channel, answered within one business day',
         'ORBIX Cloud set up with you on your team’s machine',
         'Review of your shared rules, skills and MCP servers',
@@ -397,11 +404,11 @@ const plans = page({
         <dt>Is ORBIX still free?</dt>
         <dd>Yes. The app is free and open source under the MIT License, for personal and commercial use, with no limits.</dd>
         <dt>What does a paid plan buy?</dt>
-        <dd>Time from the people who build ORBIX: support with a response time, setup of ORBIX Cloud, and review of how your team uses it.</dd>
+        <dd>Time from the people who build ORBIX: support with a response time, early builds, setup of ORBIX Cloud, and review of how you or your team use it.</dd>
         <dt>Do paid plans include model usage?</dt>
         <dd>No. You keep paying your model provider or agent plan directly, at their price.</dd>
         <dt>How do I start a paid plan?</dt>
-        <dd>Message QUANTUM on X with your team size and what you need. Plans are billed by invoice.</dd>
+        <dd>Message QUANTUM on X with the plan you want, and your team size if you have one. Plans are billed by invoice.</dd>
         <dt>Can I cancel?</dt>
         <dd>Yes, at the end of any month. The app keeps working exactly as before.</dd>
       </dl>`),

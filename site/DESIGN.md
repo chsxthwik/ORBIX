@@ -20,7 +20,7 @@ Edit the content in that script, never the generated HTML.
   hover) and the licence line. Then `#features` (six numbered facts on hairlines) and the footer (Product,
   Resources, COM-X community, founder, legal line).
 - **Inner pages:** header on a hairline, kicker, headline, one lead sentence, then sections of prose and tables on
-  hairlines. Plans is three columns on hairlines with the price as the only large figure. No cards, no field, no
+  hairlines. Plans is four columns on hairlines with the price as the only large figure. No cards, no field, no
   pictures. The Models table is read from `src/engine/providers.mjs`. Paid plans sell support and setup only: never
   list a feature the app does not have, and never a number that is not real.
 - **Logos:** `assets/img/brands`, white marks from @lobehub/icons-static-svg (MIT, listed in `NOTICE.md`). Only for
