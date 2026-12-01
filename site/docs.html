@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Docs: install and use ORBIX | ORBIX</title>
+  <meta name="description" content="Install ORBIX on Windows, connect a model or an agent, set permissions, add rules, MCP servers, skills and hooks, and learn the shortcuts and slash commands.">
+  <meta name="theme-color" content="#060707">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://orbix-agent.vercel.app/docs">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=10">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=10">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://orbix-agent.vercel.app/docs">
+  <meta property="og:site_name" content="ORBIX">
+  <meta property="og:title" content="Docs: install and use ORBIX | ORBIX">
+  <meta property="og:description" content="Install ORBIX on Windows, connect a model or an agent, set permissions, add rules, MCP servers, skills and hooks, and learn the shortcuts and slash commands.">
+  <meta property="og:image" content="https://orbix-agent.vercel.app/assets/img/og.png?v=17">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/google-sans-flex-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=49">
+</head>
+
+<body class="sub">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="./" aria-label="ORBIX, home"><svg class="wm" viewBox="0 -1470 6580 1500" width="79" height="18" aria-hidden="true" focusable="false"><path d="M818 34Q509 34 293 -177Q76 -388 76 -718Q76 -1048 294 -1257Q511 -1466 817 -1466Q1123 -1466 1341 -1256Q1558 -1046 1558 -718Q1558 -392 1342 -179Q1126 34 818 34ZM817 -224Q1019 -224 1155 -364Q1290 -504 1290 -718Q1290 -934 1154 -1071Q1017 -1208 817 -1208Q618 -1208 481 -1070Q345 -932 345 -718Q345 -503 480 -363Q616 -224 817 -224ZM1907 0Q1907 0 1907 0Q1907 0 1907 0V-1432Q1907 -1432 1907 -1432Q1907 -1432 1907 -1432H2444Q2644 -1432 2785 -1307Q2926 -1183 2926 -982Q2926 -787 2789 -661Q2653 -536 2432 -536H2024V-740H2421Q2518 -740 2588 -805Q2658 -870 2658 -972Q2658 -1064 2591 -1128Q2524 -1192 2431 -1192H2173V0Q2173 0 2173 0Q2173 0 2173 0ZM2699 0Q2699 0 2699 0Q2699 0 2699 0L2274 -647L2559 -657L3013 0Q3013 0 3013 0Q3013 0 3013 0ZM3295 0Q3295 0 3295 0Q3295 0 3295 0V-1432Q3295 -1432 3295 -1432Q3295 -1432 3295 -1432H3873Q4050 -1432 4171 -1324Q4292 -1216 4292 -1054Q4292 -944 4237 -864Q4183 -784 4091 -743V-737Q4202 -703 4272 -614Q4342 -525 4342 -406Q4342 -234 4217 -117Q4093 0 3906 0ZM3561 -222H3864Q3951 -222 4012 -281Q4073 -341 4073 -427Q4073 -515 4010 -572Q3946 -629 3857 -629H3481V-828H3831Q3919 -828 3976 -883Q4033 -939 4033 -1017Q4033 -1095 3977 -1150Q3922 -1205 3838 -1205H3561ZM4683 0Q4683 0 4683 0Q4683 0 4683 0V-1432Q4683 -1432 4683 -1432Q4683 -1432 4683 -1432H4952Q4952 -1432 4952 -1432Q4952 -1432 4952 -1432V0Q4952 0 4952 0Q4952 0 4952 0ZM6246 0Q6246 0 6246 0Q6246 0 6246 0L5840 -617H5810L5264 -1432Q5264 -1432 5264 -1432Q5264 -1432 5264 -1432H5574Q5574 -1432 5574 -1432Q5574 -1432 5574 -1432L5944 -853H5981L6558 0Q6558 0 6558 0Q6558 0 6558 0ZM5243 0Q5243 0 5243 0Q5243 0 5243 0L5807 -853H5840L6219 -1432Q6219 -1432 6219 -1432Q6219 -1432 6219 -1432H6513Q6513 -1432 6513 -1432Q6513 -1432 6513 -1432L5971 -617H5943L5535 0Q5535 0 5535 0Q5535 0 5535 0Z"/></svg></a>
+    <nav class="top-nav" aria-label="ORBIX">
+        <a href="docs" aria-current="page">Docs</a>
+        <a href="product">Product</a>
+        <a href="data">Data</a>
+        <a href="cloud">Cloud</a>
+        <a href="models">Models</a>
+        <a href="plans">Plans</a>
+        <a href="https://github.com/chsxthwik/ORBIX">GitHub</a>
+      </nav>
+  </header>
+
+  <main id="main" class="wrap doc">
+    <p class="kicker">Docs</p>
+    <h1>Install it, connect a model, give it a task.</h1>
+    <p class="lead">Everything you need to start. The deeper reference lives in the repository: architecture, security and contributing.</p>
+    <div class="doc-grid">
+    <nav class="toc" aria-label="On this page">
+      <a href="#install">Install</a>
+      <a href="#start">Quick start</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#agents">Agents</a>
+      <a href="#extend">Extend</a>
+      <a href="#commands">Slash commands</a>
+      <a href="#keys">Shortcuts</a>
+      <a href="#folder">Your data folder</a>
+      <a href="#more">Reference</a>
+    </nav>
+    <div>
+    <section class="sec" id="install" aria-labelledby="install-t">
+      <h2 id="install-t">Install</h2>
+      <p>Download <code>ORBIX-Setup</code> from the <a class="link" href="https://github.com/chsxthwik/ORBIX/releases/latest">latest release</a> and run it. It needs no admin rights and no Node.js, and ORBIX updates itself afterwards.</p>
+      <p>The installer is not code-signed yet. If SmartScreen asks, choose More info, then Run anyway.</p>
+      <p>To run the engine on a Linux machine instead, see <a class="link" href="cloud">ORBIX Cloud</a>.</p>
+    </section>
+    <section class="sec" id="start" aria-labelledby="start-t">
+      <h2 id="start-t">Quick start</h2>
+      <ol class="steps">
+        <li>Press <kbd>Ctrl</kbd> <kbd>,</kbd> and open Providers. Sign in, paste an API key, or connect a local model.</li>
+        <li>Pick a project folder.</li>
+        <li>Describe the task and press <kbd>Enter</kbd>.</li>
+      </ol>
+      <p>If Claude Code, Codex, OpenCode or Gemini CLI is installed, it is already in the model picker and runs on its own login.</p>
+    </section>
+    <section class="sec" id="permissions" aria-labelledby="permissions-t">
+      <h2 id="permissions-t">Permissions</h2>
+      <p>The permission chip in the message box sets how far agents may go without asking. It applies to every agent.</p>
+      <div class="scroll"><table class="rows"><thead><tr><th scope="col">Level</th><th scope="col">File edits</th><th scope="col">Commands</th></tr></thead><tbody>
+      <tr><td>Supervised (default)</td><td>Ask</td><td>Ask</td></tr>
+      <tr><td>Auto edits</td><td>Run, and can be undone</td><td>Ask</td></tr>
+      <tr><td>Guarded</td><td>Run, and can be undone</td><td>Read-only commands such as <code>ls</code>, <code>grep</code> and <code>git status</code> run. Others ask.</td></tr>
+      <tr><td>Full access</td><td>Run, and can be undone</td><td>Run</td></tr>
+    </tbody></table></div>
+      <p>Destructive commands ask at every level. Files outside the project ask at every level except Full access. MCP servers from a project’s own config start only after you approve them.</p>
+    </section>
+    <section class="sec" id="agents" aria-labelledby="agents-t">
+      <h2 id="agents-t">Agents</h2>
+      <p>Settings, Agents shows which agent tools are installed, each version and whether it is signed in, with the command to fix it when it is not. Connect (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>M</kbd>) adds a provider or an agent in one place.</p>
+      <div class="scroll"><table class="rows"><thead><tr><th scope="col">Agent</th><th scope="col">How ORBIX runs it</th></tr></thead><tbody>
+      <tr><td>Claude Code</td><td><code>claude -p</code>, stream-json with the control protocol</td></tr>
+      <tr><td>Codex</td><td><code>codex app-server</code> (JSON-RPC)</td></tr>
+      <tr><td>OpenCode, Gemini CLI, any ACP agent</td><td>Agent Client Protocol</td></tr>
+    </tbody></table></div>
+    </section>
+    <section class="sec" id="extend" aria-labelledby="extend-t">
+      <h2 id="extend-t">Extend</h2>
+      <div class="scroll"><table class="rows"><thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead><tbody>
+      <tr><td>Project rules</td><td><code>AGENTS.md</code>, or files in <code>.agents/rules/</code></td></tr>
+      <tr><td>MCP servers</td><td>Plugins, or <code>.mcp.json</code> in the project</td></tr>
+      <tr><td>Skills</td><td>A folder with a <code>SKILL.md</code> in <code>.agents/skills</code></td></tr>
+      <tr><td>Slash commands</td><td>Markdown files in <code>.claude/commands</code>. <code>$ARGUMENTS</code> and <code>$1</code> to <code>$9</code> are filled in.</td></tr>
+      <tr><td>Hooks</td><td><code>.orbix/hooks.json</code>. Exit code 2 blocks the step.</td></tr>
+    </tbody></table></div>
+    </section>
+    <section class="sec" id="commands" aria-labelledby="commands-t">
+      <h2 id="commands-t">Slash commands</h2>
+      <div class="scroll"><table class="rows"><thead><tr><th scope="col">Command</th><th scope="col">Action</th></tr></thead><tbody>
+      <tr><td><code>/plan</code></td><td>Read and plan only</td></tr>
+      <tr><td><code>/undo</code></td><td>Undo the last reply’s edits</td></tr>
+      <tr><td><code>/retry</code></td><td>Answer the last message again</td></tr>
+      <tr><td><code>/compact</code></td><td>Summarize older messages to free context</td></tr>
+      <tr><td><code>/model</code></td><td>Show or switch the model</td></tr>
+      <tr><td><code>/init</code></td><td>Write <code>AGENTS.md</code> for the project</td></tr>
+      <tr><td><code>/review</code></td><td>Review uncommitted changes</td></tr>
+      <tr><td><code>/commit</code></td><td>Commit with a written message</td></tr>
+      <tr><td><code>/btw</code></td><td>Ask about the conversation while the agent keeps working</td></tr>
+      <tr><td><code>/goal</code></td><td>Keep working toward a goal on its own</td></tr>
+    </tbody></table></div>
+    </section>
+    <section class="sec" id="keys" aria-labelledby="keys-t">
+      <h2 id="keys-t">Keyboard shortcuts</h2>
+      <div class="scroll"><table class="rows"><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody>
+      <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Search everything</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>N</kbd></td><td>New conversation</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>2</kbd>, <kbd>Ctrl</kbd> <kbd>3</kbd></td><td>Runs, Review</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>B</kbd>, <kbd>Ctrl</kbd> <kbd>J</kbd></td><td>Sidebar, side panel</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>`</kbd></td><td>Terminal</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>,</kbd></td><td>Settings</td></tr>
+      <tr><td><kbd>1</kbd></td><td>Allow once</td></tr>
+      <tr><td><kbd>2</kbd></td><td>Allow for the rest of the conversation</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Deny, or stop the agent</td></tr>
+    </tbody></table></div>
+      <p>Change any of them in Settings, Shortcuts.</p>
+    </section>
+    <section class="sec" id="folder" aria-labelledby="folder-t">
+      <h2 id="folder-t">Your data folder</h2>
+      <p>Conversations, settings and encrypted keys live in <code>%LOCALAPPDATA%\ORBIX</code>. Nothing is stored anywhere else. <a class="link" href="data">Data</a> lists what leaves your PC and when.</p>
+    </section>
+    <section class="sec" id="more" aria-labelledby="more-t">
+      <h2 id="more-t">Reference</h2>
+      <p><a class="link" href="https://github.com/chsxthwik/ORBIX/blob/main/docs/ARCHITECTURE.md">Architecture</a> explains how the engine, the window and the agents fit together. <a class="link" href="https://github.com/chsxthwik/ORBIX/blob/main/SECURITY.md">Security</a> lists every protection and how to report a vulnerability. <a class="link" href="https://github.com/chsxthwik/ORBIX/blob/main/CONTRIBUTING.md">Contributing</a> covers running from source and the tests. <a class="link" href="https://github.com/chsxthwik/ORBIX/blob/main/CHANGELOG.md">Changelog</a> has every release.</p>
+    </section>
+    </div>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="foot-brand">
+      <a class="brand" href="./" aria-label="ORBIX, home"><svg class="wm" viewBox="0 -1470 6580 1500" width="79" height="18" aria-hidden="true" focusable="false"><path d="M818 34Q509 34 293 -177Q76 -388 76 -718Q76 -1048 294 -1257Q511 -1466 817 -1466Q1123 -1466 1341 -1256Q1558 -1046 1558 -718Q1558 -392 1342 -179Q1126 34 818 34ZM817 -224Q1019 -224 1155 -364Q1290 -504 1290 -718Q1290 -934 1154 -1071Q1017 -1208 817 -1208Q618 -1208 481 -1070Q345 -932 345 -718Q345 -503 480 -363Q616 -224 817 -224ZM1907 0Q1907 0 1907 0Q1907 0 1907 0V-1432Q1907 -1432 1907 -1432Q1907 -1432 1907 -1432H2444Q2644 -1432 2785 -1307Q2926 -1183 2926 -982Q2926 -787 2789 -661Q2653 -536 2432 -536H2024V-740H2421Q2518 -740 2588 -805Q2658 -870 2658 -972Q2658 -1064 2591 -1128Q2524 -1192 2431 -1192H2173V0Q2173 0 2173 0Q2173 0 2173 0ZM2699 0Q2699 0 2699 0Q2699 0 2699 0L2274 -647L2559 -657L3013 0Q3013 0 3013 0Q3013 0 3013 0ZM3295 0Q3295 0 3295 0Q3295 0 3295 0V-1432Q3295 -1432 3295 -1432Q3295 -1432 3295 -1432H3873Q4050 -1432 4171 -1324Q4292 -1216 4292 -1054Q4292 -944 4237 -864Q4183 -784 4091 -743V-737Q4202 -703 4272 -614Q4342 -525 4342 -406Q4342 -234 4217 -117Q4093 0 3906 0ZM3561 -222H3864Q3951 -222 4012 -281Q4073 -341 4073 -427Q4073 -515 4010 -572Q3946 -629 3857 -629H3481V-828H3831Q3919 -828 3976 -883Q4033 -939 4033 -1017Q4033 -1095 3977 -1150Q3922 -1205 3838 -1205H3561ZM4683 0Q4683 0 4683 0Q4683 0 4683 0V-1432Q4683 -1432 4683 -1432Q4683 -1432 4683 -1432H4952Q4952 -1432 4952 -1432Q4952 -1432 4952 -1432V0Q4952 0 4952 0Q4952 0 4952 0ZM6246 0Q6246 0 6246 0Q6246 0 6246 0L5840 -617H5810L5264 -1432Q5264 -1432 5264 -1432Q5264 -1432 5264 -1432H5574Q5574 -1432 5574 -1432Q5574 -1432 5574 -1432L5944 -853H5981L6558 0Q6558 0 6558 0Q6558 0 6558 0ZM5243 0Q5243 0 5243 0Q5243 0 5243 0L5807 -853H5840L6219 -1432Q6219 -1432 6219 -1432Q6219 -1432 6219 -1432H6513Q6513 -1432 6513 -1432Q6513 -1432 6513 -1432L5971 -617H5943L5535 0Q5535 0 5535 0Q5535 0 5535 0Z"/></svg></a>
+      <p>The unified open-source agentic development environment.</p>
+      <p>Created by QUANTUM, founder and CEO of COM-X Innovations, Inc.</p>
+    </div>
+    <nav aria-labelledby="f-product">
+      <h3 id="f-product">Product</h3>
+      <a href="product">Overview</a>
+      <a href="models">Models</a>
+      <a href="cloud">ORBIX Cloud</a>
+      <a href="plans">Plans</a>
+      <a href="https://github.com/chsxthwik/ORBIX/releases/latest">Download</a>
+    </nav>
+    <nav aria-labelledby="f-resources">
+      <h3 id="f-resources">Resources</h3>
+      <a href="docs">Docs</a>
+      <a href="data">Data</a>
+      <a href="https://github.com/chsxthwik/ORBIX/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/chsxthwik/ORBIX">Source code</a>
+      <a href="https://github.com/chsxthwik/ORBIX/blob/main/LICENSE">MIT License</a>
+      <a href="https://github.com/chsxthwik/ORBIX/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/chsxthwik/ORBIX/blob/main/CONTRIBUTING.md">Contributing</a>
+    </nav>
+    <nav aria-labelledby="f-community">
+      <h3 id="f-community">COM-X community</h3>
+      <a href="https://discord.gg/TcZ2MGCQ">Discord</a>
+      <a href="https://t.me/rootmaxhackers">Telegram</a>
+      <a href="https://x.com/comxhq">X</a>
+      <a href="https://github.com/chsxthwik/ORBIX/issues">Report a bug</a>
+    </nav>
+    <nav aria-labelledby="f-founder">
+      <h3 id="f-founder">QUANTUM, founder and CEO</h3>
+      <a href="https://x.com/chsxthwik">X</a>
+      <a href="https://linktr.ee/sxthwik">Linktree</a>
+    </nav>
+    <p class="legal">© 2026 COM-X Innovations, Inc. ORBIX is released under the MIT License. Product names and logos belong to their owners and are shown only to say what ORBIX works with.</p>
+  </footer>
+</body>
+</html>

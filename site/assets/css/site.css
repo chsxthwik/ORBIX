@@ -1,6 +1,6 @@
 /* ORBIX website. See site/DESIGN.md.
-   One screen: the claim, the download, what it runs on. Behind it a black hole rendered live,
-   with the words inside its shadow. Tokens only, no inline styles. */
+   Home is one screen: the claim, the download, what it runs on. Behind it a black hole rendered live,
+   with the words inside its shadow. The inner pages are plain reading pages. Tokens only, no inline styles. */
 
 @font-face { font-family: "Sans"; src: url("../fonts/google-sans-flex-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
 @font-face { font-family: "Mono"; src: url("../fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -45,7 +45,7 @@ svg { display: block; flex: none; }
 .brand svg { fill: currentColor; }
 .top-nav { display: flex; align-items: center; gap: var(--s5); font-size: 14px; color: var(--fg-2); }
 .top-nav a { display: inline-flex; align-items: center; min-height: 40px; transition: color .2s; }
-.top-nav a:hover { color: var(--fg); }
+.top-nav a:hover, .top-nav a[aria-current] { color: var(--fg); }
 
 /* Centre */
 .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--s5) var(--gut) var(--s7); text-align: center; text-shadow: 0 2px 28px rgba(0, 0, 0, .9); }
@@ -89,6 +89,51 @@ h2 span { color: var(--fg-3); }
 .spec dt span { display: block; margin-bottom: var(--s3); font: 500 12px var(--mono); letter-spacing: 0; color: var(--fg-3); }
 .spec dd { margin: var(--s2) 0 0; font-size: 15px; line-height: 1.6; color: var(--fg-2); }
 
+/* Inner pages: one reading column of sections, tables on hairlines, no cards. */
+.sub .top { padding-inline: 0; border-bottom: 1px solid var(--line); }
+.doc { padding: clamp(48px, 7vw, 96px) 0 clamp(72px, 10vw, 128px); }
+.doc h1 { max-width: 15em; font-size: clamp(30px, 4.2vw, 52px); }
+.doc .lead { max-width: 38em; }
+.doc a.link { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.doc a.link:hover { text-decoration-color: var(--fg); }
+.sec { margin-top: clamp(56px, 7vw, 88px); scroll-margin-top: var(--s5); }
+.sec h2 { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -.025em; }
+.sec p, .sec ol { max-width: 44em; margin: var(--s4) 0 0; color: var(--fg-2); text-wrap: pretty; }
+.steps { padding-left: 1.3em; }
+.steps li { padding: var(--s1) 0; }
+.steps li::marker { color: var(--fg-3); font: 500 13px var(--mono); }
+code, kbd { font: 500 .88em var(--mono); color: var(--fg); }
+kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; }
+.cmd { margin: var(--s4) 0 0; padding: var(--s4) var(--s5); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.6; }
+.cmd code { font-size: inherit; }
+.scroll { overflow-x: auto; margin-top: var(--s5); }
+.rows { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+.rows th { padding: 0 var(--s6) var(--s3) 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; font-weight: 500; color: var(--fg-3); }
+.rows th:empty { padding: 0; }
+.rows td { padding: var(--s4) var(--s6) var(--s4) 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--fg-2); }
+.rows td:first-child { width: 1%; min-width: 9em; color: var(--fg); font-weight: 500; white-space: nowrap; }
+.rows td:last-child, .rows th:last-child { padding-right: 0; }
+.prov { display: inline-flex; align-items: center; gap: var(--s3); }
+.prov img { opacity: .8; }
+.doc-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s7); }
+.doc-grid .sec:first-child { margin-top: clamp(40px, 5vw, 64px); }
+.toc { position: sticky; top: var(--s5); align-self: start; display: flex; flex-direction: column; margin-top: clamp(40px, 5vw, 64px); font-size: 14px; color: var(--fg-2); }
+.toc a { display: inline-flex; align-items: center; min-height: 32px; transition: color .2s; }
+.toc a:hover { color: var(--fg); }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--s7); margin-top: var(--s7); }
+.plan { display: flex; flex-direction: column; padding: var(--s5) 0 var(--s7); border-top: 1px solid var(--line-2); scroll-margin-top: var(--s5); }
+.plan h2 { font-size: 17px; letter-spacing: -.01em; }
+.price { margin: var(--s4) 0 0; font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -.04em; }
+.price span { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--fg-3); }
+.plan > p:not(.price) { margin: var(--s3) 0 0; font-size: 15px; color: var(--fg-2); }
+.plan ul { margin: var(--s5) 0 var(--s6); padding: 0; list-style: none; }
+.plan li { padding: var(--s3) 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--fg-2); }
+.plan .btn { align-self: flex-start; margin-top: auto; }
+.faq { margin: 0; }
+.faq dt { margin-top: var(--s5); font-weight: 600; }
+.faq dd { max-width: 44em; margin: var(--s2) 0 0; color: var(--fg-2); }
+.next { display: flex; flex-wrap: wrap; gap: var(--s3); margin: clamp(56px, 7vw, 88px) 0 0; }
+
 /* Footer */
 .foot { display: grid; grid-template-columns: 1.6fr repeat(4, auto); gap: var(--s7) var(--s7); padding: var(--s7) 0 var(--s6); border-top: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
 .foot-brand p { margin: var(--s3) 0 0; max-width: 22em; color: var(--fg-3); }
@@ -99,16 +144,21 @@ h2 span { color: var(--fg-3); }
 .foot nav a:hover { color: var(--fg); }
 .legal { grid-column: 1 / -1; margin: 0; padding-top: var(--s5); border-top: 1px solid var(--line); font-size: 13px; color: var(--fg-3); }
 
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; row-gap: 0; }
+  .top-nav { width: 100%; justify-content: space-between; gap: var(--s3); overflow-x: auto; scrollbar-width: none; font-size: 13px; white-space: nowrap; }
+  .top-nav::-webkit-scrollbar { display: none; }
+}
 @media (max-width: 900px) {
+  .plans { grid-template-columns: 1fr; }
+  .doc-grid { grid-template-columns: 1fr; }
+  .toc { display: none; }
   .spec { grid-template-columns: repeat(2, 1fr); }
   .foot { grid-template-columns: repeat(2, 1fr); }
   .foot-brand { grid-column: 1 / -1; }
-  .top-nav a:nth-child(4) { display: none; }
 }
 @media (max-width: 560px) {
   .top { padding-top: var(--s4); padding-bottom: var(--s4); }
-  .top-nav { gap: var(--s4); }
-  .top-nav a:nth-child(1) { display: none; }
   .actions { flex-direction: column; align-self: stretch; }
   .btn { justify-content: center; width: 100%; max-width: 340px; }
   .runs { margin-top: var(--s6); }

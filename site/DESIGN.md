@@ -9,15 +9,20 @@ The first screen says what ORBIX is, gives the download, and shows what it runs 
 footer, and nothing else. Behind it is a black hole rendered
 live: every pixel follows a ray of light as gravity bends it around the hole and through the disc of matter falling
 in. The words sit inside the shadow, so everything on the page turns around them, which is the product in one picture
-(many agents and providers, one place). Reference material (features, permissions, models, FAQ, every release) lives
-in the README and the changelog, not here.
+(many agents and providers, one place). Six inner pages carry the reference: Docs, Product, Data, Cloud, Models and Plans. They are plain reading pages
+with no field, written by `node tools/site-pages.mjs`, which also puts the shared nav and footer into `index.html`.
+Edit the content in that script, never the generated HTML.
 
 ## Rules
 
-- **Layout:** the first screen is header (wordmark, Features, Docs, Changelog, Releases, GitHub), centre (kicker,
+- **Layout:** the first screen is header (wordmark, Docs, Product, Data, Cloud, Models, Plans, GitHub; one scrolling row under the wordmark on phones), centre (kicker,
   headline, one sentence, two buttons, the four agents with names, the 16 provider marks that name themselves on
-  hover) and the licence line. Then `#features` (six numbered facts on hairlines) and the footer (Product, Open
-  source, COM-X community, founder, legal line).
+  hover) and the licence line. Then `#features` (six numbered facts on hairlines) and the footer (Product,
+  Resources, COM-X community, founder, legal line).
+- **Inner pages:** header on a hairline, kicker, headline, one lead sentence, then sections of prose and tables on
+  hairlines. Plans is three columns on hairlines with the price as the only large figure. No cards, no field, no
+  pictures. The Models table is read from `src/engine/providers.mjs`. Paid plans sell support and setup only: never
+  list a feature the app does not have, and never a number that is not real.
 - **Logos:** `assets/img/brands`, white marks from @lobehub/icons-static-svg (MIT, listed in `NOTICE.md`). Only for
   agents and providers ORBIX really runs. The legal line says they belong to their owners.
 - **Type:** Google Sans Flex for everything: headline 34–64px at weight 600 and -0.045em with the second half in
