@@ -5,10 +5,11 @@ it out.)
 
 ## Direction
 
-One screen and nothing else: what ORBIX is, the download, and what it runs on. Behind it is a field drawn live on a
-canvas: streams of particles fall in from every side and settle into one orbit around the words, which is the product
-in one picture (many agents and providers, one place). The page is monochrome. Reference material (features,
-permissions, models, FAQ, every release) lives in the README and the changelog, not here.
+One screen and nothing else: what ORBIX is, the download, and what it runs on. Behind it is a black hole rendered
+live: every pixel follows a ray of light as gravity bends it around the hole and through the disc of matter falling
+in. The words sit inside the shadow, so everything on the page turns around them, which is the product in one picture
+(many agents and providers, one place). Reference material (features, permissions, models, FAQ, every release) lives
+in the README and the changelog, not here.
 
 ## Rules
 
@@ -17,10 +18,13 @@ permissions, models, FAQ, every release) lives in the README and the changelog, 
 - **Type:** Google Sans Flex for everything: headline 34–64px at weight 600 and -0.045em with the second half in
   `--fg-3`, lead 15–17px, labels 11–14px. Geist Mono only for code. ORBIX is always written in capitals.
 - **Colour:** tokens only (`--bg`, `--fg`, `--fg-2`, `--fg-3`, `--line*`, `--glass`). White for the main action. No
-  accent colour, and no pink or magenta anywhere. Dark only.
-- **Field:** `site.js` draws it on `.field` with Canvas 2D: particles on a tilted disc, seven inflow arms, a few
-  brighter lead particles, trails from a translucent clear. The pointer turns and tilts the disc a little. `.shade`
-  keeps the words clear and closes the top and bottom. No images, no WebGL, no libraries.
+  accent colour in the page itself, and no pink or magenta anywhere. Dark only.
+- **Field:** `site.js` draws it on `.field` with one WebGL 1 fragment shader: bent light rays, a disc with sheared
+  streaks, the brighter approaching side, a thin glow and lensed stars. The shadow is 42% of the height (80% of the
+  width on phones) so the words fit inside it. The pointer moves the camera a little. No images, no libraries.
+  The picture is drawn at reduced size and gets coarser by itself on a slow GPU; without WebGL the page is plain
+  dark. `.shade` softens the centre and closes the top and bottom.
+- **Colour of the field:** white-hot to warm on the far side, cool white on the near side. Nothing saturated.
 - **Motion:** the field, and the provider row sliding slowly (it stops on hover). The field pauses in hidden tabs.
   With `prefers-reduced-motion` the field is one still frame and the provider row wraps.
 - **No fake demos:** no scripted terminals, typed-out sessions, invented output, made-up numbers or logos.
