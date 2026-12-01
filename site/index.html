@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ORBIX: run every coding agent from one window</title>
   <meta name="description" content="Run Claude Code, Codex, OpenCode or the ORBIX agent with any of 17 model providers, from one window on your PC. Every agent asks before it acts, and every edit can be undone. Open source under the MIT License.">
-  <meta name="theme-color" content="#070807" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#F5F6F4" media="(prefers-color-scheme: light)">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#060707">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://orbix-agent.vercel.app/">
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -32,333 +31,61 @@
   <meta name="twitter:image:alt" content="ORBIX: run every coding agent from one window. Claude Code, Codex, OpenCode and 17 model providers.">
   <link rel="preload" href="assets/fonts/google-sans-flex-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" href="assets/img/shots/run.webp?v=7" imagesrcset="assets/img/shots/run-800.webp?v=7 800w, assets/img/shots/run-1200.webp?v=7 1200w, assets/img/shots/run.webp?v=7 1600w" imagesizes="(max-width: 1280px) calc(100vw - 32px), 1200px" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/site.css?v=44">
-  <script src="assets/js/boot.js?v=2"></script>
-  <script src="assets/js/site.js?v=12" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://orbix-agent.vercel.app/#app","name":"ORBIX","url":"https://orbix-agent.vercel.app/","description":"The unified open-source agentic development environment: the ORBIX agent with any model, plus Claude Code, Codex, OpenCode and any ACP agent on the plans you already pay for. Every agent asks before it acts.","applicationCategory":"DeveloperApplication","applicationSubCategory":"AI coding agent","operatingSystem":"Windows 10, Windows 11","processorRequirements":"x64","softwareVersion":"4","datePublished":"2026-11-21","fileSize":"116 MB","downloadUrl":"https://github.com/chsxthwik/ORBIX/releases/latest","installUrl":"https://github.com/chsxthwik/ORBIX/releases/latest","releaseNotes":"https://github.com/chsxthwik/ORBIX/blob/main/CHANGELOG.md","license":"https://github.com/chsxthwik/ORBIX/blob/main/LICENSE","codeRepository":"https://github.com/chsxthwik/ORBIX","image":"https://orbix-agent.vercel.app/assets/img/og.png","screenshot":"https://orbix-agent.vercel.app/assets/img/shots/run.webp?v=7","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://orbix-agent.vercel.app/#org"},"featureList":["Runs Claude Code, Codex, OpenCode, Gemini CLI and any ACP agent","17 model providers plus any OpenAI-compatible server","Supervised, Auto edits, Guarded and Full access permission levels","A real terminal in the side panel","Open a project in File Explorer, VS Code, Cursor, Windsurf, Zed or Windows Terminal","Undo for every file edit","Runs in separate git worktrees","ORBIX Cloud on a Linux machine you own","WSL, PowerShell or cmd.exe","No local server: nothing listens on a port","Conversation timeline; 2,000-message conversations open in a third of a second","Mica, taskbar progress, a jump list and actionable notifications","MIT licensed"],"author":{"@type":"Person","name":"QUANTUM","sameAs":["https://x.com/chsxthwik","https://linktr.ee/sxthwik"]}},{"@type":"Organization","@id":"https://orbix-agent.vercel.app/#org","name":"COM-X Innovations, Inc.","url":"https://orbix-agent.vercel.app/","logo":"https://orbix-agent.vercel.app/assets/img/icon-512.png","sameAs":["https://github.com/chsxthwik/ORBIX","https://x.com/comxhq","https://discord.gg/TcZ2MGCQ","https://t.me/rootmaxhackers"]},{"@type":"WebSite","@id":"https://orbix-agent.vercel.app/#site","url":"https://orbix-agent.vercel.app/","name":"ORBIX","publisher":{"@id":"https://orbix-agent.vercel.app/#org"},"inLanguage":"en"},{"@type":"FAQPage","@id":"https://orbix-agent.vercel.app/#faq","mainEntity":[{"@type":"Question","name":"How is it different from running Claude Code in a terminal?","acceptedAnswer":{"@type":"Answer","text":"The agent is the same, with its own login and plan. ORBIX adds what sits around it: one permission setting for every agent, an undo for every file it changes, larger tasks in their own git worktree, one review queue for all your projects, and a timeline of every step."}},{"@type":"Question","name":"Can several agents work at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each conversation and each run works on its own. Runs use their own git worktree and branch, so they never touch each other or your checkout until you apply them."}},{"@type":"Question","name":"Does it replace my editor?","acceptedAnswer":{"@type":"Answer","text":"No, it sits next to it. The project menu opens the folder in VS Code, Cursor, Windsurf, Zed, File Explorer or Windows Terminal."}},{"@type":"Question","name":"Does it run on macOS or Linux?","acceptedAnswer":{"@type":"Answer","text":"The desktop app is for Windows 10 and 11. ORBIX Cloud runs the same engine on an Ubuntu or Debian machine you own, and you open it from the Windows app."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"ORBIX has no account of its own. You bring a model: an API key from a provider, a sign-in such as your ChatGPT plan or OpenRouter, or a model running on your own PC."}},{"@type":"Question","name":"Can I use Claude Code or Codex in it?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it is installed and signed in on that computer: ORBIX finds it (Settings → Agents shows what it found) and lists it in the model picker. The agent uses its own plan or key; ORBIX does not see or store its login. OpenCode, Gemini CLI and any ACP agent work the same way."}},{"@type":"Question","name":"Will it change files or run commands without asking?","acceptedAnswer":{"@type":"Answer","text":"Not by default. Reading and searching run without asking (Settings → Preferences → Network access rules limits the sites it may read); edits and commands wait for your OK. The permission chip can let file edits run on their own (Auto edits), file edits and read-only commands such as git status (Guarded), or everything (Full access). Full access asks you to confirm first, and destructive commands (deleting folders, pushing, publishing) still ask at every level."}},{"@type":"Question","name":"Can I undo what the agent changed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every file change has its own undo, and /undo reverts a whole reply. Commands cannot be undone, which is why they ask first by default."}},{"@type":"Question","name":"Do I need WSL?","acceptedAnswer":{"@type":"Answer","text":"No. Commands, tools, MCP servers, git and hooks run in one place: a WSL distribution, or Windows with cmd.exe or PowerShell."}},{"@type":"Question","name":"Why does Windows warn about the installer?","acceptedAnswer":{"@type":"Answer","text":"The installer is not code-signed yet, so SmartScreen asks the first time. Choose More info, then Run anyway. Later updates install without the warning."}},{"@type":"Question","name":"How does it update?","acceptedAnswer":{"@type":"Answer","text":"It checks GitHub when it opens and every 4 hours, downloads in the background and installs when you close ORBIX. Restart to update, in the top right corner, installs at once. You can turn this off in Settings → About."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"ORBIX is free to use, with no subscription. Your model provider charges for its own usage, or nothing at all with a local model."}}]}]}</script>
+  <link rel="preload" as="image" type="image/webp" href="assets/img/shots/run.webp?v=7" imagesrcset="assets/img/shots/run-800.webp?v=7 800w, assets/img/shots/run-1200.webp?v=7 1200w, assets/img/shots/run.webp?v=7 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/site.css?v=45">
+  <script src="assets/js/site.js?v=13" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://orbix-agent.vercel.app/#app","name":"ORBIX","url":"https://orbix-agent.vercel.app/","description":"The unified open-source agentic development environment: the ORBIX agent with any model, plus Claude Code, Codex, OpenCode and any ACP agent on the plans you already pay for. Every agent asks before it acts.","applicationCategory":"DeveloperApplication","applicationSubCategory":"AI coding agent","operatingSystem":"Windows 10, Windows 11","processorRequirements":"x64","softwareVersion":"4.0.1","datePublished":"2026-11-21","fileSize":"116 MB","downloadUrl":"https://github.com/chsxthwik/ORBIX/releases/latest","installUrl":"https://github.com/chsxthwik/ORBIX/releases/latest","releaseNotes":"https://github.com/chsxthwik/ORBIX/blob/main/CHANGELOG.md","license":"https://github.com/chsxthwik/ORBIX/blob/main/LICENSE","codeRepository":"https://github.com/chsxthwik/ORBIX","image":"https://orbix-agent.vercel.app/assets/img/og.png","screenshot":"https://orbix-agent.vercel.app/assets/img/shots/run.webp?v=7","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://orbix-agent.vercel.app/#org"},"featureList":["Runs Claude Code, Codex, OpenCode, Gemini CLI and any ACP agent","17 model providers plus any OpenAI-compatible server","Supervised, Auto edits, Guarded and Full access permission levels","A real terminal in the side panel","Open a project in File Explorer, VS Code, Cursor, Windsurf, Zed or Windows Terminal","Undo for every file edit","Runs in separate git worktrees","ORBIX Cloud on a Linux machine you own","WSL, PowerShell or cmd.exe","No local server: nothing listens on a port","Conversation timeline; 2,000-message conversations open in a third of a second","Mica, taskbar progress, a jump list and actionable notifications","MIT licensed"],"author":{"@type":"Person","name":"QUANTUM","sameAs":["https://x.com/chsxthwik","https://linktr.ee/sxthwik"]}},{"@type":"Organization","@id":"https://orbix-agent.vercel.app/#org","name":"COM-X Innovations, Inc.","url":"https://orbix-agent.vercel.app/","logo":"https://orbix-agent.vercel.app/assets/img/icon-512.png","sameAs":["https://github.com/chsxthwik/ORBIX","https://x.com/comxhq","https://discord.gg/TcZ2MGCQ","https://t.me/rootmaxhackers"]},{"@type":"WebSite","@id":"https://orbix-agent.vercel.app/#site","url":"https://orbix-agent.vercel.app/","name":"ORBIX","publisher":{"@id":"https://orbix-agent.vercel.app/#org"},"inLanguage":"en"}]}</script>
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <div class="stage" data-stage aria-hidden="true">
+      <img class="far" src="assets/img/shots/run.webp?v=7" srcset="assets/img/shots/run-800.webp?v=7 800w, assets/img/shots/run-1200.webp?v=7 1200w, assets/img/shots/run.webp?v=7 1600w" sizes="100vw" width="1600" height="1012" alt="" decoding="async" fetchpriority="high">
+      <img class="near" src="assets/img/shots/run.webp?v=7" srcset="assets/img/shots/run-800.webp?v=7 800w, assets/img/shots/run-1200.webp?v=7 1200w, assets/img/shots/run.webp?v=7 1600w" sizes="100vw" width="1600" height="1012" alt="" decoding="async">
+      <img class="core" src="assets/img/shots/run.webp?v=7" srcset="assets/img/shots/run-800.webp?v=7 800w, assets/img/shots/run-1200.webp?v=7 1200w, assets/img/shots/run.webp?v=7 1600w" sizes="100vw" width="1600" height="1012" alt="" decoding="async">
+      <div class="shade"></div>
+    </div>
 
-  <header class="top">
-    <div class="top-in">
+    <header class="top">
       <a class="brand" href="./" aria-label="ORBIX, home"><svg class="wm" viewBox="0 -1470 6580 1500" width="79" height="18" aria-hidden="true" focusable="false"><path d="M818 34Q509 34 293 -177Q76 -388 76 -718Q76 -1048 294 -1257Q511 -1466 817 -1466Q1123 -1466 1341 -1256Q1558 -1046 1558 -718Q1558 -392 1342 -179Q1126 34 818 34ZM817 -224Q1019 -224 1155 -364Q1290 -504 1290 -718Q1290 -934 1154 -1071Q1017 -1208 817 -1208Q618 -1208 481 -1070Q345 -932 345 -718Q345 -503 480 -363Q616 -224 817 -224ZM1907 0Q1907 0 1907 0Q1907 0 1907 0V-1432Q1907 -1432 1907 -1432Q1907 -1432 1907 -1432H2444Q2644 -1432 2785 -1307Q2926 -1183 2926 -982Q2926 -787 2789 -661Q2653 -536 2432 -536H2024V-740H2421Q2518 -740 2588 -805Q2658 -870 2658 -972Q2658 -1064 2591 -1128Q2524 -1192 2431 -1192H2173V0Q2173 0 2173 0Q2173 0 2173 0ZM2699 0Q2699 0 2699 0Q2699 0 2699 0L2274 -647L2559 -657L3013 0Q3013 0 3013 0Q3013 0 3013 0ZM3295 0Q3295 0 3295 0Q3295 0 3295 0V-1432Q3295 -1432 3295 -1432Q3295 -1432 3295 -1432H3873Q4050 -1432 4171 -1324Q4292 -1216 4292 -1054Q4292 -944 4237 -864Q4183 -784 4091 -743V-737Q4202 -703 4272 -614Q4342 -525 4342 -406Q4342 -234 4217 -117Q4093 0 3906 0ZM3561 -222H3864Q3951 -222 4012 -281Q4073 -341 4073 -427Q4073 -515 4010 -572Q3946 -629 3857 -629H3481V-828H3831Q3919 -828 3976 -883Q4033 -939 4033 -1017Q4033 -1095 3977 -1150Q3922 -1205 3838 -1205H3561ZM4683 0Q4683 0 4683 0Q4683 0 4683 0V-1432Q4683 -1432 4683 -1432Q4683 -1432 4683 -1432H4952Q4952 -1432 4952 -1432Q4952 -1432 4952 -1432V0Q4952 0 4952 0Q4952 0 4952 0ZM6246 0Q6246 0 6246 0Q6246 0 6246 0L5840 -617H5810L5264 -1432Q5264 -1432 5264 -1432Q5264 -1432 5264 -1432H5574Q5574 -1432 5574 -1432Q5574 -1432 5574 -1432L5944 -853H5981L6558 0Q6558 0 6558 0Q6558 0 6558 0ZM5243 0Q5243 0 5243 0Q5243 0 5243 0L5807 -853H5840L6219 -1432Q6219 -1432 6219 -1432Q6219 -1432 6219 -1432H6513Q6513 -1432 6513 -1432Q6513 -1432 6513 -1432L5971 -617H5943L5535 0Q5535 0 5535 0Q5535 0 5535 0Z"/></svg></a>
-      <nav class="top-nav" aria-label="Sections">
-        <a href="#features">Features</a>
-        <a href="#agents">Agents</a>
-        <a href="#permissions">Permissions</a>
-        <a href="#install">Install</a>
-        <a href="#faq">FAQ</a>
-        <a href="#community">Community</a>
+      <nav class="top-nav" aria-label="ORBIX">
         <a href="https://github.com/chsxthwik/ORBIX#readme">Docs</a>
+        <a href="https://github.com/chsxthwik/ORBIX/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/chsxthwik/ORBIX">GitHub</a>
       </nav>
-      <div class="top-act">
-        <a class="icon-btn" href="https://github.com/chsxthwik/ORBIX" aria-label="ORBIX on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
-        <a class="btn sm" href="https://github.com/chsxthwik/ORBIX/releases/latest">Download</a>
-        <details class="menu">
-          <summary aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7h14M3 13h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>
-          <nav class="menu-panel" aria-label="Sections, menu">
-            <a href="#features">Features</a>
-            <a href="#agents">Agents</a>
-            <a href="#permissions">Permissions</a>
-            <a href="#install">Install</a>
-            <a href="#faq">Questions</a>
-            <a href="#community">Community</a>
-            <a href="https://github.com/chsxthwik/ORBIX#readme">Docs</a>
-            <a href="https://github.com/chsxthwik/ORBIX">GitHub</a>
-          </nav>
-        </details>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-t">
-      <canvas class="field" data-field aria-hidden="true"></canvas>
-      <div class="hero-in wrap">
-        <a class="news" href="https://github.com/chsxthwik/ORBIX/releases/latest"><span class="news-tag">ORBIX 4</span><span>Claude Code, Codex and OpenCode now run inside ORBIX</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <h1 id="hero-t">Run every coding agent from one window.</h1>
-        <p class="hero-lead">Use Claude Code, Codex and OpenCode on the plans you already pay for, or the ORBIX agent with any of 17 model providers. Every agent asks before it changes a file, and every edit can be undone.</p>
-        <div class="actions">
-          <a class="btn lg" href="https://github.com/chsxthwik/ORBIX/releases/latest"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.4 4.35 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.35z"/></svg>Download for Windows</a>
-          <a class="btn lg ghost" href="https://github.com/chsxthwik/ORBIX"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View on GitHub</a>
-        </div>
-        <p class="hero-meta">Free and open source under the MIT License. Windows 10 and 11.</p>
+    <main id="main" class="hero">
+      <h1>Run every coding agent <span>from one window.</span></h1>
+      <p class="lead">On the plans you already pay for, or with any of 17 model providers. Every agent asks before it changes a file, and every edit can be undone.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/chsxthwik/ORBIX/releases/latest"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.4 4.35 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.35z"/></svg>Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/chsxthwik/ORBIX"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View on GitHub</a>
       </div>
-      <figure class="hero-shot wrap">
-        <div class="frame">
-          <img src="assets/img/shots/run.webp?v=7" srcset="assets/img/shots/run-800.webp?v=7 800w, assets/img/shots/run-1200.webp?v=7 1200w, assets/img/shots/run.webp?v=7 1600w" sizes="(max-width: 1280px) calc(100vw - 32px), 1200px" alt="ORBIX showing a finished run: the timeline of every step on the left, the walkthrough of what changed on the right, and Apply changes and Discard above them." width="1600" height="1012" fetchpriority="high" decoding="async">
-        </div>
-      </figure>
-    </section>
-
-    <section id="agents" class="agents wrap" aria-labelledby="agents-t">
-      <h2 id="agents-t" class="agents-t">Works with the agents you already use</h2>
-      <ul class="agent-list">
-        <li class="own">ORBIX agent</li>
-        <li>Claude Code</li>
-        <li>Codex</li>
-        <li>OpenCode</li>
-        <li>Gemini CLI</li>
-        <li>Any ACP agent</li>
-      </ul>
-      <p class="agents-note">Each agent keeps its own login, tools and history. ORBIX shows its work as steps, asks before it acts, and picks the session up again when you come back.</p>
-    </section>
-
-    <div id="features">
-      <section class="story wrap" aria-labelledby="s1-t">
-        <div class="story-text">
-          <p class="eyebrow">Conversations</p>
-          <h2 id="s1-t">See what the agent did, then keep it or undo it.</h2>
-          <p>The steps fold into one line you can open. Changed files sit under the answer with Review and Undo all, whichever agent did the work.</p>
-          <ul class="facts">
-            <li>Every file edit has its own undo, and <code>/undo</code> reverts a whole reply.</li>
-            <li>Each reply shows its model, time and tokens per second.</li>
-            <li>A 2,000-message conversation opens in a third of a second.</li>
-          </ul>
-        </div>
-        <figure class="story-shot"><div class="frame"><img src="assets/img/shots/story-done.webp?v=2" srcset="assets/img/shots/story-done-900.webp?v=2 900w, assets/img/shots/story-done.webp?v=2 1800w" sizes="(max-width: 980px) calc(100vw - 32px), 700px" alt="A finished reply in ORBIX: one Worked for line with what was read, run and changed, the answer, and the changed file with Review and Undo all." width="1800" height="1360" loading="lazy" decoding="async"></div></figure>
-      </section>
-
-      <section class="story flip wrap" aria-labelledby="s2-t">
-        <div class="story-text">
-          <p class="eyebrow">Runs</p>
-          <h2 id="s2-t">Hand off a bigger task and review it like a pull request.</h2>
-          <p>A run reads the code and writes a plan first. Once you approve it, the agent works in its own git worktree and branch, so your checkout is untouched until you apply.</p>
-          <ul class="facts">
-            <li>Comment on any part of the plan to get a new revision.</li>
-            <li>Several runs can work at the same time.</li>
-            <li>Apply merges into your branch and keeps your uncommitted work.</li>
-          </ul>
-        </div>
-        <figure class="story-shot"><div class="frame"><img src="assets/img/shots/story-run-changes.webp?v=2" srcset="assets/img/shots/story-run-changes-900.webp?v=2 922w, assets/img/shots/story-run-changes.webp?v=2 1845w" sizes="(max-width: 980px) calc(100vw - 32px), 700px" alt="A run's Changes tab: three changed files with their line counts and the diff of src/auth.js." width="1845" height="1410" loading="lazy" decoding="async"></div></figure>
-      </section>
-
-      <section class="story wrap" aria-labelledby="s3-t">
-        <div class="story-text">
-          <p class="eyebrow">Review</p>
-          <h2 id="s3-t">One queue for everything that waits on you.</h2>
-          <p>Approvals, plans and finished changes from every project land in one list, with the buttons right there. Press <kbd>Ctrl</kbd>+<kbd>3</kbd> from anywhere.</p>
-          <ul class="facts">
-            <li>Allow once, allow for the conversation, or deny.</li>
-            <li>Interrupted runs come back after a restart.</li>
-            <li>Nothing lands in your branch until you say so.</li>
-          </ul>
-        </div>
-        <figure class="story-shot"><div class="frame"><img src="assets/img/shots/story-review-queue.webp?v=2" srcset="assets/img/shots/story-review-queue-900.webp?v=2 915w, assets/img/shots/story-review-queue.webp?v=2 1830w" sizes="(max-width: 980px) calc(100vw - 32px), 700px" alt="The Review queue with an approval waiting in a conversation and a finished run ready to apply." width="1830" height="1080" loading="lazy" decoding="async"></div></figure>
-      </section>
-
-      <section class="story flip wrap" aria-labelledby="s4-t">
-        <div class="story-text">
-          <p class="eyebrow">Loops</p>
-          <h2 id="s4-t">Prompts that run on a schedule.</h2>
-          <p>Write it as a sentence, like “every weekday at 9am, run the tests”. Each run is a normal conversation, so it still waits for your approval unless you allow more.</p>
-          <ul class="facts">
-            <li>Every few minutes, hourly, daily, on weekdays or weekly.</li>
-            <li>Run now, edit or pause from one page.</li>
-          </ul>
-        </div>
-        <figure class="story-shot"><div class="frame"><img src="assets/img/shots/story-automations.webp?v=2" srcset="assets/img/shots/story-automations-900.webp?v=2 907w, assets/img/shots/story-automations.webp?v=2 1815w" sizes="(max-width: 980px) calc(100vw - 32px), 700px" alt="The Loops page with a weekday test report at 09:00 and a weekly dependency check that is turned off." width="1815" height="900" loading="lazy" decoding="async"></div></figure>
-      </section>
-    </div>
-
-    <section id="permissions" class="band" aria-labelledby="perm-t">
-      <div class="wrap perm mode-ask">
-        <div class="perm-text">
-          <p class="eyebrow">Permissions</p>
-          <h2 id="perm-t">Nothing runs until you say so.</h2>
-          <p>Reading and searching are free. File edits and commands follow one setting in the message box, the same for every agent. Try each level:</p>
-          <div class="seg" role="tablist" aria-label="Permission level">
-            <button type="button" role="tab" id="pm-ask" aria-controls="pm-panel" aria-selected="true" data-mode="ask">Supervised</button>
-            <button type="button" role="tab" id="pm-edits" aria-controls="pm-panel" aria-selected="false" tabindex="-1" data-mode="edits">Auto edits</button>
-            <button type="button" role="tab" id="pm-safe" aria-controls="pm-panel" aria-selected="false" tabindex="-1" data-mode="safe">Guarded</button>
-            <button type="button" role="tab" id="pm-auto" aria-controls="pm-panel" aria-selected="false" tabindex="-1" data-mode="auto">Full access</button>
-          </div>
-          <p class="perm-desc" aria-live="polite">
-            <span class="m-ask">Each file edit and command waits for your OK. This is the default.</span>
-            <span class="m-edits">File edits run without asking, and each can be undone. Commands wait for your OK.</span>
-            <span class="m-safe">File edits and read-only commands run: <code>ls</code>, <code>grep</code>, <code>git status</code>, <code>git diff</code>, <code>git log</code>. Anything chained, redirected or that writes waits for your OK.</span>
-            <span class="m-auto">Edits and commands run without asking, also outside the project. Turning it on asks you to confirm. Destructive commands still ask.</span>
-          </p>
-        </div>
-        <div class="perm-card" id="pm-panel" role="tabpanel" aria-labelledby="pm-ask">
-          <div class="perm-bar"><span>shop-api</span><span class="perm-chip"><svg class="m-ask" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><svg class="m-edits" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><svg class="m-safe" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.5 3 3.5v4c0 3 2.1 5.6 5 6.5 2.9-.9 5-3.5 5-6.5v-4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="m5.8 8 1.6 1.6 2.9-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="m-auto" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 2.8 8 1.5l5 2v4c0 1.1-.3 2.2-.8 3.1M10.9 12.4A7 7 0 0 1 8 14c-2.9-.9-5-3.5-5-6.5V3.8M1.5 1.5l13 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="m-ask">Supervised</b><b class="m-edits">Auto edits</b><b class="m-safe">Guarded</b><b class="m-auto">Full access</b></span></div>
-          <ul class="perm-rows">
-            <li><span class="pr-what">Read and search the project</span><span class="st run">Runs</span></li>
-            <li><span class="pr-what">Edit <code>src/auth.js</code></span><span class="st ask m-ask">Asks you</span><span class="st run m-edits">Runs, can be undone</span><span class="st run m-safe">Runs, can be undone</span><span class="st run m-auto">Runs, can be undone</span></li>
-            <li><span class="pr-what">Run <code>git status</code></span><span class="st ask m-ask">Asks you</span><span class="st ask m-edits">Asks you</span><span class="st run m-safe">Runs</span><span class="st run m-auto">Runs</span></li>
-            <li><span class="pr-what">Run <code>npm test</code></span><span class="st ask m-ask">Asks you</span><span class="st ask m-edits">Asks you</span><span class="st ask m-safe">Asks you</span><span class="st run m-auto">Runs</span></li>
-            <li><span class="pr-what">Edit a file outside the project</span><span class="st ask m-ask">Asks you</span><span class="st ask m-edits">Asks you</span><span class="st ask m-safe">Asks you</span><span class="st run m-auto">Runs</span></li>
-            <li><span class="pr-what">Delete a folder, push or publish</span><span class="st ask">Asks you</span></li>
-          </ul>
-          <p class="perm-foot"><span><kbd>1</kbd> allow once</span><span><kbd>2</kbd> allow in this conversation</span><span><kbd>Esc</kbd> deny</span></p>
-        </div>
+      <div class="agents">
+        <p class="agents-t" id="agents-t">Works with</p>
+        <ul aria-labelledby="agents-t">
+          <li>ORBIX agent</li><li>Claude Code</li><li>Codex</li><li>OpenCode</li><li>Gemini CLI</li><li>Any ACP agent</li>
+        </ul>
       </div>
-    </section>
+    </main>
 
-    <section id="models" class="wrap split-sec" aria-labelledby="models-t">
-      <div class="split-head">
-        <p class="eyebrow">Models</p>
-        <h2 id="models-t">Bring your own model.</h2>
-        <p>17 providers and any OpenAI-compatible server. Model lists come live from each provider, and keys are checked before they are saved.</p>
-      </div>
-      <div class="connect">
-        <div><h3>Sign in</h3><p>ChatGPT Plus or Pro, xAI, OpenCode or OpenRouter, with no API key.</p></div>
-        <div><h3>Paste a key</h3><p>Encrypted for your Windows account and sent only to its own provider.</p></div>
-        <div><h3>Run it locally</h3><p>Ollama or LM Studio, so your messages and code never leave your PC.</p></div>
-      </div>
-      <ul class="providers" aria-label="Model providers">
-        <li>Anthropic</li><li>OpenAI</li><li>Google Gemini</li><li>xAI</li><li>OpenRouter</li><li>OpenCode</li><li>Groq</li><li>Mistral</li><li>DeepSeek</li><li>Together AI</li><li>Fireworks AI</li><li>Cerebras</li><li>Moonshot</li><li>Z.ai</li><li>Qwen</li><li>Ollama</li><li>LM Studio</li><li>Any OpenAI-compatible server</li>
-      </ul>
-    </section>
-
-    <section class="wrap split-sec" aria-labelledby="more-t">
-      <div class="split-head">
-        <p class="eyebrow">Also in the box</p>
-        <h2 id="more-t">Everything else you need next to the agent.</h2>
-      </div>
-      <dl class="spec">
-        <div><dt>Terminal</dt><dd>Real shells beside the conversation, in WSL, Linux or PowerShell. Two side by side with Split.</dd></div>
-        <div><dt>Changes</dt><dd>Every edit as a diff next to the chat. Stage, discard and commit without leaving.</dd></div>
-        <div><dt>Plugins and skills</dt><dd>MCP servers like Playwright, GitHub and Context7 in one click, and skills as plain files.</dd></div>
-        <div><dt>Built-in browser</dt><dd>The web apps running on your PC next to the conversation, with a phone-size view.</dd></div>
-        <div><dt>Context meter</dt><dd>What fills the model’s window and what it costs, with Compact one click away.</dd></div>
-        <div><dt>ORBIX Cloud</dt><dd>The same engine on a Linux machine you own, so work continues while your PC is off.</dd></div>
-        <div><dt>Built for Windows</dt><dd>A real installer with no admin rights, keys sealed with DPAPI, and updates verified with SHA-512.</dd></div>
-        <div><dt>Project menu</dt><dd>Open the project in File Explorer, VS Code, Cursor, Zed or Windows Terminal, and run its scripts.</dd></div>
-        <div><dt>Themes</dt><dd>Dark, Light and Graphite, plus Tokyo Night, Catppuccin, Nord, Dracula and more.</dd></div>
-      </dl>
-    </section>
-
-    <section id="privacy" class="wrap split-sec" aria-labelledby="privacy-t">
-      <div class="split-head">
-        <p class="eyebrow">Open source and private</p>
-        <h2 id="privacy-t">No account, no telemetry, no server of ours.</h2>
-        <p>ORBIX runs on your PC. Your conversations and settings are plain files in <code>%LOCALAPPDATA%\ORBIX</code>, and nothing listens on a port.</p>
-      </div>
-      <dl class="spec trust">
-        <div><dt>MIT licensed</dt><dd>Every line is on GitHub. Read it, build it from source or fork it.</dd></div>
-        <div><dt>Your plans, your keys</dt><dd>Claude Code, Codex and OpenCode keep their own login, which ORBIX never sees. Keys you paste are sealed for your Windows account.</dd></div>
-        <div><dt>Verified updates</dt><dd>Updates come from GitHub releases and are checked with SHA-512 before they install. You can turn them off.</dd></div>
-      </dl>
-      <div class="ledger">
-        <div>
-          <h3>Stays on your PC</h3>
-          <ul>
-            <li>API keys, encrypted for your Windows account and never logged</li>
-            <li>Conversations, settings and the engine itself</li>
-            <li>Everything, when you use Ollama or LM Studio</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Leaves only when you use it</h3>
-          <ul>
-            <li>Your messages and the files the agent reads, to the provider you chose</li>
-            <li>Web reads and searches, when the agent uses them</li>
-            <li>Update checks to GitHub, which you can turn off</li>
-          </ul>
-        </div>
-      </div>
-      <p class="fine">Approvals are a checkpoint, not a sandbox: the agent runs with your user permissions. To report a vulnerability, see <a class="u" href="https://github.com/chsxthwik/ORBIX/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-    </section>
-
-    <section id="install" class="install" aria-labelledby="install-t">
-      <canvas class="field" data-field="soft" aria-hidden="true"></canvas>
-      <div class="wrap install-in">
-        <div class="install-text">
-          <h2 id="install-t">Start in a minute.</h2>
-          <ol class="steps">
-            <li><span>Run the installer. It installs for your account, with no admin rights. If SmartScreen asks, choose More info, then Run anyway.</span></li>
-            <li><span>Press <kbd>Ctrl</kbd>+<kbd>,</kbd> and connect a model, or let ORBIX find Claude Code, Codex or OpenCode.</span></li>
-            <li><span>Open a project folder, describe a task and press Enter.</span></li>
-          </ol>
-          <div class="actions">
-            <a class="btn lg" href="https://github.com/chsxthwik/ORBIX/releases/latest"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.4 4.35 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.35z"/></svg>Download for Windows</a>
-          </div>
-          <p class="hero-meta">ORBIX 4, 116 MB. It updates itself from GitHub releases.</p>
-        </div>
-        <div class="install-alt">
-          <div class="alt">
-            <h3>On a server you own</h3>
-            <p>ORBIX Cloud on Ubuntu or Debian. Open it from the app under Settings, Machines.</p>
-            <div class="cmd"><span class="cmd-p" aria-hidden="true">$</span><code id="cmd-cloud">curl -fsSL https://orbix-agent.vercel.app/install.sh | bash</code><button type="button" class="copy" data-copy="cmd-cloud" aria-label="Copy the ORBIX Cloud install command"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copy</span></button></div>
-            <p class="fine"><a class="u" href="install.sh">Read the script</a> before you run it.</p>
-          </div>
-          <div class="alt">
-            <h3>From source</h3>
-            <p>Plain modules with no build step. Needs Node.js 22 or newer.</p>
-            <div class="cmd"><span class="cmd-p" aria-hidden="true">$</span><code id="cmd-src">git clone https://github.com/chsxthwik/ORBIX &amp;&amp; cd ORBIX &amp;&amp; npm i &amp;&amp; npm start</code><button type="button" class="copy" data-copy="cmd-src" aria-label="Copy the commands to run ORBIX from source"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copy</span></button></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq" class="wrap split-sec" aria-labelledby="faq-t">
-      <div class="split-head">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-t">Before you install.</h2>
-      </div>
-      <div class="faq">
-        <details><summary>How is it different from running Claude Code in a terminal?</summary><p>The agent is the same, with its own login and plan. ORBIX adds what sits around it: one permission setting for every agent, an undo for every file it changes, larger tasks in their own git worktree, one review queue for all your projects, and a timeline of every step.</p></details>
-        <details><summary>Can several agents work at the same time?</summary><p>Yes. Each conversation and each run works on its own. Runs use their own git worktree and branch, so they never touch each other or your checkout until you apply them.</p></details>
-        <details><summary>Does it replace my editor?</summary><p>No, it sits next to it. The project menu opens the folder in VS Code, Cursor, Windsurf, Zed, File Explorer or Windows Terminal.</p></details>
-        <details><summary>Does it run on macOS or Linux?</summary><p>The desktop app is for Windows 10 and 11. ORBIX Cloud runs the same engine on an Ubuntu or Debian machine you own, and you open it from the Windows app.</p></details>
-        <details><summary>Do I need an account?</summary><p>ORBIX has no account of its own. You bring a model: an API key from a provider, a sign-in such as your ChatGPT plan or OpenRouter, or a model running on your own PC.</p></details>
-        <details><summary>Can I use Claude Code or Codex in it?</summary><p>Yes, if it is installed and signed in on that computer: ORBIX finds it (Settings → Agents shows what it found) and lists it in the model picker. The agent uses its own plan or key; ORBIX does not see or store its login. OpenCode, Gemini CLI and any ACP agent work the same way.</p></details>
-        <details><summary>Will it change files or run commands without asking?</summary><p>Not by default. Reading and searching run without asking (Settings → Preferences → Network access rules limits the sites it may read); edits and commands wait for your OK. The permission chip can let file edits run on their own (Auto edits), file edits and read-only commands such as git status (Guarded), or everything (Full access). Full access asks you to confirm first, and destructive commands (deleting folders, pushing, publishing) still ask at every level.</p></details>
-        <details><summary>Can I undo what the agent changed?</summary><p>Yes. Every file change has its own undo, and /undo reverts a whole reply. Commands cannot be undone, which is why they ask first by default.</p></details>
-        <details><summary>Do I need WSL?</summary><p>No. Commands, tools, MCP servers, git and hooks run in one place: a WSL distribution, or Windows with cmd.exe or PowerShell.</p></details>
-        <details><summary>Why does Windows warn about the installer?</summary><p>The installer is not code-signed yet, so SmartScreen asks the first time. Choose More info, then Run anyway. Later updates install without the warning.</p></details>
-        <details><summary>How does it update?</summary><p>It checks GitHub when it opens and every 4 hours, downloads in the background and installs when you close ORBIX. Restart to update, in the top right corner, installs at once. You can turn this off in Settings → About.</p></details>
-        <details><summary>Is it free?</summary><p>ORBIX is free to use, with no subscription. Your model provider charges for its own usage, or nothing at all with a local model.</p></details>
-      </div>
-    </section>
-
-    <section id="community" class="wrap split-sec community" aria-labelledby="comm-t">
-      <div class="split-head">
-        <p class="eyebrow">Community</p>
-        <h2 id="comm-t">Join the <span class="nw">COM-X</span> community.</h2>
-        <p>The main place for everyone who uses ORBIX: ask questions, report bugs, request features and share what you built.</p>
-      </div>
-      <ul class="links">
-        <li><a href="https://discord.gg/TcZ2MGCQ" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg><span><b>Discord</b>Help and discussion</span></a></li>
-        <li><a href="https://t.me/rootmaxhackers" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11.94 0A12 12 0 1 0 24 12 12 12 0 0 0 11.94 0Zm5.88 8.2-1.97 9.3c-.15.65-.54.81-1.08.5l-3-2.21-1.45 1.39c-.16.16-.29.3-.6.3l.21-3.05 5.56-5.02c.24-.21-.05-.33-.38-.12l-6.87 4.32-2.96-.92c-.64-.2-.66-.64.14-.95l11.57-4.46c.53-.2 1 .13.83.92Z"/></svg><span><b>Telegram</b>Release news</span></a></li>
-        <li><a href="https://x.com/comxhq" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41Z"/></svg><span><b>X</b>Updates from COM-X</span></a></li>
-        <li><a href="https://github.com/chsxthwik/ORBIX/issues"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span><b>GitHub issues</b>Bugs and feature requests</span></a></li>
-      </ul>
-      <p class="founder">Created by <b>QUANTUM</b>, founder and CEO of COM-X. Follow on <a class="u" href="https://x.com/chsxthwik" rel="noopener">X</a> or <a class="u" href="https://linktr.ee/sxthwik" rel="noopener">Linktree</a>.</p>
-    </section>
-    <section class="final" aria-labelledby="final-t">
-      <canvas class="field" data-field="soft" aria-hidden="true"></canvas>
-      <div class="wrap final-in">
-        <h2 id="final-t">Give your next task to an agent you can watch.</h2>
-        <p>Free, open source and running on your PC in a minute.</p>
-        <div class="actions">
-          <a class="btn lg" href="https://github.com/chsxthwik/ORBIX/releases/latest"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zM11.4 4.35 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.35z"/></svg>Download for Windows</a>
-          <a class="btn lg ghost" href="https://github.com/chsxthwik/ORBIX"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Star on GitHub</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <div class="foot-brand">
-        <a class="brand" href="./" aria-label="ORBIX, home"><svg class="wm" viewBox="0 -1470 6580 1500" width="79" height="18" aria-hidden="true" focusable="false"><path d="M818 34Q509 34 293 -177Q76 -388 76 -718Q76 -1048 294 -1257Q511 -1466 817 -1466Q1123 -1466 1341 -1256Q1558 -1046 1558 -718Q1558 -392 1342 -179Q1126 34 818 34ZM817 -224Q1019 -224 1155 -364Q1290 -504 1290 -718Q1290 -934 1154 -1071Q1017 -1208 817 -1208Q618 -1208 481 -1070Q345 -932 345 -718Q345 -503 480 -363Q616 -224 817 -224ZM1907 0Q1907 0 1907 0Q1907 0 1907 0V-1432Q1907 -1432 1907 -1432Q1907 -1432 1907 -1432H2444Q2644 -1432 2785 -1307Q2926 -1183 2926 -982Q2926 -787 2789 -661Q2653 -536 2432 -536H2024V-740H2421Q2518 -740 2588 -805Q2658 -870 2658 -972Q2658 -1064 2591 -1128Q2524 -1192 2431 -1192H2173V0Q2173 0 2173 0Q2173 0 2173 0ZM2699 0Q2699 0 2699 0Q2699 0 2699 0L2274 -647L2559 -657L3013 0Q3013 0 3013 0Q3013 0 3013 0ZM3295 0Q3295 0 3295 0Q3295 0 3295 0V-1432Q3295 -1432 3295 -1432Q3295 -1432 3295 -1432H3873Q4050 -1432 4171 -1324Q4292 -1216 4292 -1054Q4292 -944 4237 -864Q4183 -784 4091 -743V-737Q4202 -703 4272 -614Q4342 -525 4342 -406Q4342 -234 4217 -117Q4093 0 3906 0ZM3561 -222H3864Q3951 -222 4012 -281Q4073 -341 4073 -427Q4073 -515 4010 -572Q3946 -629 3857 -629H3481V-828H3831Q3919 -828 3976 -883Q4033 -939 4033 -1017Q4033 -1095 3977 -1150Q3922 -1205 3838 -1205H3561ZM4683 0Q4683 0 4683 0Q4683 0 4683 0V-1432Q4683 -1432 4683 -1432Q4683 -1432 4683 -1432H4952Q4952 -1432 4952 -1432Q4952 -1432 4952 -1432V0Q4952 0 4952 0Q4952 0 4952 0ZM6246 0Q6246 0 6246 0Q6246 0 6246 0L5840 -617H5810L5264 -1432Q5264 -1432 5264 -1432Q5264 -1432 5264 -1432H5574Q5574 -1432 5574 -1432Q5574 -1432 5574 -1432L5944 -853H5981L6558 0Q6558 0 6558 0Q6558 0 6558 0ZM5243 0Q5243 0 5243 0Q5243 0 5243 0L5807 -853H5840L6219 -1432Q6219 -1432 6219 -1432Q6219 -1432 6219 -1432H6513Q6513 -1432 6513 -1432Q6513 -1432 6513 -1432L5971 -617H5943L5535 0Q5535 0 5535 0Q5535 0 5535 0Z"/></svg></a>
-        <p>The unified open-source ADE, developed by COM-X Innovations, Inc.</p>
-      </div>
-      <nav aria-label="Footer">
-        <div><p class="foot-h">Product</p><a href="https://github.com/chsxthwik/ORBIX/releases/latest">Download</a><a href="https://github.com/chsxthwik/ORBIX/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/chsxthwik/ORBIX#readme">Docs</a><a href="install.sh">ORBIX Cloud script</a></div>
-        <div><p class="foot-h">Source</p><a href="https://github.com/chsxthwik/ORBIX">GitHub</a><a href="https://github.com/chsxthwik/ORBIX/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/chsxthwik/ORBIX/blob/main/CONTRIBUTING.md">Contributing</a><a href="https://github.com/chsxthwik/ORBIX/blob/main/SECURITY.md">Security</a><a href="https://github.com/chsxthwik/ORBIX/blob/main/LICENSE">MIT License</a></div>
-        <div><p class="foot-h">COM-X community</p><a href="https://discord.gg/TcZ2MGCQ" rel="noopener">Discord</a><a href="https://t.me/rootmaxhackers" rel="noopener">Telegram</a><a href="https://x.com/comxhq" rel="noopener">X</a><a href="https://github.com/chsxthwik/ORBIX/issues">Report a problem</a></div>
-        <div><p class="foot-h">Founder</p><span class="who">QUANTUM</span><a href="https://x.com/chsxthwik" rel="noopener">X</a><a href="https://linktr.ee/sxthwik" rel="noopener">Linktree</a></div>
+    <footer class="foot">
+      <nav class="links" aria-label="COM-X community">
+        <b>COM-X community</b>
+        <a href="https://discord.gg/TcZ2MGCQ">Discord</a>
+        <a href="https://t.me/rootmaxhackers">Telegram</a>
+        <a href="https://x.com/comxhq">X</a>
+        <a href="https://github.com/chsxthwik/ORBIX/issues">Report a bug</a>
       </nav>
-    </div>
-    <div class="wrap foot-base">
-      <p>© 2026 QUANTUM, COM-X Innovations, Inc. MIT License.</p>
-      <div class="theme-seg" role="radiogroup" aria-label="Colour theme"><button type="button" role="radio" data-theme-pick="system" aria-checked="true">System</button><button type="button" role="radio" data-theme-pick="light" aria-checked="false">Light</button><button type="button" role="radio" data-theme-pick="dark" aria-checked="false">Dark</button></div>
-    </div>
-  </footer>
+      <p class="foot-mid">Free and open source under the MIT License, for Windows 10 and 11.</p>
+      <nav class="links end" aria-label="QUANTUM, founder and CEO">
+        <b>QUANTUM, founder and CEO</b>
+        <a href="https://x.com/chsxthwik">X</a>
+        <a href="https://linktr.ee/sxthwik">Linktree</a>
+      </nav>
+    </footer>
+  </div>
 </body>
 </html>
