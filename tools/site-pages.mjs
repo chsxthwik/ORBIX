@@ -14,7 +14,8 @@ const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site
 const ORIGIN = 'https://orbix-agent.vercel.app';
 const REPO = 'https://github.com/chsxthwik/ORBIX';
 const CONTACT = 'https://x.com/chsxthwik';
-const CSS_V = 50;
+const CSS_V = 51;
+const JS_V = 17;
 
 const index = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
 const WORDMARK = index.match(/<svg class="wm"[\s\S]*?<\/svg>/)[0];
@@ -29,7 +30,6 @@ const nav = (current) => `<nav class="top-nav" aria-label="ORBIX">
 const footer = `<footer class="foot wrap">
     <div class="foot-brand">
       <a class="brand" href="./" aria-label="ORBIX, home">${WORDMARK}</a>
-      <p>The unified open-source agentic development environment.</p>
       <p>Created by QUANTUM, founder and CEO of COM-X Innovations, Inc.</p>
     </div>
     <nav aria-labelledby="f-product">
@@ -58,7 +58,7 @@ const footer = `<footer class="foot wrap">
       <a href="${REPO}/issues">Report a bug</a>
     </nav>
     <nav aria-labelledby="f-founder">
-      <h3 id="f-founder">QUANTUM, founder and CEO</h3>
+      <h3 id="f-founder">Founder</h3>
       <a href="${CONTACT}">X</a>
       <a href="https://linktr.ee/sxthwik">Linktree</a>
     </nav>
@@ -92,14 +92,17 @@ function page({ slug, title, description, kicker, h1, lead, body }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/google-sans-flex-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=${CSS_V}">
+  <script src="assets/js/site.js?v=${JS_V}" defer></script>
 </head>
 
 <body class="sub">
   <a class="skip" href="#main">Skip to content</a>
+  <div class="bar">
   <header class="top wrap">
     <a class="brand" href="./" aria-label="ORBIX, home">${WORDMARK}</a>
     ${nav(slug)}
   </header>
+  </div>
 
   <main id="main" class="wrap doc">
     <p class="kicker">${kicker}</p>
@@ -162,17 +165,9 @@ const product = page({
     sec('agents', 'Agents', `<p>ORBIX finds the agent command-line tools installed on your computer and adds each one to the model picker. They keep their own login, plan and history. ORBIX shows their steps and turns their permission requests into ORBIX approvals.</p>
       ${AGENTS}
       <p>The ORBIX agent is built in. It works with 17 model providers, a model on your own PC, or any server that speaks the OpenAI chat API. See <a class="link" href="models">Models</a>.</p>`),
-    sec('permissions', 'Permissions', `<p>One setting in the message box decides how far every agent may go without asking.</p>
-      ${PERMISSIONS}
+    sec('permissions', 'Permissions', `<p>One setting in the message box decides how far every agent may go without asking, from asking about everything to full access. The <a class="link" href="docs#permissions">four levels</a> are in the docs.</p>
       <p>At every level, destructive commands (recursive delete, push, publish, history rewrite) ask first. Command Guard, on by default, never runs a command that would wipe a disk, a drive or a home folder, even when approved.</p>`),
-    sec('extend', 'Extend it', table(['', ''], [
-      ['Project rules', '<code>AGENTS.md</code> in the project, or rule files in <code>.agents/rules/</code>. <code>/init</code> writes a first version.'],
-      ['MCP servers', 'Add them from Plugins, or list them in <code>.mcp.json</code>. Stdio and HTTP.'],
-      ['Skills', 'A folder with a <code>SKILL.md</code> in <code>.agents/skills</code>.'],
-      ['Slash commands', 'Markdown files in <code>.claude/commands</code>.'],
-      ['Hooks', '<code>.orbix/hooks.json</code> with <code>PreToolUse</code>, <code>PostToolUse</code>, <code>UserPromptSubmit</code> and <code>Stop</code>. Exit code 2 blocks the step.'],
-      ['Web search', 'Brave Search, Tavily or your own SearXNG.'],
-    ])),
+    sec('extend', 'Extend it', `<p>Give a project its own rules in <code>AGENTS.md</code>, add MCP servers, write skills and slash commands, and run hooks before or after a step. Web search works with Brave Search, Tavily or your own SearXNG. <a class="link" href="docs#extend">Extending ORBIX</a> shows where each one lives.</p>`),
     sec('requirements', 'What you need', `<p>Windows 10 or 11. The installer needs no admin rights and no Node.js, and ORBIX updates itself from GitHub releases. To keep agents working while your PC is off, run the same engine on a Linux machine you own with <a class="link" href="cloud">ORBIX Cloud</a>.</p>`),
     next([DOWNLOAD, ['docs', 'Read the docs', true]]),
   ].join('\n'),
@@ -211,8 +206,7 @@ ${[
     sec('permissions', 'Permissions', `<p>The permission chip in the message box sets how far agents may go without asking. It applies to every agent.</p>
       ${PERMISSIONS}
       <p>Destructive commands ask at every level. Files outside the project ask at every level except Full access. MCP servers from a project’s own config start only after you approve them.</p>`),
-    sec('agents', 'Agents', `<p>Settings, Agents shows which agent tools are installed, each version and whether it is signed in, with the command to fix it when it is not. Connect (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>M</kbd>) adds a provider or an agent in one place.</p>
-      ${AGENTS}`),
+    sec('agents', 'Agents', `<p>Settings, Agents shows which agent tools are installed, each version and whether it is signed in, with the command to fix it when it is not. Connect (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>M</kbd>) adds a provider or an agent in one place. <a class="link" href="product#agents">How each agent runs</a> is on the product page.</p>`),
     sec('extend', 'Extend', table(['What', 'Where'], [
       ['Project rules', '<code>AGENTS.md</code>, or files in <code>.agents/rules/</code>'],
       ['MCP servers', 'Plugins, or <code>.mcp.json</code> in the project'],
@@ -361,7 +355,7 @@ const plans = page({
   title: 'Plans for individuals, teams and enterprises | ORBIX',
   description: 'ORBIX is free and open source for everyone. Individuals, teams and enterprises can buy support, setup and review from the people who build it. Model usage is always paid to your provider.',
   kicker: 'Plans',
-  h1: 'Free to use. Paid when you want us on call.',
+  h1: 'Free to use, paid when you want us on call.',
   lead: 'The app is the same MIT-licensed software on every plan. Paid plans buy support, setup and review from the people who build ORBIX.',
   body: [
     `    <div class="plans">
@@ -378,21 +372,21 @@ const plans = page({
         'New builds before they are released',
         'A vote on what gets built next',
         'One-to-one help connecting your models and agents',
-      ], [CONTACT, 'Message QUANTUM on X', true])}
+      ], [CONTACT, 'Start Pro', true])}
       ${plan('teams', 'Teams', '$20', 'per seat, per month', 'For teams that depend on ORBIX every day.', [
         'Everything in Pro, for every seat',
         'Private support channel, answered within one business day',
         'ORBIX Cloud set up with you on your team’s machine',
         'Review of your shared rules, skills and MCP servers',
         'One invoice for the team',
-      ], [CONTACT, 'Message QUANTUM on X', true])}
+      ], [CONTACT, 'Start Teams', true])}
       ${plan('enterprises', 'Enterprises', 'Custom', '', 'For companies with security, deployment or contract needs.', [
         'Everything in Teams',
         'Security review of the source and data flow with your team',
         'Deployment behind your own model gateway and private network',
         'A support agreement with agreed response times',
         'Contract and invoicing to your terms',
-      ], [CONTACT, 'Talk to QUANTUM on X', true])}
+      ], [CONTACT, 'Talk to us', true])}
     </div>`,
     sec('every', 'On every plan', table(['', ''], [
       ['The software', 'The same open-source app. No feature is held back for a paid plan.'],
@@ -422,7 +416,8 @@ for (const [slug, html] of Object.entries(pages)) fs.writeFileSync(path.join(SIT
 const home = index
   .replace(/<nav class="top-nav"[\s\S]*?<\/nav>/, nav(''))
   .replace(/<footer class="foot wrap">[\s\S]*?<\/footer>/, footer)
-  .replace(/site\.css\?v=\d+/, `site.css?v=${CSS_V}`);
+  .replace(/site\.css\?v=\d+/, `site.css?v=${CSS_V}`)
+  .replace(/site\.js\?v=\d+/, `site.js?v=${JS_V}`);
 fs.writeFileSync(path.join(SITE, 'index.html'), home);
 
 const today = new Date().toISOString().slice(0, 10);

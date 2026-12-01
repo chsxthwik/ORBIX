@@ -1,6 +1,21 @@
+// Motion shared by every page: sections that start below the fold rise in once as they are scrolled to, and the
+// header gains a ground once the page moves. Anything already on screen is never hidden, so nothing flashes.
+(() => {
+  const bar = document.querySelector('.bar');
+  const ground = () => bar.classList.toggle('on', scrollY > 8);
+  if (bar) { addEventListener('scroll', ground, { passive: true }); ground(); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const el of document.querySelectorAll('.band > *, .sec, .plan, .foot')) {
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); io.observe(el); }
+  }
+})();
+
 // The field behind the page: a black hole rendered live. Every pixel follows one ray of light as gravity bends it
 // around the hole and through the disc of matter falling in. The words sit inside the shadow.
-// WebGL 1, no libraries, no images. Paused in hidden tabs, one still frame with prefers-reduced-motion,
+// The camera never moves. WebGL 1, no libraries, no images. Paused in hidden tabs and when scrolled away, one still frame with prefers-reduced-motion,
 // and the picture gets coarser by itself on a slow GPU. Without WebGL the page is plain dark.
 (() => {
   const cv = document.querySelector('[data-field]');
@@ -57,13 +72,6 @@ vec3 disc(vec3 hit, vec3 v) {
   vec3 tint = mix(vec3(1.0, 0.72, 0.46), vec3(0.86, 0.92, 1.0), clamp(0.45 + 0.9 * g + 0.4 * heat, 0.0, 1.0));
   return tint * e;
 }
-vec3 stars(vec3 d) {
-  vec2 uv = vec2(atan(d.z, d.x), asin(clamp(d.y, -1.0, 1.0))) * 46.0;
-  vec2 id = floor(uv), f = fract(uv) - 0.5;
-  float h = hash(vec3(id, 3.7));
-  float s = step(0.965, h) * smoothstep(0.16, 0.0, length(f + (vec2(hash(vec3(id, 9.1)), hash(vec3(id, 5.3))) - 0.5) * 0.6));
-  return vec3(s * (0.15 + 0.6 * fract(h * 91.7)));
-}
 void main() {
   vec2 q = (gl_FragCoord.xy - uC) / uRs;
   float roll = -0.3;
@@ -72,18 +80,17 @@ void main() {
   vec3 fw = -normalize(ro), rt = normalize(cross(fw, vec3(0.0, 1.0, 0.0))), up = cross(rt, fw);
   vec3 v = normalize(fw + (rt * q.x + up * q.y) * (BC / D));
   vec3 col = vec3(0.0);
-  float glow = 0.0, alive = 0.0;
+  float glow = 0.0;
   // Skip the empty space: start where the ray enters the sphere of radius 16.
   float b = dot(ro, v), c = dot(ro, ro) - 256.0, dd = b * b - c;
-  if (dd <= 0.0) alive = 1.0;
-  else {
+  if (dd > 0.0) {
     vec3 p = ro + v * (-b - sqrt(dd));
     vec3 hv = cross(p, v);
     float h2 = dot(hv, hv);
     for (int i = 0; i < 110; i++) {
       float r2 = dot(p, p), r = sqrt(r2);
       if (r < 1.0) break;
-      if (r > 16.5) { alive = 1.0; break; }
+      if (r > 16.5) break;
       float dt = max(0.03, 0.1 * (r - 0.9));
       v += -1.5 * h2 * p / (r2 * r2 * r) * dt;
       vec3 pn = p + v * dt;
@@ -94,7 +101,6 @@ void main() {
     }
   }
   col += vec3(1.0, 0.88, 0.74) * glow * 0.05;
-  col += stars(normalize(v)) * alive;
   col = 1.0 - exp(-col * 1.25);
   col = pow(col, vec3(1.08));
   // Grain, so the dark gradients do not band.
@@ -119,7 +125,6 @@ void main() {
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let w = 0, h = 0, scale = 0.75, raf = 0, prev = 0, slow = 0, frames = 0;
-  let mx = 0, my = 0, px = 0, py = 0;
   const t0 = performance.now() - 40000;
 
   const size = () => {
@@ -131,9 +136,8 @@ void main() {
     gl.uniform1f(uRs, Math.min(cv.height * 0.42, cv.width * 0.8));
   };
   const paint = (now) => {
-    px += (mx - px) * 0.04; py += (my - py) * 0.04;
     gl.uniform1f(uT, (now - t0) / 1000);
-    gl.uniform2f(uCam, 1.16 + py * 0.06, px * 0.14);
+    gl.uniform2f(uCam, 1.16, 0.0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const frame = (now) => {
@@ -144,11 +148,13 @@ void main() {
     if (++frames > 20 && dt > 30 && scale > 0.4) { if (++slow > 90) { slow = 0; scale *= 0.8; size(); } } else if (slow > 0) slow--;
     run();
   };
-  const run = () => { if (!raf && !document.hidden && !still.matches) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+  let seen = true;
+  const run = () => { if (!raf && seen && !document.hidden && !still.matches) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
 
-  addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { mx = e.clientX / w * 2 - 1; my = e.clientY / h * 2 - 1; } }, { passive: true });
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); paint(performance.now()); }, 120); }, { passive: true });
+  // Scrolled out of view: stop drawing.
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(cv);
   document.addEventListener('visibilitychange', run);
   still.addEventListener('change', run);
   cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cv.hidden = true; });
