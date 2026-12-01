@@ -20,7 +20,7 @@ const float BC = 2.598;   // rays closer than this fall in
 const float RIN = 2.0;
 const float ROUT = 9.5;
 
-float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float hash(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float noise(vec3 x) {
   vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
@@ -80,7 +80,7 @@ void main() {
     vec3 p = ro + v * (-b - sqrt(dd));
     vec3 hv = cross(p, v);
     float h2 = dot(hv, hv);
-    for (int i = 0; i < 130; i++) {
+    for (int i = 0; i < 110; i++) {
       float r2 = dot(p, p), r = sqrt(r2);
       if (r < 1.0) break;
       if (r > 16.5) { alive = 1.0; break; }
@@ -124,7 +124,7 @@ void main() {
 
   const size = () => {
     w = cv.clientWidth; h = cv.clientHeight;
-    scale = Math.min(scale, Math.sqrt(1.1e6 / Math.max(1, w * h)));
+    scale = Math.min(scale, Math.sqrt(7.5e5 / Math.max(1, w * h)));
     cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale));
     gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(uC, cv.width / 2, cv.height * 0.51);

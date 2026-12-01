@@ -5,7 +5,8 @@ it out.)
 
 ## Direction
 
-One screen and nothing else: what ORBIX is, the download, and what it runs on. Behind it is a black hole rendered
+The first screen says what ORBIX is, gives the download, and shows what it runs on. Below it are six facts and the
+footer, and nothing else. Behind it is a black hole rendered
 live: every pixel follows a ray of light as gravity bends it around the hole and through the disc of matter falling
 in. The words sit inside the shadow, so everything on the page turns around them, which is the product in one picture
 (many agents and providers, one place). Reference material (features, permissions, models, FAQ, every release) lives
@@ -13,8 +14,12 @@ in the README and the changelog, not here.
 
 ## Rules
 
-- **Layout:** header (wordmark, Docs, Changelog, GitHub), centre (headline, one sentence, two buttons, the agents and providers),
-  footer (community, licence line, founder). Everything fits in `100svh`; short screens scroll instead of clipping.
+- **Layout:** the first screen is header (wordmark, Features, Docs, Changelog, Releases, GitHub), centre (kicker,
+  headline, one sentence, two buttons, the four agents with names, the 16 provider marks that name themselves on
+  hover) and the licence line. Then `#features` (six numbered facts on hairlines) and the footer (Product, Open
+  source, COM-X community, founder, legal line).
+- **Logos:** `assets/img/brands`, white marks from @lobehub/icons-static-svg (MIT, listed in `NOTICE.md`). Only for
+  agents and providers ORBIX really runs. The legal line says they belong to their owners.
 - **Type:** Google Sans Flex for everything: headline 34–64px at weight 600 and -0.045em with the second half in
   `--fg-3`, lead 15–17px, labels 11–14px. Geist Mono only for code. ORBIX is always written in capitals.
 - **Colour:** tokens only (`--bg`, `--fg`, `--fg-2`, `--fg-3`, `--line*`, `--glass`). White for the main action. No
@@ -36,7 +41,8 @@ in the README and the changelog, not here.
 
 Pink, magenta or purple; slogans made of period fragments ("Every agent. Every model."); chains of "·" separators
 (write a sentence, use commas, or use separate rows); coloured gradient washes; glowing buttons; serif headlines;
-badge pills above the headline; stock or generated pictures; blob decorations; cards; scroll sections; staggered fade-ins; "not X, but Y"
+badge pills above the headline (the plain kicker is the only label); stock or generated pictures; blob
+decorations; cards; staggered fade-ins; "not X, but Y"
 lines; emoji.
 
 ## Before shipping
