@@ -1,4 +1,4 @@
-/* The "Final" look (docs/design/DESIGN.md, final-home.html, final-conversation.html). Loaded last; visual only.
+/* The "Final" look. Loaded last; visual only.
    Every colour is a theme token. No id, class or behaviour changes here: the user's text size (--fs), the reading
    column setting, focus mode, rail mode, high contrast, reduced motion and Mica keep working as before.
    The `html:root:root` prefix lets these rules win over the earlier files without !important. */

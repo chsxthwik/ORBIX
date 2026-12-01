@@ -2,7 +2,7 @@
 
 ## ORBIX 4
 
-The unified open-source ADE: every coding agent and every model in one environment, on your PC or on a machine you own. 4.0.0 shipped on 2026-11-21; everything below it is in `main` and ships with the next build of ORBIX 4.
+The unified open-source ADE: every coding agent and every model in one environment, on your PC or on a machine you own. 4.0.0 shipped on 2026-11-21 and 4.0.1 on 2026-12-01. 4.0.1 brings everything below: the refined X logo with a sharp app icon at every size, the desktop redesign (threads sidebar, 56px rail, centred composer), the context panel, faster long conversations and Windows' own folder dialog.
 
 **Every agent**
 - **Claude Code, Codex, OpenCode, Gemini CLI and any ACP agent** run conversations in ORBIX on the plan or key each already uses. Each appears in the model picker as its own provider.
