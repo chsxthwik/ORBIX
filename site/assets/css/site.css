@@ -152,6 +152,8 @@ kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; }
 .plan ul { margin: var(--s5) 0 var(--s6); padding: 0; list-style: none; }
 .plan li { padding: var(--s3) 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--fg-2); }
 .plan .btn { align-self: flex-start; margin-top: auto; }
+.plan.main { border-top: 2px solid var(--fg); }
+.plan.main > p:not(.price) { color: var(--fg); }
 .faq { margin: 0; }
 .faq dt { margin-top: var(--s5); font-weight: 600; }
 .faq dd { max-width: 44em; margin: var(--s2) 0 0; color: var(--fg-2); }
