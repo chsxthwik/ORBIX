@@ -50,6 +50,11 @@ svg { display: block; flex: none; }
 .top-nav { display: flex; align-items: center; gap: var(--s5); font-size: 14px; color: var(--fg-2); }
 .top-nav a { display: inline-flex; align-items: center; min-height: 40px; transition: color .2s; }
 .top-nav a:hover, .top-nav a[aria-current] { color: var(--fg); }
+.snd { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--fg-2); font: inherit; font-size: 13px; cursor: pointer; transition: color .2s, border-color .2s; }
+.snd:hover, .snd[aria-pressed="true"] { color: var(--fg); border-color: var(--line-2); }
+.snd svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.snd .on, .snd[aria-pressed="true"] .off { display: none; }
+.snd[aria-pressed="true"] .on { display: block; }
 
 /* Centre */
 .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 104px var(--gut) var(--s7); text-align: center; text-shadow: 0 2px 28px rgba(0, 0, 0, .9); }
@@ -214,4 +219,5 @@ html { scroll-behavior: smooth; }
 .lost-main h1 { font-size: clamp(30px, 5vw, 48px); }
 .lost-main p { margin: 0; color: var(--fg-2); }
 .lost-main .code { font: 500 13px var(--mono); color: var(--fg-3); }
-.lost-main .btn { margin-top: var(--s3); }
+.lost-main .btn { margin-top: var(--s3); }#features .actions { justify-content: flex-start; }
+@media (max-width: 760px) { .top { position: relative; } .snd { position: absolute; top: 16px; right: var(--gut); } }
