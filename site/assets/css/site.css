@@ -45,6 +45,8 @@ svg { display: block; flex: none; }
 .brand { display: inline-flex; align-items: center; min-height: 40px; color: var(--fg); transition: opacity .2s; }
 .brand:hover { opacity: .7; }
 .brand svg { fill: currentColor; }
+.brand .mk { margin-right: 10px; }
+.brand .mk-core { fill: #FF6A1F; }
 .top-nav { display: flex; align-items: center; gap: var(--s5); font-size: 14px; color: var(--fg-2); }
 .top-nav a { display: inline-flex; align-items: center; min-height: 40px; transition: color .2s; }
 .top-nav a:hover, .top-nav a[aria-current] { color: var(--fg); }
@@ -157,7 +159,8 @@ kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; }
 
 /* Footer */
 .foot { display: grid; grid-template-columns: 1.6fr repeat(4, auto); gap: var(--s7) var(--s7); padding: var(--s7) 0 var(--s6); border-top: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
-.foot-brand p { margin: var(--s3) 0 0; max-width: 22em; color: var(--fg-3); }
+.foot-brand p { margin: var(--s4) 0 0; max-width: 24em; line-height: 1.6; color: var(--fg-3); }
+.foot-brand b { font-weight: inherit; color: var(--fg); }
 .foot-brand p + p { margin-top: var(--s2); }
 .foot nav { display: flex; flex-direction: column; align-items: flex-start; }
 .foot h3 { margin: 0 0 var(--s2); font-size: 13px; font-weight: 500; color: var(--fg); }
