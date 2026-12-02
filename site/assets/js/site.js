@@ -163,93 +163,103 @@ void main() {
   run();
 })();
 
-// Sound: an original score made live in the browser, no audio files. A deep drone, slow chords that drift through
-// a filter, a heartbeat pulse and far-off chimes, all in one reverb. Off until you press Sound; the choice is
-// remembered, but browsers still need one click or key press on the page before any sound can start.
+// Sound: an original track made live in the browser, no audio files. 100 BPM in D minor: a four-on-the-floor kick,
+// a pumping bass, wide pads that duck under the kick, a sixteenth-note arpeggio through a ping-pong delay, hats and
+// claps, arranged in 32-bar sections with a build and a drop. It starts on its own; where the browser blocks sound
+// until the visitor does something, it starts on the first click, tap or key press. The button turns it off.
 (() => {
   const btn = document.querySelector('[data-sound]');
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!btn || !AC) { if (btn) btn.hidden = true; return; }
-  const KEY = 'orbix-sound';
-  let ctx, master, bus, timer, step = 0, playing = false;
-
-  const CHORDS = [[38, 50, 57, 62, 65, 69], [34, 46, 53, 58, 62, 65], [41, 53, 57, 60, 64, 67], [36, 48, 55, 60, 62, 67]];
-  const SCALE = [74, 76, 77, 79, 81, 84, 86];
+  const KEY = 'orbix-sound', BPM = 100, S16 = 60 / BPM / 4;
+  const CHORDS = [[38, 62, 65, 69, 74], [34, 58, 62, 65, 70], [41, 60, 65, 69, 72], [36, 60, 64, 67, 72]];
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  let ctx, master, padBus, duck, delay, rev, noise, timer, next = 0, step = 0, on = false;
 
   function build() {
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0;
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2;
     master.connect(comp); comp.connect(ctx.destination);
-    const len = ctx.sampleRate * 5, ir = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    const rev = ctx.createConvolver(); rev.buffer = ir;
-    const wet = ctx.createGain(); wet.gain.value = 0.55; rev.connect(wet); wet.connect(master);
-    bus = ctx.createBiquadFilter(); bus.type = 'lowpass'; bus.frequency.value = 700; bus.Q.value = 0.8;
-    const dry = ctx.createGain(); dry.gain.value = 0.45; bus.connect(dry); dry.connect(master); bus.connect(rev);
-    const lfo = ctx.createOscillator(), depth = ctx.createGain(); lfo.frequency.value = 0.035; depth.gain.value = 450;
-    lfo.connect(depth); depth.connect(bus.frequency); lfo.start();
-    const sub = ctx.createOscillator(), subG = ctx.createGain(); sub.type = 'sine'; sub.frequency.value = hz(26); subG.gain.value = 0.16;
-    sub.connect(subG); subG.connect(master); sub.start();
+    const len = ctx.sampleRate * 3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    rev = ctx.createConvolver(); rev.buffer = ir; const rg = ctx.createGain(); rg.gain.value = 0.35; rev.connect(rg); rg.connect(master);
+    delay = ctx.createDelay(1); delay.delayTime.value = S16 * 3;
+    const fb = ctx.createGain(); fb.gain.value = 0.38; const dl = ctx.createBiquadFilter(); dl.type = 'lowpass'; dl.frequency.value = 3200;
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (pan.pan) pan.pan.value = 0.6;
+    delay.connect(dl); dl.connect(fb); fb.connect(delay); dl.connect(pan); pan.connect(master);
+    duck = ctx.createGain(); duck.gain.value = 1; duck.connect(master); duck.connect(rev);
+    padBus = ctx.createBiquadFilter(); padBus.type = 'lowpass'; padBus.frequency.value = 1200; padBus.connect(duck);
+    const lfo = ctx.createOscillator(), dep = ctx.createGain(); lfo.frequency.value = 0.05; dep.gain.value = 800; lfo.connect(dep); dep.connect(padBus.frequency); lfo.start();
+    noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   }
-
-  function pad(chord, t) {
-    for (const m of chord) for (const det of [-6, 6]) {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = m < 48 ? 'triangle' : 'sawtooth'; o.frequency.value = hz(m); o.detune.value = det;
-      const peak = m < 48 ? 0.05 : 0.018;
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 3); g.gain.setValueAtTime(peak, t + 7); g.gain.linearRampToValueAtTime(0, t + 11);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 11.2);
+  const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
+  function kick(t) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+    env(g, t, 0.004, 0.9, 0.42); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.5);
+    duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(0.25, t); duck.gain.linearRampToValueAtTime(1, t + S16 * 3.5);
+  }
+  function hit(t, type, f, q, peak, d, out) {
+    const n = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    n.buffer = noise; fl.type = type; fl.frequency.value = f; fl.Q.value = q; env(g, t, 0.002, peak, d);
+    n.connect(fl); fl.connect(g); g.connect(out || master); n.start(t); n.stop(t + d + 0.05);
+  }
+  function bass(t, m) {
+    const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.value = hz(m); f.type = 'lowpass'; f.Q.value = 6;
+    f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(140, t + S16 * 1.6);
+    env(g, t, 0.005, 0.32, S16 * 1.7); o.connect(f); f.connect(g); g.connect(duck); o.start(t); o.stop(t + S16 * 2);
+  }
+  function pad(t, chord, dur) {
+    for (const m of chord.slice(1)) for (const det of [-9, 0, 9]) {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sawtooth'; o.frequency.value = hz(m - 12); o.detune.value = det;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.022, t + 0.6); g.gain.setValueAtTime(0.022, t + dur - 0.4); g.gain.linearRampToValueAtTime(0, t + dur + 0.3);
+      o.connect(g); g.connect(padBus); o.start(t); o.stop(t + dur + 0.4);
     }
   }
-  function pulse(t) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.frequency.setValueAtTime(72, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.35);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.32, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.7);
+  function arp(t, m, open) {
+    const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'square'; o.frequency.value = hz(m); f.type = 'lowpass'; f.frequency.value = open; f.Q.value = 4;
+    env(g, t, 0.004, 0.07, S16 * 1.4); o.connect(f); f.connect(g); g.connect(master); g.connect(delay); o.start(t); o.stop(t + S16 * 1.6);
   }
-  function chime(t) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'sine'; o.frequency.value = hz(SCALE[(Math.random() * SCALE.length) | 0]);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.1);
+  // One sixteenth at a time, a little ahead of the clock. 32 bars: 2 intro, 14 groove, 4 break with a riser, 12 full.
+  function tick(t) {
+    const bar = Math.floor(step / 16) % 32, s = step % 16, chord = CHORDS[Math.floor(step / 16) % 4];
+    const intro = bar < 2, brk = bar >= 16 && bar < 20, full = bar >= 20;
+    if (s === 0) pad(t, chord, S16 * 16);
+    if (!intro && !brk && s % 4 === 0) kick(t);
+    if (!intro && !brk && s % 2 === 0) bass(t, chord[0] + (s % 4 === 2 ? 12 : 0));
+    if (!intro && s % 4 === 2) hit(t, 'highpass', 8000, 1, brk ? 0.05 : 0.12, 0.05);
+    if (full && s % 2 === 1) hit(t, 'highpass', 9500, 1, 0.04, 0.03);
+    if ((full || (bar >= 8 && bar < 16)) && (s === 4 || s === 12)) hit(t, 'bandpass', 1500, 0.8, 0.35, 0.16, duck);
+    const tones = chord.slice(1), up = [0, 1, 2, 3, 4, 3, 2, 1];
+    if (!intro || s % 2 === 0) arp(t, tones[up[s % 8] % tones.length] + (s >= 8 ? 12 : 0), brk ? 900 + (bar - 16) * 700 + s * 60 : full ? 4200 : 2400);
+    if (brk && bar === 19 && s >= 8) hit(t, 'bandpass', 600 + (s - 8) * 900, 2, 0.05 + (s - 8) * 0.02, S16);
+    step++;
   }
-  // Every 8 seconds: the next chord, a heartbeat on each 2-second beat, and a few chimes.
-  function bar() {
-    const t = ctx.currentTime + 0.1;
-    pad(CHORDS[step++ % CHORDS.length], t);
-    for (let b = 0; b < 4; b++) pulse(t + b * 2);
-    for (let i = 0; i < 3; i++) if (Math.random() < 0.7) chime(t + 1 + Math.random() * 6);
-  }
+  function schedule() { while (next < ctx.currentTime + 0.25) { tick(next); next += S16; } }
 
-  function set(on) {
-    btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-  }
-  async function play() {
+  const show = (v) => { btn.setAttribute('aria-pressed', String(v)); btn.setAttribute('aria-label', v ? 'Turn sound off' : 'Turn sound on'); };
+  function start() {
     if (!ctx) build();
-    await ctx.resume();
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(0.5, ctx.currentTime, 1.2);
-    if (!timer) { bar(); timer = setInterval(bar, 8000); }
-    playing = true; set(true); localStorage.setItem(KEY, 'on');
+    ctx.resume().catch(() => {});
+    if (!timer) { next = ctx.currentTime + 0.1; timer = setInterval(schedule, 50); }
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0.42, ctx.currentTime, 0.8);
+    on = true; show(true);
   }
-  function stop(remember = true) {
-    if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, 0.3); }
-    clearInterval(timer); timer = null;
-    setTimeout(() => { if (!playing && ctx) ctx.suspend(); }, 1500);
-    playing = false; set(false); if (remember) localStorage.setItem(KEY, 'off');
-  }
-  btn.addEventListener('click', () => (playing ? stop() : play()));
-  document.addEventListener('visibilitychange', () => {
+  function stop() {
+    on = false; show(false);
     if (!ctx) return;
-    if (document.hidden) { clearInterval(timer); timer = null; ctx.suspend(); }
-    else if (playing) { ctx.resume(); if (!timer) { bar(); timer = setInterval(bar, 8000); } }
-  });
-  set(false);
-  if (localStorage.getItem(KEY) === 'on') {
-    const first = (e) => { if (e.target.closest && e.target.closest('[data-sound]')) return; removeEventListener('pointerdown', first); removeEventListener('keydown', first); play(); };
-    addEventListener('pointerdown', first); addEventListener('keydown', first);
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, 0.15);
+    setTimeout(() => { if (!on) { clearInterval(timer); timer = null; ctx.suspend(); } }, 700);
   }
+  btn.addEventListener('click', (e) => { e.stopPropagation(); if (on && ctx && ctx.state === 'running') { stop(); localStorage.setItem(KEY, 'off'); } else { localStorage.setItem(KEY, 'on'); start(); } });
+  document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });
+  if (localStorage.getItem(KEY) !== 'off') {
+    start();
+    const kick0 = () => { if (on && ctx.state !== 'running') ctx.resume(); if (ctx.state === 'running') for (const ev of EVENTS) removeEventListener(ev, kick0, true); };
+    const EVENTS = ['pointerdown', 'keydown', 'touchstart', 'click'];
+    for (const ev of EVENTS) addEventListener(ev, kick0, true);
+  } else show(false);
 })();
