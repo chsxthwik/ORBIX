@@ -73,17 +73,19 @@ h1 { margin: 0; max-width: 13em; font-size: clamp(32px, 4.6vw, 60px); font-weigh
 .btn.ghost:hover { border-color: var(--line-2); }
 
 /* What it runs on: the agents with their names, the providers as marks that name themselves on hover. */
-.runs { margin-top: var(--s7); text-shadow: none; }
-.runs ul { display: flex; flex-wrap: wrap; justify-content: center; margin: var(--s3) 0 0; padding: 0; list-style: none; }
+.runs { display: grid; justify-items: center; gap: var(--s3); margin-top: var(--s7); text-shadow: none; }
+.runs ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
 .runs img { display: block; width: 20px; height: 20px; }
+.runs .label { font-size: 13px; color: var(--fg-2); }
+.runs .label + ul + .label { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line); width: min(420px, 100%); }
 .agents { gap: var(--s2) var(--s5); font-size: 14px; font-weight: 500; color: var(--fg); }
-.agents li { display: inline-flex; align-items: center; gap: var(--s2); line-height: 28px; }
-.models { margin-inline: auto !important; }
-.runs .label + ul + .label { margin-top: var(--s5); }
-.models li { position: relative; display: grid; place-items: center; width: 33px; height: 34px; border-radius: 8px; cursor: default; }
-.models img { opacity: .62; transition: opacity .2s; }
+.agents li { display: inline-flex; align-items: center; gap: var(--s2); line-height: 28px; transition: transform .2s var(--ease); }
+.agents li:hover { transform: translateY(-2px); }
+.models { gap: 2px; max-width: 640px; }
+.models li { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; cursor: default; transition: background .2s, transform .2s var(--ease); }
+.models img { width: 22px; height: 22px; opacity: .72; transition: opacity .2s; }
+.models li:hover, .models li:focus-visible { background: rgba(255, 255, 255, .06); transform: translateY(-2px); }
 .models li:hover img, .models li:focus-visible img { opacity: 1; }
-.models li::after { content: attr(data-n); position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 2; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #101211; color: var(--fg); font-size: 12px; white-space: nowrap; opacity: 0; transform: translate(-50%, 4px); transition: opacity .15s, transform .15s var(--ease); pointer-events: none; }
 .models li:hover::after, .models li:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
 /* Below the first screen */
@@ -195,7 +197,7 @@ kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; }
   .actions { flex-direction: column; align-self: stretch; }
   .btn { justify-content: center; width: 100%; max-width: 340px; }
   .runs { margin-top: var(--s6); }
-  .models { max-width: 264px; }
+  .models { max-width: 320px; }
   .spec, .start { grid-template-columns: 1fr; }
   .start { gap: var(--s6); }
   .index a { grid-template-columns: 1fr auto; row-gap: var(--s1); }
@@ -214,6 +216,20 @@ html { scroll-behavior: smooth; }
 .pre { opacity: 0; transform: translateY(20px); }
 .bar { transition: background .25s, border-color .25s; }
 .bar.on { border-bottom-color: var(--line); background: rgba(6, 7, 7, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+/* The first screen arrives once, in order: the mark settles, then the words, then what it runs on. */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes settle { from { opacity: 0; transform: scale(.82); } }
+.hero > * { animation: rise .8s var(--ease) both; }
+.hero > .hero-mark { animation: settle 1s var(--ease) both; }
+.hero > .kicker { animation-delay: .15s; }
+.hero > h1 { animation-delay: .25s; }
+.hero > .lead { animation-delay: .38s; }
+.hero > .actions { animation-delay: .5s; }
+.hero > .runs { animation-delay: .64s; }
+.hero .models li { animation: rise .5s var(--ease) both; animation-delay: calc(.8s + var(--i, 0) * 35ms); }
+.snd.wait { color: var(--fg); border-color: var(--line-2); }
+.snd.wait svg { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
 
 /* 404 */

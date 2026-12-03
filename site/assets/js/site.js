@@ -164,23 +164,36 @@ void main() {
 })();
 
 // Sound: "Epic Electronic" by Stereo_Color (Pixabay Content License: free for use on websites, no attribution needed),
-// cut to start on the drop. It starts on its own; where the browser blocks sound until the visitor does something,
-// it starts on the first click, tap or key press. The button turns it off, and that choice is remembered.
+// cut to start on the drop. Every visit tries to play it. Browsers hold sound until the visitor clicks, taps or presses a
+// key, so until then the button reads "Tap for sound" and the first touch anywhere starts it. Turning it off holds
+// for the rest of the visit only.
 (() => {
   const btn = document.querySelector('[data-sound]');
   if (!btn) return;
-  const KEY = 'orbix-sound';
+  const KEY = 'orbix-sound-off';
+  const label = btn.querySelector('span');
   const audio = new Audio('assets/audio/orbix-theme.mp3?v=1');
   audio.loop = true; audio.preload = 'auto'; audio.volume = 1;
-  let on = false;
-  const show = (v) => { btn.setAttribute('aria-pressed', String(v)); btn.setAttribute('aria-label', v ? 'Turn sound off' : 'Turn sound on'); };
-  const EVENTS = ['pointerdown', 'keydown', 'touchstart'];
-  const unlock = () => { if (on) audio.play().then(() => EVENTS.forEach((e) => removeEventListener(e, unlock, true)), () => {}); };
-  function start() { on = true; show(true); audio.play().catch(() => EVENTS.forEach((e) => addEventListener(e, unlock, true))); }
-  function stop() { on = false; show(false); audio.pause(); }
+  let want = false;
+  const EVENTS = ['pointerdown', 'keydown', 'touchend', 'click'];
+  const show = () => {
+    const playing = want && !audio.paused;
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.classList.toggle('wait', want && audio.paused);
+    btn.setAttribute('aria-label', playing ? 'Turn sound off' : 'Turn sound on');
+    label.textContent = want && audio.paused ? 'Tap for sound' : 'Sound';
+  };
+  const unlock = (e) => { if (e.target.closest && e.target.closest('[data-sound]')) return; if (want) audio.play().catch(() => {}); };
+  const listen = (v) => EVENTS.forEach((n) => (v ? addEventListener : removeEventListener)(n, unlock, true));
+  audio.addEventListener('playing', () => { listen(false); show(); });
+  audio.addEventListener('pause', show);
+  function start() { want = true; show(); audio.play().catch(() => { listen(true); show(); }); }
+  function stop() { want = false; listen(false); audio.pause(); show(); }
   btn.addEventListener('click', () => {
-    if (on && !audio.paused) { stop(); localStorage.setItem(KEY, 'off'); } else { localStorage.setItem(KEY, 'on'); start(); }
+    if (want && !audio.paused) { stop(); sessionStorage.setItem(KEY, '1'); }
+    else { sessionStorage.removeItem(KEY); start(); }
   });
-  document.addEventListener('visibilitychange', () => { if (!on) return; document.hidden ? audio.pause() : audio.play().catch(() => {}); });
-  if (localStorage.getItem(KEY) !== 'off') start(); else show(false);
+  document.addEventListener('visibilitychange', () => { if (!want) return; document.hidden ? audio.pause() : audio.play().catch(() => {}); });
+  localStorage.removeItem('orbix-sound');
+  if (sessionStorage.getItem(KEY)) show(); else start();
 })();
