@@ -163,8 +163,8 @@ void main() {
   run();
 })();
 
-// Sound: "Epic Electronic" by Stereo_Color (Pixabay Content License: free for use on websites, no attribution needed),
-// cut to start on the drop. Every visit tries to play it. Browsers hold sound until the visitor clicks, taps or presses a
+// Sound: a slowed edit (85% speed, a touch of echo) of "Heavy (Dark Deep House)" by 9JackJack8 (Pixabay Content
+// License: free for use on websites, edits allowed, no attribution needed), cut to start on the drop. Every visit tries to play it. Browsers hold sound until the visitor clicks, taps or presses a
 // key, so until then the button reads "Tap for sound" and the first touch anywhere starts it. Turning it off holds
 // for the rest of the visit only.
 (() => {
@@ -172,7 +172,7 @@ void main() {
   if (!btn) return;
   const KEY = 'orbix-sound-off';
   const label = btn.querySelector('span');
-  const audio = new Audio('assets/audio/orbix-theme.mp3?v=1');
+  const audio = new Audio('assets/audio/orbix-theme.mp3?v=2');
   audio.loop = true; audio.preload = 'auto'; audio.volume = 1;
   let want = false;
   const EVENTS = ['pointerdown', 'keydown', 'touchend', 'click'];

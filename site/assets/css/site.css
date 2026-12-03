@@ -58,8 +58,8 @@ svg { display: block; flex: none; }
 /* Centre */
 .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 104px var(--gut) var(--s7); text-align: center; text-shadow: 0 2px 28px rgba(0, 0, 0, .9); }
 .hero-mark { margin-bottom: var(--s5); color: var(--fg); }
-.hero-mark svg { width: 64px; height: 64px; fill: currentColor; filter: drop-shadow(0 6px 32px rgba(0, 0, 0, .9)); }
-@media (max-width: 760px) { .hero-mark svg { width: 48px; height: 48px; } }
+.hero-mark svg { width: 84px; height: 84px; fill: currentColor; filter: drop-shadow(0 6px 32px rgba(0, 0, 0, .9)); }
+@media (max-width: 760px) { .hero-mark svg { width: 64px; height: 64px; } }
 .kicker, .label { margin: 0; font-size: 14px; color: var(--fg-3); }
 .kicker { margin-bottom: var(--s4); color: var(--fg-2); }
 h1 { margin: 0; max-width: 13em; font-size: clamp(32px, 4.6vw, 60px); font-weight: 600; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
