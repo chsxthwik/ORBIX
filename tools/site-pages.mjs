@@ -14,11 +14,14 @@ const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site
 const ORIGIN = 'https://orbix-agent.vercel.app';
 const REPO = 'https://github.com/chsxthwik/ORBIX';
 const CONTACT = 'https://x.com/chsxthwik';
-const CSS_V = 51;
-const JS_V = 17;
+const CSS_V = 58;
+const JS_V = 20;
 
 const index = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
 const WORDMARK = index.match(/<svg class="wm"[\s\S]*?<\/svg>/)[0];
+// The ORBIX mark as tools/brand/build.mjs inlines it; `n` keeps its mask id unique on the page.
+const MARK = index.match(/<svg class="mk"[\s\S]*?<\/svg>/)[0];
+const mark = (n) => MARK.replace(/id="mk\d+"/, `id="mk${n}"`).replace(/url\(#mk\d+\)/, `url(#mk${n})`);
 
 const NAV = [['docs', 'Docs'], ['product', 'Product'], ['data', 'Data'], ['cloud', 'Cloud'], ['models', 'Models'], ['plans', 'Plans']];
 
@@ -29,7 +32,7 @@ const nav = (current) => `<nav class="top-nav" aria-label="ORBIX">
 
 const footer = `<footer class="foot wrap">
     <div class="foot-brand">
-      <a class="brand" href="./" aria-label="ORBIX, home">${WORDMARK}</a>
+      <a class="brand" href="./" aria-label="ORBIX, home">${mark(1)}${WORDMARK}</a>
       <p>Created by QUANTUM, founder and CEO of COM-X Innovations, Inc.</p>
     </div>
     <nav aria-labelledby="f-product">
@@ -80,15 +83,15 @@ function page({ slug, title, description, kicker, h1, lead, body }) {
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${ORIGIN}/${slug}">
   <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=10">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=10">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=13">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=13">
   <link rel="manifest" href="site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${ORIGIN}/${slug}">
   <meta property="og:site_name" content="ORBIX">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
-  <meta property="og:image" content="${ORIGIN}/assets/img/og.png?v=17">
+  <meta property="og:image" content="${ORIGIN}/assets/img/og.png?v=18">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/google-sans-flex-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=${CSS_V}">
@@ -99,7 +102,7 @@ function page({ slug, title, description, kicker, h1, lead, body }) {
   <a class="skip" href="#main">Skip to content</a>
   <div class="bar">
   <header class="top wrap">
-    <a class="brand" href="./" aria-label="ORBIX, home">${WORDMARK}</a>
+    <a class="brand" href="./" aria-label="ORBIX, home">${mark(2)}${WORDMARK}</a>
     ${nav(slug)}
   </header>
   </div>
