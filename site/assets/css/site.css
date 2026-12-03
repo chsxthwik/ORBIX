@@ -227,6 +227,15 @@ html { scroll-behavior: smooth; }
 .hero > .actions { animation-delay: .5s; }
 .hero > .runs { animation-delay: .64s; }
 .hero .models li { animation: rise .5s var(--ease) both; animation-delay: calc(.8s + var(--i, 0) * 35ms); }
+/* The mark's signature move: the orbit draws itself, the moon swings once around it and docks in its slot.
+   Hovering the hero mark sends the moon around again (site.js); the header mark turns over, and the X lands as it started. */
+.hero-mark .orb-ring { stroke-dasharray: 100; animation: draw 1.5s cubic-bezier(.65, 0, .35, 1) .15s both; }
+.hero-mark .orb-body { transform-box: view-box; transform-origin: 50px 50px; animation: orbit 1.9s cubic-bezier(.2, .75, .15, 1) .2s both; }
+@keyframes draw { from { stroke-dashoffset: 100; } }
+@keyframes orbit { from { transform: rotate(-320deg); opacity: 0; } 12% { opacity: 1; } }
+.hero-mark svg { cursor: default; }
+.brand .mk { transition: transform .8s cubic-bezier(.2, .75, .15, 1); }
+.brand:hover .mk, .brand:focus-visible .mk { transform: rotate(180deg); }
 .snd.wait { color: var(--fg); border-color: var(--line-2); }
 .snd.wait svg { animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }

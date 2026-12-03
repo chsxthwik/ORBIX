@@ -14,8 +14,8 @@ const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site
 const ORIGIN = 'https://orbix-agent.vercel.app';
 const REPO = 'https://github.com/chsxthwik/ORBIX';
 const CONTACT = 'https://x.com/chsxthwik';
-const CSS_V = 60;
-const JS_V = 22;
+const CSS_V = 61;
+const JS_V = 23;
 
 const index = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
 const WORDMARK = index.match(/<svg class="wm"[\s\S]*?<\/svg>/)[0];

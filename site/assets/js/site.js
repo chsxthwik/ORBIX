@@ -1,27 +1,33 @@
+// ORBIX website. One script for every page. Links between the site's own pages swap the page in place (with a
+// cross-fade where the browser has view transitions), so the music never stops between pages. Each page's own
+// behaviour starts in mount() and is torn down in unmount() when the next page comes in.
+
 // Motion shared by every page: sections that start below the fold rise in once as they are scrolled to, and the
 // header gains a ground once the page moves. Anything already on screen is never hidden, so nothing flashes.
-(() => {
+function initMotion() {
   const bar = document.querySelector('.bar');
   const ground = () => bar.classList.toggle('on', scrollY > 8);
   if (bar) { addEventListener('scroll', ground, { passive: true }); ground(); }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const off = () => { if (bar) removeEventListener('scroll', ground); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return off;
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); }
   }, { rootMargin: '0px 0px -8% 0px' });
   for (const el of document.querySelectorAll('.band > *, .sec, .plan, .foot')) {
     if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); io.observe(el); }
   }
-})();
+  return () => { off(); io.disconnect(); };
+}
 
 // The field behind the page: a black hole rendered live. Every pixel follows one ray of light as gravity bends it
 // around the hole and through the disc of matter falling in. The words sit inside the shadow.
 // The camera never moves. WebGL 1, no libraries, no images. Paused in hidden tabs and when scrolled away, one still frame with prefers-reduced-motion,
 // and the picture gets coarser by itself on a slow GPU. Without WebGL the page is plain dark.
-(() => {
+function initField() {
   const cv = document.querySelector('[data-field]');
-  if (!cv) return;
+  if (!cv) return null;
   const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
-  if (!gl) { cv.hidden = true; return; }
+  if (!gl) { cv.hidden = true; return null; }
 
   const VERT = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
   const FRAG = `
@@ -113,7 +119,7 @@ void main() {
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.hidden = true; return; }
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.hidden = true; return null; }
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -149,51 +155,162 @@ void main() {
     run();
   };
   let seen = true;
-  const run = () => { if (!raf && seen && !document.hidden && !still.matches) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+  const run = () => { if (!dead && !raf && seen && !document.hidden && !still.matches) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
 
-  let rt = 0;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); paint(performance.now()); }, 120); }, { passive: true });
+  let rt = 0, dead = false;
+  const resize = () => { clearTimeout(rt); rt = setTimeout(() => { if (!dead) { size(); paint(performance.now()); } }, 120); };
+  addEventListener('resize', resize, { passive: true });
   // Scrolled out of view: stop drawing.
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(cv);
+  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); });
+  io.observe(cv);
   document.addEventListener('visibilitychange', run);
   still.addEventListener('change', run);
   cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cv.hidden = true; });
   size();
   paint(performance.now());
   run();
-})();
+  // Leaving the page: stop drawing and hand the GPU context back.
+  return () => {
+    dead = true; seen = false;
+    cancelAnimationFrame(raf); raf = 0; clearTimeout(rt);
+    removeEventListener('resize', resize); io.disconnect();
+    document.removeEventListener('visibilitychange', run); still.removeEventListener('change', run);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  };
+}
 
 // Sound: a slowed edit (85% speed, a touch of echo) of "Heavy (Dark Deep House)" by 9JackJack8 (Pixabay Content
-// License: free for use on websites, edits allowed, no attribution needed), cut to start on the drop. Every visit tries to play it. Browsers hold sound until the visitor clicks, taps or presses a
-// key, so until then the button reads "Tap for sound" and the first touch anywhere starts it. Turning it off holds
-// for the rest of the visit only.
-(() => {
-  const btn = document.querySelector('[data-sound]');
-  if (!btn) return;
+// License: free for use on websites, edits allowed, no attribution needed), cut to start on the drop. One player for
+// the whole visit, so it keeps playing from page to page. Every visit tries to play it. Browsers hold sound until the
+// visitor clicks, taps or presses a key, so until then the button reads "Tap for sound" and the first touch anywhere
+// starts it. Turning it off holds for the rest of the visit.
+const sound = (() => {
   const KEY = 'orbix-sound-off';
-  const label = btn.querySelector('span');
   const audio = new Audio('assets/audio/orbix-theme.mp3?v=2');
   audio.loop = true; audio.preload = 'auto'; audio.volume = 1;
-  let want = false;
+  let want = false, btn = null;
   const EVENTS = ['pointerdown', 'keydown', 'touchend', 'click'];
   const show = () => {
+    if (!btn) return;
     const playing = want && !audio.paused;
     btn.setAttribute('aria-pressed', String(playing));
     btn.classList.toggle('wait', want && audio.paused);
     btn.setAttribute('aria-label', playing ? 'Turn sound off' : 'Turn sound on');
-    label.textContent = want && audio.paused ? 'Tap for sound' : 'Sound';
+    const label = btn.querySelector('span');
+    if (label) label.textContent = want && audio.paused ? 'Tap for sound' : 'Sound';
   };
-  const unlock = (e) => { if (e.target.closest && e.target.closest('[data-sound]')) return; if (want) audio.play().catch(() => {}); };
+  const unlock = (e) => { if (e.target.closest?.('[data-sound]')) return; if (want) audio.play().catch(() => {}); };
   const listen = (v) => EVENTS.forEach((n) => (v ? addEventListener : removeEventListener)(n, unlock, true));
   audio.addEventListener('playing', () => { listen(false); show(); });
   audio.addEventListener('pause', show);
-  function start() { want = true; show(); audio.play().catch(() => { listen(true); show(); }); }
-  function stop() { want = false; listen(false); audio.pause(); show(); }
-  btn.addEventListener('click', () => {
+  const start = () => { want = true; show(); audio.play().catch(() => { listen(true); show(); }); };
+  const stop = () => { want = false; listen(false); audio.pause(); show(); };
+  const toggle = () => {
     if (want && !audio.paused) { stop(); sessionStorage.setItem(KEY, '1'); }
     else { sessionStorage.removeItem(KEY); start(); }
-  });
+  };
   document.addEventListener('visibilitychange', () => { if (!want) return; document.hidden ? audio.pause() : audio.play().catch(() => {}); });
   localStorage.removeItem('orbix-sound');
-  if (sessionStorage.getItem(KEY)) show(); else start();
+  return {
+    // Each page brings its own button; the player and its state carry over.
+    bind(el) {
+      if (btn) btn.removeEventListener('click', toggle);
+      btn = el;
+      if (!btn) return;
+      btn.addEventListener('click', toggle);
+      show();
+    },
+    boot() { if (!sessionStorage.getItem(KEY)) start(); else show(); },
+  };
 })();
+
+// The hero mark: pointing at it sends the moon round its orbit once more.
+function initMark() {
+  const mark = document.querySelector('.hero-mark svg'), moon = mark?.querySelector('.orb-body');
+  if (!moon || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  let spin = null;
+  const go = () => {
+    if (spin?.playState === 'running') return;
+    spin = moon.animate([{ transform: 'rotate(-360deg)' }, { transform: 'rotate(0deg)' }], { duration: 1300, easing: 'cubic-bezier(.3, .7, .15, 1)' });
+  };
+  mark.addEventListener('pointerenter', go);
+  return () => mark.removeEventListener('pointerenter', go);
+}
+
+// Page lifecycle.
+let cleanups = [];
+function mount() {
+  cleanups = [initMotion(), initField(), initMark()].filter(Boolean);
+  sound.bind(document.querySelector('[data-sound]'));
+}
+function unmount() { cleanups.forEach((f) => f()); cleanups = []; }
+
+// Soft navigation between the site's own pages: fetch the next page, swap the body, keep the player.
+const PAGES = new Set(['', 'index', 'index.html', 'docs', 'product', 'data', 'cloud', 'models', 'plans']);
+const internal = (url) => {
+  if (url.origin !== location.origin) return false;
+  const name = url.pathname.replace(/^\//, '').replace(/\.html$/, '').replace(/\/$/, '');
+  return PAGES.has(name) || PAGES.has(name + '.html');
+};
+let busy = null;
+async function go(url, { push = true } = {}) {
+  const ctl = new AbortController();
+  busy?.abort(); busy = ctl;
+  let html;
+  try {
+    const res = await fetch(url.href, { signal: ctl.signal, headers: { Accept: 'text/html' } });
+    if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) throw new Error(res.status);
+    html = await res.text();
+  } catch (e) {
+    if (e.name !== 'AbortError') location.href = url.href;
+    return;
+  }
+  if (busy !== ctl) return;
+  busy = null;
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const swap = () => {
+    unmount();
+    document.title = doc.title;
+    for (const sel of ['meta[name="description"]', 'link[rel="canonical"]', 'meta[property="og:url"]', 'meta[property="og:title"]', 'meta[property="og:description"]']) {
+      const next = doc.head.querySelector(sel), cur = document.head.querySelector(sel);
+      if (next && cur) for (const at of ['content', 'href']) if (next.hasAttribute(at)) cur.setAttribute(at, next.getAttribute(at));
+    }
+    document.body.className = doc.body.className;
+    document.body.replaceChildren(...doc.body.childNodes);
+    if (push) history.pushState({}, '', url.href);
+    const target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (target) target.scrollIntoView(); else scrollTo(0, 0);
+    mount();
+    document.querySelector('main')?.focus?.({ preventScroll: true });
+  };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
+  else swap();
+}
+
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]');
+  if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+  const url = new URL(a.href, location.href);
+  if (!internal(url)) return;
+  // A link to a section of this same page: let the browser scroll.
+  if (url.pathname === location.pathname && url.hash) return;
+  e.preventDefault();
+  if (url.href === location.href) return;
+  go(url);
+});
+// Prefetch on hover so the swap is instant.
+const fetched = new Set();
+document.addEventListener('pointerover', (e) => {
+  const a = e.target.closest?.('a[href]');
+  if (!a) return;
+  const url = new URL(a.href, location.href);
+  if (!internal(url) || fetched.has(url.pathname)) return;
+  fetched.add(url.pathname);
+  const l = document.createElement('link'); l.rel = 'prefetch'; l.href = url.pathname; document.head.append(l);
+});
+addEventListener('popstate', () => go(new URL(location.href), { push: false }));
+history.scrollRestoration = 'manual';
+
+mount();
+sound.boot();
