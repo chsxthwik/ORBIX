@@ -14,8 +14,8 @@ const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site
 const ORIGIN = 'https://orbix-agent.vercel.app';
 const REPO = 'https://github.com/chsxthwik/ORBIX';
 const CONTACT = 'https://x.com/chsxthwik';
-const CSS_V = 61;
-const JS_V = 23;
+const CSS_V = 62;
+const JS_V = 24;
 
 const index = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
 const WORDMARK = index.match(/<svg class="wm"[\s\S]*?<\/svg>/)[0];
@@ -150,7 +150,7 @@ const INSTALL_CLOUD = cmd(`curl -fsSL ${ORIGIN}/install.sh | bash`);
 
 const product = page({
   slug: 'product',
-  title: 'Product: what ORBIX does | ORBIX',
+  title: 'What ORBIX does | ORBIX',
   description: 'ORBIX is a Windows app that runs Claude Code, Codex, OpenCode, Gemini CLI and its own agent on 17 model providers, under one permission setting, one review queue and one undo.',
   kicker: 'Product',
   h1: 'One window for every coding agent.',
@@ -178,7 +178,7 @@ const product = page({
 
 const docs = page({
   slug: 'docs',
-  title: 'Docs: install and use ORBIX | ORBIX',
+  title: 'Docs | ORBIX',
   description: 'Install ORBIX on Windows, connect a model or an agent, set permissions, add rules, MCP servers, skills and hooks, and learn the shortcuts and slash commands.',
   kicker: 'Docs',
   h1: 'Install it, connect a model, give it a task.',
@@ -250,7 +250,7 @@ ${[
 
 const data = page({
   slug: 'data',
-  title: 'Data: where your code and keys go | ORBIX',
+  title: 'Your data and privacy | ORBIX',
   description: 'ORBIX has no account, no telemetry and no server of its own. Conversations stay on your PC, keys are encrypted for your Windows account, and requests go only to the provider you chose.',
   kicker: 'Data',
   h1: 'Your code goes to the model you chose, and nowhere else.',
@@ -281,7 +281,7 @@ const data = page({
 
 const cloud = page({
   slug: 'cloud',
-  title: 'ORBIX Cloud: the engine on a machine you own | ORBIX',
+  title: 'ORBIX Cloud | ORBIX',
   description: 'ORBIX Cloud runs the ORBIX engine as a service on your own Linux machine, so agents keep working while your PC is off. One command installs it. You control it from the Windows app.',
   kicker: 'ORBIX Cloud',
   h1: 'The same engine, on a machine you own.',
@@ -329,7 +329,7 @@ const local = PRESETS.filter((p) => p.local || p.editableUrl);
 
 const models = page({
   slug: 'models',
-  title: `Models: ${hosted.length} providers, local models and any compatible server | ORBIX`,
+  title: 'Models and providers | ORBIX',
   description: `ORBIX works with ${hosted.length} model providers on your own key or sign-in, with Ollama and LM Studio on your PC, and with any server that speaks the OpenAI chat API. It adds no fee.`,
   kicker: 'Models',
   h1: 'Any model, on your own key or plan.',
@@ -355,7 +355,7 @@ const plan = (id, name, price, unit, blurb, items, cta) => `<section class="plan
 
 const plans = page({
   slug: 'plans',
-  title: 'Plans for individuals, teams and enterprises | ORBIX',
+  title: 'Pricing | ORBIX',
   description: 'ORBIX is free and open source for everyone. Individuals, teams and enterprises can buy support, setup and review from the people who build it. Model usage is always paid to your provider.',
   kicker: 'Plans',
   h1: 'Free to use, paid when you want us on call.',

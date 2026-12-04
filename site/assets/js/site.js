@@ -1,5 +1,5 @@
 // ORBIX website. One script for every page. Links between the site's own pages swap the page in place (with a
-// cross-fade where the browser has view transitions), so the music never stops between pages. Each page's own
+// cross-fade where the browser has view transitions), so moving between pages is instant and the background keeps running. Each page's own
 // behaviour starts in mount() and is torn down in unmount() when the next page comes in.
 
 // Motion shared by every page: sections that start below the fold rise in once as they are scrolled to, and the
@@ -78,6 +78,23 @@ vec3 disc(vec3 hit, vec3 v) {
   vec3 tint = mix(vec3(1.0, 0.72, 0.46), vec3(0.86, 0.92, 1.0), clamp(0.45 + 0.9 * g + 0.4 * heat, 0.0, 1.0));
   return tint * e;
 }
+// Stars behind the hole, looked up by the direction a ray leaves in, so the hole bends them into arcs near its edge.
+vec3 stars(vec3 d) {
+  vec3 s = vec3(0.0);
+  for (int k = 0; k < 2; k++) {
+    float sc = k == 0 ? 90.0 : 210.0;
+    vec3 g = d * sc, c = floor(g), f = fract(g) - 0.5;
+    float h = hash(c + float(k) * 17.0);
+    if (h > 0.985) {
+      vec3 o = vec3(hash(c + 1.7), hash(c + 3.1), hash(c + 5.3)) - 0.5;
+      float m = length(f - o * 0.6);
+      float b = (h - 0.985) / 0.015;
+      float tw = 0.75 + 0.25 * sin(uT * (0.6 + 2.0 * hash(c + 9.0)) + 40.0 * h);
+      s += mix(vec3(1.0, 0.9, 0.8), vec3(0.85, 0.92, 1.0), hash(c + 7.0)) * b * b * tw * smoothstep(0.09, 0.0, m) * (k == 0 ? 1.0 : 0.55);
+    }
+  }
+  return s;
+}
 void main() {
   vec2 q = (gl_FragCoord.xy - uC) / uRs;
   float roll = -0.3;
@@ -86,7 +103,8 @@ void main() {
   vec3 fw = -normalize(ro), rt = normalize(cross(fw, vec3(0.0, 1.0, 0.0))), up = cross(rt, fw);
   vec3 v = normalize(fw + (rt * q.x + up * q.y) * (BC / D));
   vec3 col = vec3(0.0);
-  float glow = 0.0;
+  float glow = 0.0, ring = 0.0;
+  bool lost = false;
   // Skip the empty space: start where the ray enters the sphere of radius 16.
   float b = dot(ro, v), c = dot(ro, ro) - 256.0, dd = b * b - c;
   if (dd > 0.0) {
@@ -95,17 +113,21 @@ void main() {
     float h2 = dot(hv, hv);
     for (int i = 0; i < 110; i++) {
       float r2 = dot(p, p), r = sqrt(r2);
-      if (r < 1.0) break;
+      if (r < 1.0) { lost = true; break; }
       if (r > 16.5) break;
       float dt = max(0.03, 0.1 * (r - 0.9));
       v += -1.5 * h2 * p / (r2 * r2 * r) * dt;
       vec3 pn = p + v * dt;
       if (p.y * pn.y < 0.0) col += disc(mix(p, pn, p.y / (p.y - pn.y)), v) * (1.0 - min(1.0, dot(col, vec3(0.25))));
       float rr = length(p.xz);
+      // Light that circles near the photon sphere (r = 1.5) piles up into one thin bright ring at the shadow's edge.
+      ring += dt * exp(-pow((r - 1.5) * 7.0, 2.0));
       glow += dt * exp(-abs(p.y) * 1.6) * smoothstep(RIN - 0.6, RIN + 1.0, rr) * pow(RIN / max(rr, RIN), 3.0);
       p = pn;
     }
   }
+  if (!lost) col += stars(normalize(v)) * (1.0 - min(1.0, dot(col, vec3(0.6))));
+  col += vec3(0.95, 0.93, 0.9) * pow(ring, 1.6) * 0.18;
   col += vec3(1.0, 0.88, 0.74) * glow * 0.05;
   col = 1.0 - exp(-col * 1.25);
   col = pow(col, vec3(1.08));
@@ -130,12 +152,12 @@ void main() {
   const uC = U('uC'), uRs = U('uRs'), uT = U('uT'), uCam = U('uCam');
 
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let w = 0, h = 0, scale = 0.75, raf = 0, prev = 0, slow = 0, frames = 0;
+  let w = 0, h = 0, scale = Math.min(1.25, devicePixelRatio || 1), raf = 0, prev = 0, slow = 0, frames = 0;
   const t0 = performance.now() - 40000;
 
   const size = () => {
     w = cv.clientWidth; h = cv.clientHeight;
-    scale = Math.min(scale, Math.sqrt(7.5e5 / Math.max(1, w * h)));
+    scale = Math.min(scale, Math.sqrt(1.6e6 / Math.max(1, w * h)));
     cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale));
     gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(uC, cv.width / 2, cv.height * 0.51);
@@ -143,7 +165,9 @@ void main() {
   };
   const paint = (now) => {
     gl.uniform1f(uT, (now - t0) / 1000);
-    gl.uniform2f(uCam, 1.16, 0.0);
+    // A slow drift of the camera: the disc tilts a little and the stars slide behind it.
+    const t = (now - t0) / 1000;
+    gl.uniform2f(uCam, 1.16 + 0.045 * Math.sin(t * 0.045), 0.22 * Math.sin(t * 0.021));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   const frame = (now) => {
@@ -179,69 +203,28 @@ void main() {
   };
 }
 
-// Sound: a slowed edit (85% speed, a touch of echo) of "Heavy (Dark Deep House)" by 9JackJack8 (Pixabay Content
-// License: free for use on websites, edits allowed, no attribution needed), cut to start on the drop. One player for
-// the whole visit, so it keeps playing from page to page. Every visit tries to play it. Browsers hold sound until the
-// visitor clicks, taps or presses a key, so until then the button reads "Tap for sound" and the first touch anywhere
-// starts it. Turning it off holds for the rest of the visit.
-const sound = (() => {
-  const KEY = 'orbix-sound-off';
-  const audio = new Audio('assets/audio/orbix-theme.mp3?v=2');
-  audio.loop = true; audio.preload = 'auto'; audio.volume = 1;
-  let want = false, btn = null;
-  const EVENTS = ['pointerdown', 'keydown', 'touchend', 'click'];
-  const show = () => {
-    if (!btn) return;
-    const playing = want && !audio.paused;
-    btn.setAttribute('aria-pressed', String(playing));
-    btn.classList.toggle('wait', want && audio.paused);
-    btn.setAttribute('aria-label', playing ? 'Turn sound off' : 'Turn sound on');
-    const label = btn.querySelector('span');
-    if (label) label.textContent = want && audio.paused ? 'Tap for sound' : 'Sound';
-  };
-  const unlock = (e) => { if (e.target.closest?.('[data-sound]')) return; if (want) audio.play().catch(() => {}); };
-  const listen = (v) => EVENTS.forEach((n) => (v ? addEventListener : removeEventListener)(n, unlock, true));
-  audio.addEventListener('playing', () => { listen(false); show(); });
-  audio.addEventListener('pause', show);
-  const start = () => { want = true; show(); audio.play().catch(() => { listen(true); show(); }); };
-  const stop = () => { want = false; listen(false); audio.pause(); show(); };
-  const toggle = () => {
-    if (want && !audio.paused) { stop(); sessionStorage.setItem(KEY, '1'); }
-    else { sessionStorage.removeItem(KEY); start(); }
-  };
-  document.addEventListener('visibilitychange', () => { if (!want) return; document.hidden ? audio.pause() : audio.play().catch(() => {}); });
-  localStorage.removeItem('orbix-sound');
-  return {
-    // Each page brings its own button; the player and its state carry over.
-    bind(el) {
-      if (btn) btn.removeEventListener('click', toggle);
-      btn = el;
-      if (!btn) return;
-      btn.addEventListener('click', toggle);
-      show();
-    },
-    boot() { if (!sessionStorage.getItem(KEY)) start(); else show(); },
-  };
-})();
-
-// The hero mark: pointing at it sends the moon round its orbit once more.
+// The hero mark leans a few degrees toward the pointer, so the lit sphere reads as an object, not a sticker.
 function initMark() {
-  const mark = document.querySelector('.hero-mark svg'), moon = mark?.querySelector('.orb-body');
-  if (!moon || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-  let spin = null;
-  const go = () => {
-    if (spin?.playState === 'running') return;
-    spin = moon.animate([{ transform: 'rotate(-360deg)' }, { transform: 'rotate(0deg)' }], { duration: 1300, easing: 'cubic-bezier(.3, .7, .15, 1)' });
+  const mark = document.querySelector('.hero-mark svg'), hero = document.querySelector('.hero');
+  if (!mark || !hero || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return null;
+  let raf = 0, x = 0, y = 0;
+  const apply = () => { raf = 0; mark.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg)`; };
+  const move = (e) => {
+    const r = mark.getBoundingClientRect();
+    x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 420));
+    y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 420));
+    if (!raf) raf = requestAnimationFrame(apply);
   };
-  mark.addEventListener('pointerenter', go);
-  return () => mark.removeEventListener('pointerenter', go);
+  const leave = () => { x = 0; y = 0; if (!raf) raf = requestAnimationFrame(apply); };
+  hero.addEventListener('pointermove', move);
+  hero.addEventListener('pointerleave', leave);
+  return () => { cancelAnimationFrame(raf); hero.removeEventListener('pointermove', move); hero.removeEventListener('pointerleave', leave); };
 }
 
 // Page lifecycle.
 let cleanups = [];
 function mount() {
   cleanups = [initMotion(), initField(), initMark()].filter(Boolean);
-  sound.bind(document.querySelector('[data-sound]'));
 }
 function unmount() { cleanups.forEach((f) => f()); cleanups = []; }
 
@@ -313,4 +296,3 @@ addEventListener('popstate', () => go(new URL(location.href), { push: false }));
 history.scrollRestoration = 'manual';
 
 mount();
-sound.boot();
