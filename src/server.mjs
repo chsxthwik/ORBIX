@@ -1009,7 +1009,7 @@ export class AppServer {
 
       // A project's instruction and rule files, for its page in Settings.
       'GET /api/project/rules': async ({ q }) => projectRules(this.backend, wsPath(q)),
-      // Skills the agent can use: the project's (.agents/skills, .claude/skills, .omp/skills) and your own, for Customizations.
+      // Skills the agent can use: the project's (.agents/skills, .claude/skills, .orbix/skills) and your own, for Customizations.
       // Settings → Analytics: tokens, models, prompts and agent time over the last 7, 30 or 90 days.
       'GET /api/analytics': async ({ q }) => analytics(q.range),
       'GET /api/profile': async () => profile(),

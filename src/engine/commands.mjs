@@ -1,5 +1,5 @@
 // Slash-command list for the ORBIX agent: its own commands plus custom Markdown prompt files
-// (<project>/.omp/commands, <project>/.claude/commands, DATA_DIR/commands). A file `review.md` becomes /review;
+// (<project>/.orbix/commands, <project>/.claude/commands, DATA_DIR/commands). A file `review.md` becomes /review;
 // `git/commit.md` becomes /git:commit. `$ARGUMENTS` (and $1..$9) are replaced with what follows the command.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +27,7 @@ export const BUILTIN_COMMANDS = [
   { name: 'help', description: 'What the ORBIX agent can do' },
 ];
 
-const PROJECT_DIRS = ['.omp/commands', '.claude/commands'];
+const PROJECT_DIRS = ['.orbix/commands', '.claude/commands'];
 const NAME_OK = /^[A-Za-z0-9][\w.-]*$/;
 
 async function walkMd(dir, prefix, out, depth = 0) {

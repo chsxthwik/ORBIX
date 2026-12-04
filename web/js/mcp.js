@@ -145,7 +145,7 @@ export function renderMcpSettings(root, _show, dialog) {
     searchBox,
     hooksBox,
     h('h4', { class: 'set-sub' }, 'Slash commands'),
-    h('p', { class: 'muted small' }, 'Custom slash commands are Markdown files in .claude/commands or .omp/commands (or data/commands). In a command file, $ARGUMENTS is replaced with whatever you type after the command. Type / in a session to see them all.'),
+    h('p', { class: 'muted small' }, 'Custom slash commands are Markdown files in .claude/commands or .orbix/commands (or data/commands). In a command file, $ARGUMENTS is replaced with whatever you type after the command. Type / in a session to see them all.'),
   );
   renderSearchSettings(searchBox);
   renderHooksSettings(hooksBox, ws);

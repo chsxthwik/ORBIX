@@ -5,7 +5,7 @@ import path from 'node:path';
 import { DATA_DIR } from '../store.mjs';
 import { cachedText } from './files.mjs';
 
-const PROJECT_SKILL_DIRS = ['.agents/skills', '.claude/skills', '.omp/skills'];
+const PROJECT_SKILL_DIRS = ['.agents/skills', '.claude/skills', '.orbix/skills'];
 const FRONTMATTER = /^﻿?---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
 /** Minimal frontmatter parser: `key: value` lines between --- fences (quotes stripped, folded `>`/`|` values joined). */

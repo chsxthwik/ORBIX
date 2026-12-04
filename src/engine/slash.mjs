@@ -31,7 +31,7 @@ export const HELP = [
   '• `/undo` reverts the file changes from the last reply. Each edit card also has its own Undo button.',
   '• `/model`, `/mcp`, `/skills`, `/cost` show or change the model, MCP servers, skills and session cost.',
   '• Send a message while it works: it is added as a steer before the next step. Alt+Enter queues it for after.',
-  '• Project rules: AGENTS.md (or CLAUDE.md) at the project root. Custom commands: Markdown files in `.omp/commands` or `.claude/commands` (`$ARGUMENTS` is replaced). Skills: folders with SKILL.md in `.agents/skills`, `.claude/skills` or `.omp/skills`. MCP servers: Settings → Tools & MCP, or `.mcp.json` in the project.',
+  '• Project rules: AGENTS.md (or CLAUDE.md) at the project root. Custom commands: Markdown files in `.orbix/commands` or `.claude/commands` (`$ARGUMENTS` is replaced). Skills: folders with SKILL.md in `.agents/skills`, `.claude/skills` or `.orbix/skills`. MCP servers: Settings → Tools & MCP, or `.mcp.json` in the project.',
 ].join('\n');
 
 /**
@@ -162,7 +162,7 @@ export async function runSlash(agent, text) {
     }
     case 'skills': {
       const sk = await agent._skills();
-      agent._out(sk.length ? sk.map((s) => `- **${s.name}**: ${s.description || '(no description)'}  \n  \`${s.path}\``).join('\n') : 'No skills found. Put a folder with a SKILL.md in `.agents/skills`, `.claude/skills` or `.omp/skills` of the project.');
+      agent._out(sk.length ? sk.map((s) => `- **${s.name}**: ${s.description || '(no description)'}  \n  \`${s.path}\``).join('\n') : 'No skills found. Put a folder with a SKILL.md in `.agents/skills`, `.claude/skills` or `.orbix/skills` of the project.');
       return true;
     }
     case 'btw': {

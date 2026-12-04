@@ -13,7 +13,7 @@ const MENTION_TOTAL_CAP = 300 * 1024;
 const MAX_MENTIONS = 10;
 const FOLDER_ENTRIES = 300;
 
-const NAMES = ['AGENTS.md', 'CLAUDE.md', path.join('.omp', 'AGENTS.md')];
+const NAMES = ['AGENTS.md', 'CLAUDE.md', path.join('.orbix', 'AGENTS.md')];
 const CAP = 24000;
 
 /** Where your instructions for every project live. */

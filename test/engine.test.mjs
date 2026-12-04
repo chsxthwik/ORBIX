@@ -1990,11 +1990,11 @@ describe('skills', () => {
       write(path.join(proj, '.agents', 'skills', 'alpha', 'SKILL.md'), '---\nname: alpha\ndescription: Project alpha\n---\nBody A');
       write(path.join(proj, '.claude', 'skills', 'alpha', 'SKILL.md'), '---\nname: alpha\ndescription: Claude-dir alpha (loses to .agents)\n---\n');
       write(path.join(proj, '.claude', 'skills', 'beta', 'SKILL.md'), '---\ndescription: Folder name is the name\n---\nBody B');
-      write(path.join(proj, '.omp', 'skills', 'My Skill', 'SKILL.md'), '---\nname: Fancy   Name\ndescription: spaces become dashes\n---\n');
-      write(path.join(proj, '.omp', 'skills', 'bare', 'SKILL.md'), 'No frontmatter at all');
-      write(path.join(proj, '.omp', 'skills', 'long', 'SKILL.md'), `---\nname: ${'n'.repeat(100)}\ndescription: ${'d'.repeat(900)}\n---\n`);
-      write(path.join(proj, '.omp', 'skills', 'nofile', 'README.md'), 'not a skill');
-      write(path.join(proj, '.omp', 'skills', 'stray.md'), 'a file, not a folder');
+      write(path.join(proj, '.orbix', 'skills', 'My Skill', 'SKILL.md'), '---\nname: Fancy   Name\ndescription: spaces become dashes\n---\n');
+      write(path.join(proj, '.orbix', 'skills', 'bare', 'SKILL.md'), 'No frontmatter at all');
+      write(path.join(proj, '.orbix', 'skills', 'long', 'SKILL.md'), `---\nname: ${'n'.repeat(100)}\ndescription: ${'d'.repeat(900)}\n---\n`);
+      write(path.join(proj, '.orbix', 'skills', 'nofile', 'README.md'), 'not a skill');
+      write(path.join(proj, '.orbix', 'skills', 'stray.md'), 'a file, not a folder');
       write(path.join(userSkills, 'alpha', 'SKILL.md'), '---\nname: alpha\ndescription: USER alpha (must lose to project)\n---\n');
       write(path.join(userSkills, 'ALPHA-case', 'SKILL.md'), '---\nname: Alpha\ndescription: duplicate by case\n---\n');
       write(path.join(userSkills, 'gamma', 'SKILL.md'), '---\nname: gamma\ndescription: User only\n---\n');
@@ -2009,7 +2009,7 @@ describe('skills', () => {
       assert.equal(byName.gamma.scope, 'user');
       assert.equal(byName.gamma.description, 'User only');
     });
-    test('.agents beats .claude beats .omp for the same name', async () => {
+    test('.agents beats .claude beats .orbix for the same name', async () => {
       const list = await skills.discoverSkills({ hostRoot: proj, displayRoot: '/work/proj', join });
       assert.equal(list.find((s) => s.name === 'alpha').path, '/work/proj/.agents/skills/alpha/SKILL.md');
     });
@@ -2069,7 +2069,7 @@ describe('commands and instruction files', () => {
   describe('discoverCommands / expandCommand', () => {
     const proj = path.join(TMP, 'cmdproj');
     before(() => {
-      write(path.join(proj, '.omp', 'commands', 'review.md'), '---\ndescription: Review the diff\nargument-hint: "[files]"\n---\nReview $ARGUMENTS carefully.');
+      write(path.join(proj, '.orbix', 'commands', 'review.md'), '---\ndescription: Review the diff\nargument-hint: "[files]"\n---\nReview $ARGUMENTS carefully.');
       write(path.join(proj, '.claude', 'commands', 'review.md'), 'claude-dir duplicate, loses');
       write(path.join(proj, '.claude', 'commands', 'git', 'commit.md'), '# Heading is skipped\n\nWrite a commit message.\nMore.');
       write(path.join(proj, '.claude', 'commands', 'compact.md'), 'tries to override a built-in');
@@ -2085,7 +2085,7 @@ describe('commands and instruction files', () => {
       const by = Object.fromEntries(list.map((c) => [c.name, c]));
       assert.deepEqual(Object.keys(by).sort(), ['git:commit', 'mine', 'plain', 'review', 'swap']);
       assert.equal(by.review.source, 'project');
-      assert.ok(by.review.file.includes(path.join('.omp', 'commands')));
+      assert.ok(by.review.file.includes(path.join('.orbix', 'commands')));
       assert.equal(by.mine.source, 'user');
     });
     test('description comes from frontmatter, else the first non-heading line; argument-hint becomes input.hint', async () => {
