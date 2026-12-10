@@ -10,7 +10,7 @@
   <a href="https://orbix-agent.vercel.app"><b>Website</b></a> &nbsp;|&nbsp;
   <a href="https://orbix-agent.vercel.app/plans">Plans</a> &nbsp;|&nbsp;
   <a href="https://orbix-agent.vercel.app/docs">Docs</a> &nbsp;|&nbsp;
-  <a href="https://discord.gg/TcZ2MGCQ">Get launch news</a>
+  <a href="https://discord.gg/AvWstMPGpY">Get launch news</a>
 </p>
 
 ## ORBIX 5 is coming soon
@@ -31,7 +31,7 @@ ORBIX 4 was open source and is no longer developed or distributed. Its source co
 
 ## Community
 
-**COM-X:** [Discord](https://discord.gg/TcZ2MGCQ), [Telegram](https://t.me/rootmaxhackers), [X](https://x.com/comxhq), [Report a bug](https://github.com/chsxthwik/ORBIX/issues)
+**COM-X:** [Discord](https://discord.gg/AvWstMPGpY), [Telegram](https://t.me/rootmaxhackers), [X](https://x.com/comxhq), [Report a bug](https://github.com/chsxthwik/ORBIX/issues)
 
 **Founder:** QUANTUM on [X](https://x.com/chsxthwik), [Linktree](https://linktr.ee/sxthwik)
 
