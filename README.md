@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://orbix-agent.vercel.app">
-    <img src="assets/banner.png" width="100%" alt="ORBIX. The singularity harness for all of humanity. Every coding agent and every model provider in one native Windows app.">
+    <img src="assets/banner.webp" width="100%" alt="ORBIX. The singularity harness for all of humanity. Every coding agent and every model provider in one native Windows app.">
   </a>
 </p>
 
