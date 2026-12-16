@@ -1,0 +1,71 @@
+name: Bug report
+description: Something in ORBIX 5 or on the website does not work as it should.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove API keys, tokens, passwords and private code before you submit.
+        Security problems do not go here. Follow the [security policy](https://github.com/chsxthwik/ORBIX/blob/main/SECURITY.md).
+        ORBIX 4 is no longer developed, so reports about it are closed.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the bug?
+      options:
+        - ORBIX 5 app
+        - Website or docs
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ORBIX version
+      description: Leave empty for a website bug.
+      placeholder: "5.0.0"
+  - type: input
+    id: system
+    attributes:
+      label: Windows version, or browser
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Plan, provider or model in use
+      description: Leave empty if it does not matter.
+      placeholder: "Claude plan, Ollama, OpenRouter"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a project folder
+        2. Ask for ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Add the exact error text, or a screenshot with secrets hidden.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open issues and did not find this bug.
+          required: true
+        - label: This report contains no API keys, tokens, passwords or private code.
+          required: true

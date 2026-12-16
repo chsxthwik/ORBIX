@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest something ORBIX 5 should do.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Remove API keys, tokens, passwords and private code before you submit.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you have?
+      description: Describe what you are trying to do and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would solve it?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today instead?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the open issues and did not find this idea.
+          required: true
