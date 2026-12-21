@@ -25,11 +25,13 @@ Please give us a reasonable time to ship a fix before you publish details.
 
 ## Scope
 
+ORBIX 5 is not released yet, so today only the website and this repository can be tested.
+
 | In scope | Out of scope |
 | --- | --- |
-| ORBIX 5, once it ships | ORBIX 4, which is no longer developed or distributed |
 | The website, [orbix-agent.vercel.app](https://orbix-agent.vercel.app) | Model providers, MCP servers and other third-party services |
 | This repository | Reports that need physical access to an unlocked PC |
+| ORBIX 5, from the day it is released | Files offered as ORBIX that did not come from us |
 
 ## Testing rules
 

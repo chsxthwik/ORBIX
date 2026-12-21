@@ -1,11 +1,11 @@
 # Contributing
 
-ORBIX 5 is closed source, so this repository holds no source code and does not take code contributions. The most useful things you can send are reports and ideas.
+ORBIX is closed source and not released yet, so this repository holds no source code and does not take code contributions. The most useful things you can send are ideas, and reports about the website and docs.
 
-## Report a bug
+## Report a problem
 
 1. Search the [open issues](https://github.com/chsxthwik/ORBIX/issues) first.
-2. [Open a bug report](https://github.com/chsxthwik/ORBIX/issues/new/choose) and fill in every field. Steps that reproduce the problem matter most.
+2. [Open a bug report](https://github.com/chsxthwik/ORBIX/issues/new/choose) and give the address of the page. Steps that reproduce the problem matter most.
 3. Remove API keys, tokens, passwords and private code. Issues are public.
 
 Security problems do not go in issues. Follow [SECURITY.md](SECURITY.md).
