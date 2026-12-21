@@ -48,7 +48,7 @@ See the full list of [models and providers](https://orbix-agent.vercel.app/model
 
 ## Price and platform
 
-- **Price:** $10 a month, or $96 a year, at the founding price. Nothing is charged before launch day. See [plans](https://orbix-agent.vercel.app/plans).
+- **Price:** $10 a month. Nothing is charged before launch day. See [plans](https://orbix-agent.vercel.app/plans).
 - **Platform:** Windows 10 and 11.
 - **A paid AI plan is optional.** Use a plan you already have, an API key, or a free model running on your own PC.
 
