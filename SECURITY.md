@@ -15,13 +15,9 @@ Include:
 
 Remove API keys, tokens, passwords and private code from anything you send. If a key was exposed while you were testing, revoke it with its provider first.
 
-## What to expect
+## What happens next
 
-- A reply to confirm the report was received.
-- An update when the problem is confirmed, and another when a fix ships.
-- Credit in the advisory if you want it.
-
-Please give us a reasonable time to ship a fix before you publish details.
+We confirm that the report arrived, write again when the problem is confirmed, and once more when a fix ships. You are credited in the advisory if you want to be. Please give us a reasonable time to ship a fix before you publish details.
 
 ## Scope
 

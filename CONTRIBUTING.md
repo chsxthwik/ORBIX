@@ -1,23 +1,13 @@
 # Contributing
 
-ORBIX is closed source and not released yet, so this repository holds no source code and does not take code contributions. The most useful things you can send are ideas, and reports about the website and docs.
+ORBIX is closed source, so there is no code here to change. Ideas and corrections are welcome.
 
-## Report a problem
+**An idea:** [open a feature request](https://github.com/chsxthwik/ORBIX/issues/new/choose) and describe the problem before the fix.
 
-1. Search the [open issues](https://github.com/chsxthwik/ORBIX/issues) first.
-2. [Open a bug report](https://github.com/chsxthwik/ORBIX/issues/new/choose) and give the address of the page. Steps that reproduce the problem matter most.
-3. Remove API keys, tokens, passwords and private code. Issues are public.
+**A mistake on the website or in the docs:** [open a report](https://github.com/chsxthwik/ORBIX/issues/new/choose) with the address of the page and what you expected to see.
 
-Security problems do not go in issues. Follow [SECURITY.md](SECURITY.md).
+**A typo in this repository:** send a pull request.
 
-## Suggest an idea
+**A security problem:** follow [SECURITY.md](SECURITY.md) and keep it out of the issues.
 
-[Open a feature request](https://github.com/chsxthwik/ORBIX/issues/new/choose). Describe the problem you have before the fix you want.
-
-## Pull requests
-
-Pull requests are accepted only for the files in this repository, such as a typo or a broken link in the README.
-
-## Conduct
-
-Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Issues are public, so leave out keys, passwords and private code. The [Code of Conduct](CODE_OF_CONDUCT.md) applies everywhere.
