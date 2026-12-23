@@ -22,7 +22,7 @@ And this is everything it touched. Revert puts the two lines back.
 
 ## It asks first
 
-<img src="assets/ask.webp" width="100%" alt="ORBIX asking to run npm test, with Deny and Allow, and a box to say what to do instead.">
+<img src="assets/approve.webp" width="100%" alt="ORBIX asking to run npm test, with Deny and Allow, and a box to say what to do instead.">
 
 Allow it, deny it, or type a better idea. Each project has its own level, and you can change it at any time.
 
