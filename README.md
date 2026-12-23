@@ -1,116 +1,109 @@
-<p align="center">
-  <a href="https://orbix-agent.vercel.app">
-    <img src="assets/banner.webp" width="100%" alt="ORBIX. One native coding agent for every model you use. ORBIX 5 for Windows, coming soon.">
-  </a>
-</p>
+<a href="https://orbix-agent.vercel.app"><img src="assets/hero.webp" width="100%" alt="ORBIX by COM-X. One native coding agent for every model you use."></a>
 
-<p align="center">
-  <a href="https://orbix-agent.vercel.app"><b>Website</b></a> &nbsp;|&nbsp;
-  <a href="https://orbix-agent.vercel.app/product">Product</a> &nbsp;|&nbsp;
-  <a href="https://orbix-agent.vercel.app/models">Models</a> &nbsp;|&nbsp;
-  <a href="https://orbix-agent.vercel.app/compare">Compare</a> &nbsp;|&nbsp;
-  <a href="https://orbix-agent.vercel.app/docs">Docs</a> &nbsp;|&nbsp;
-  <a href="https://orbix-agent.vercel.app/plans">Plans</a> &nbsp;|&nbsp;
-  <a href="https://discord.gg/AvWstMPGpY"><b>Get launch news</b></a>
-</p>
+ORBIX is a coding agent with its own Windows app, written in Rust. It runs on the AI plans, API keys and local models you already have.
 
-# ORBIX
+**ORBIX 5 is not out yet.** The launch will be posted on X by [@comxhq](https://x.com/comxhq). Until then there is no download, and any file called ORBIX 5 did not come from us.
 
-ORBIX is a unified ADE for Windows, written in Rust. Its own coding agent runs on the plans, API keys and local models you already have. Give it a task and it plans, edits, runs your tests and shows you every change.
+[Website](https://orbix-agent.vercel.app) &nbsp;/&nbsp; [Docs](https://orbix-agent.vercel.app/docs) &nbsp;/&nbsp; [Models](https://orbix-agent.vercel.app/models) &nbsp;/&nbsp; [Compare](https://orbix-agent.vercel.app/compare) &nbsp;/&nbsp; [Plans](https://orbix-agent.vercel.app/plans)
 
-> [!IMPORTANT]
-> **ORBIX 5 is not released yet.** There is no installer to download and no launch date to share. Any file offered as ORBIX 5 today did not come from us. The launch will be announced on the [COM-X Discord](https://discord.gg/AvWstMPGpY).
+<br>
 
-## Two bugs, found and fixed in 17 seconds
+## One bug report, 17 seconds
 
-<img src="assets/session.webp" width="100%" alt="An ORBIX session. Asked to fix a failing test, the agent explains two off-by-one errors, reports that all 5 tests pass, and shows the two changed lines as a diff with Revert.">
+We broke a rate limiter in two places and told ORBIX that a test was failing. This is its answer, running on DeepSeek V4.1 Flash.
 
-A real run of ORBIX 5 with DeepSeek V4.1 Flash, on a small sample project we broke on purpose. It names the cause by line, changes two lines and passes all five tests. Revert puts them back.
+<img src="assets/answer.webp" width="100%" alt="ORBIX's answer after 17 seconds: all 5 tests pass. It names two off-by-one errors in src/rate-limit.js, on lines 8 and 7, and explains why both had to change.">
 
-## Fourteen runs in the time of one
+And this is everything it touched. Revert puts the two lines back.
 
-| Median of 11 runs | ORBIX 5 | OpenCode 2.6.7 |
-| --- | ---: | ---: |
-| Start to finish | **109 ms** | 1,567 ms |
-| First request sent | **95 ms** | 1,140 ms |
-| Peak memory | **20 MiB** | 89 MiB |
+<img src="assets/diff.webp" width="100%" alt="The Changes panel in ORBIX: src/rate-limit.js with two lines removed and two added, and a Revert button.">
 
-Measured on December 22, 2026, without a window, on Windows x64 with an Intel Core i7-13650HX. Both apps ran the same scripted task against the same stand-in model, so this is only what each app adds. It says nothing about how well a model codes. See [all five measures](https://orbix-agent.vercel.app/compare).
+<br>
 
-## You decide how far it goes
+## It asks first
 
-<table>
-  <tr>
-    <td width="50%"><img src="assets/ask.webp" alt="ORBIX asks before it runs npm test, with Deny and Allow, and room to say what to do instead."></td>
-    <td width="50%"><img src="assets/permissions.webp" alt="The Permissions page in ORBIX settings, with three approval levels and rules that allow or block a command in one project."></td>
-  </tr>
-  <tr>
-    <td>Say yes, or say what to do instead.</td>
-    <td>Pick a level, and allow or block commands per project.</td>
-  </tr>
-</table>
+<img src="assets/ask.webp" width="100%" alt="ORBIX asking to run npm test, with Deny and Allow, and a box to say what to do instead.">
+
+Allow it, deny it, or type a better idea. Each project has its own level, and you can change it at any time.
 
 | | Ask first | Auto edits | Turbo |
-| --- | --- | --- | --- |
+| :-- | :-- | :-- | :-- |
 | Edit a file | Asks | Runs | Runs |
 | Run a command | Asks | Asks | Runs |
 | Click or type in a Windows app | Asks | Asks | Asks |
 | Run a command you blocked | Refused | Refused | Refused |
 
-## What it does
+<br>
 
-| Feature | What it means |
-| --- | --- |
-| **Your plans** | Use the Claude, ChatGPT, GitHub Copilot, Grok, Kimi Code, Muse Code or MiMo plan you already pay for. |
-| **Any model** | 18 API providers, any OpenAI-compatible server, and free models on your own PC through Ollama or LM Studio. |
-| **Tests decide** | In a project with tests, the latest run of each must pass after the last edit. If they can't, ORBIX stops and says what is missing. |
-| **Rewind a turn** | Take back one edit or a whole turn, even after a restart. |
-| **Parallel sessions** | Each task can work in its own git worktree on its own branch, so tasks never collide. |
-| **Tools beside the chat** | Terminal, files, changes, pull requests, a browser and a sketch board. The agent can use the browser tab too. |
-| **Your machines** | It runs commands in WSL, and on your own servers over SSH, with keys only. |
-| **Your setup, as it is** | `AGENTS.md`, skills, hooks, subagents and local MCP servers work without changes. |
-| **Automations and scripts** | Run a prompt or a command on a schedule while ORBIX is open, or use `orbix --run` without a window. |
+## The app stays out of the way
 
-## Your code goes to your model and nowhere else
+<img src="assets/speed.webp" width="100%" alt="Time to finish the same scripted task. ORBIX 5: 109 milliseconds. OpenCode 2.6.7: 1,567 milliseconds. One square is one millisecond.">
 
-- **No middleman.** Your messages, and the files the agent reads, go straight from your PC to the provider you pick. There is no ORBIX account and no server of ours in between.
-- **No telemetry.** No usage statistics, crash reports or identifiers are sent to COM-X or anyone else.
-- **Keys stay in Windows.** API keys and sign-ins are kept in Windows Credential Manager and sent only to their own provider.
-- **No markup.** ORBIX never resells model usage or adds a fee to it.
+This is the time each app adds around the model, not how well a model codes. Both ran the same scripted task against the same stand-in model, without a window. Median of 11 runs on an Intel Core i7-13650HX, December 22, 2026. [All five measures](https://orbix-agent.vercel.app/compare)
 
-[Data and privacy](https://orbix-agent.vercel.app/data) lists everything ORBIX stores and every place it connects to.
+<br>
 
-## Price and platform
+## What it runs on
 
-**$10 a month, with every feature in it.** Payments open at launch, and nothing is charged before then. ORBIX runs on Windows 10 and 11. A paid AI plan is optional: an API key or a free model on your own PC works too.
+| You have | ORBIX works with |
+| :-- | :-- |
+| A plan you pay for | Claude, ChatGPT, GitHub Copilot, Grok, Kimi Code, Muse Code, MiMo |
+| An API key | 18 providers, or any OpenAI-compatible server |
+| Your own PC | Ollama or LM Studio |
 
-If you use a Mac or Linux, or want open source, ORBIX is not for you yet. [Compare](https://orbix-agent.vercel.app/compare) says where each of seven tools is strongest.
+Switch between them in the message box. Your provider bills you at its own price and ORBIX adds nothing to it.
 
-## About this repository
+<br>
 
-This is the public home of ORBIX, for launch news, ideas and security reports. ORBIX is closed source, so there is no source code here.
+## What you can do with it
 
-## Help and reports
+Rewind one edit or a whole turn, even after a restart.
 
-| I want to | Go to |
-| --- | --- |
-| Report a problem with the website or docs | [Open an issue](https://github.com/chsxthwik/ORBIX/issues/new/choose) |
-| Report a security problem | [Report it privately](https://github.com/chsxthwik/ORBIX/security/advisories/new). See [SECURITY.md](SECURITY.md). |
-| Ask a question | [COM-X Discord](https://discord.gg/AvWstMPGpY). See [SUPPORT.md](SUPPORT.md). |
-| Suggest an idea | [Open an issue](https://github.com/chsxthwik/ORBIX/issues/new/choose) |
+Run several tasks at once, each in its own git worktree and branch.
 
-Issues are public. Never post API keys, tokens, passwords or private code in one.
+Keep a terminal, your files, pull requests and a browser open beside the chat.
 
-## Community
+Send it to work in WSL, or on your own servers over SSH.
 
-**COM-X:** [Discord](https://discord.gg/AvWstMPGpY), [Telegram](https://t.me/rootmaxhackers), [X](https://x.com/comxhq)
+Schedule a prompt for every weekday at 9, or call `orbix --run` from a script.
 
-**Founder:** QUANTUM on [X](https://x.com/chsxthwik), [Linktree](https://linktr.ee/chsxthwik)
+Bring the `AGENTS.md`, skills, hooks, subagents and local MCP servers you already use.
 
-Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+If a project has tests, ORBIX does not call a task done until they pass after its last edit. When they can't pass, it stops and tells you what is missing. [Everything it does](https://orbix-agent.vercel.app/product)
 
-## License
+<br>
 
-Copyright 2026 COM-X Innovations, Inc. All rights reserved. See [LICENSE](LICENSE).
+## Where your code goes
 
-Product names and logos belong to their owners and are shown only to say what ORBIX works with.
+From your PC to the provider you picked. There is no ORBIX account, no telemetry and no server of ours in between. Keys and sign-ins stay in Windows Credential Manager.
+
+[Every connection the app makes](https://orbix-agent.vercel.app/data)
+
+<br>
+
+## Price
+
+$10 a month for all of it, on Windows 10 and 11. Nothing is charged before launch.
+
+There is no Mac or Linux version, and ORBIX is closed source, so this repository holds no code. If either rules it out for you, [the comparison](https://orbix-agent.vercel.app/compare) shows what six other tools do better.
+
+<br>
+
+## Talk to us
+
+| About | Go to |
+| :-- | :-- |
+| Launch news | [@comxhq on X](https://x.com/comxhq) |
+| An idea, or a mistake on the website | [Open an issue](https://github.com/chsxthwik/ORBIX/issues/new/choose) |
+| A security problem | [Report it privately](https://github.com/chsxthwik/ORBIX/security/advisories/new) |
+| A question | [Discord](https://discord.gg/AvWstMPGpY) or [Telegram](https://t.me/rootmaxhackers) |
+
+Issues are public, so leave out keys, passwords and private code.
+
+<br>
+
+<a href="https://comx-site.vercel.app"><img src="assets/comx.webp" width="100%" alt="COM-X. ORBIX is made by COM-X Innovations."></a>
+
+Founded by QUANTUM, on [X](https://x.com/chsxthwik) and [Linktree](https://linktr.ee/chsxthwik).
+
+<sub>Copyright 2026 COM-X Innovations, Inc. All rights reserved. [License](LICENSE). Product names belong to their owners.</sub>

@@ -5,7 +5,7 @@ contact_links:
     about: Report vulnerabilities privately. Never open a public issue for one.
   - name: Ask a question
     url: https://discord.gg/AvWstMPGpY
-    about: Ask on the COM-X Discord. The release of ORBIX 5 will be announced there.
+    about: Ask on the COM-X Discord. The release of ORBIX 5 will be posted on X by @comxhq.
   - name: Read the docs
     url: https://orbix-agent.vercel.app/docs
     about: How ORBIX 5 will work, from permissions and modes to extensions and shortcuts.

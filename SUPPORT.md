@@ -4,7 +4,7 @@ ORBIX 5 is not released yet, so there is nothing to install or set up today.
 
 | I want to | Go to |
 | --- | --- |
-| Hear when ORBIX 5 is released | [COM-X Discord](https://discord.gg/AvWstMPGpY) |
+| Hear when ORBIX 5 is released | [@comxhq on X](https://x.com/comxhq) |
 | Read how ORBIX 5 will work | [Docs](https://orbix-agent.vercel.app/docs) |
 | See what ORBIX stores and sends | [Data and privacy](https://orbix-agent.vercel.app/data) |
 | See the price | [Plans](https://orbix-agent.vercel.app/plans) |
